@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;
  --bg:light-dark(#e9e7e1,#121513);--ink:light-dark(#1b201d,#e4e6e1);--mute:light-dark(#5d635e,#9aa19b);
  --floor:light-dark(#fbfaf6,#262b28);--wall:light-dark(#171b19,#e4e6e1);--door:light-dark(#5f7a1f,#a9c95a);
- --route:light-dark(#d1192f,#ff5a66);--alt:light-dark(#1f5fc4,#6aa8ff);--crawl:light-dark(#e07800,#ffa733);--bucket:light-dark(#0b8a84,#3fd0c8);--zone:light-dark(#8b918c,#7c847e);--sel:light-dark(#f3e6a6,#4a4524);--panel:light-dark(#f6f5f0,#1b1f1c)}
+ --route:light-dark(#d1192f,#ff5a66);--alt:light-dark(#1f5fc4,#6aa8ff);--lit:light-dark(#ffe58a,#5a4d12);--chase:light-dark(#a3126f,#ff6ec7);--crawl:light-dark(#e07800,#ffa733);--bucket:light-dark(#0b8a84,#3fd0c8);--zone:light-dark(#8b918c,#7c847e);--sel:light-dark(#f3e6a6,#4a4524);--panel:light-dark(#f6f5f0,#1b1f1c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -48,10 +48,14 @@ button:focus-visible,.room:focus-visible{outline:3px solid var(--route);outline-
 .doors line{stroke:var(--door);stroke-width:5;stroke-linecap:butt}
 .zone{fill:none;stroke:var(--zone);stroke-width:1.2;stroke-dasharray:4 3}
 .route{fill:none;stroke:var(--route);stroke-width:3;stroke-dasharray:7 5;stroke-linecap:round;stroke-linejoin:round}
+.route.chase{stroke:var(--chase)}.badges .b3 circle{fill:var(--chase)}
 .route.alt{stroke:var(--alt);stroke-dasharray:3 4}
 .badges circle{fill:var(--route)}.badges .b2 circle{fill:var(--alt)}.badges text{font:700 10px Barlow,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
 .lbl{paint-order:stroke;stroke:var(--floor);stroke-width:3px;stroke-linejoin:round}
-.steps{margin:12px 0 0;padding-left:22px;font-size:14px}.steps li{margin-bottom:4px}
+.stepper{display:flex;align-items:center;gap:8px;margin-top:14px}.stepper span{flex:1;text-align:center;font:700 16px "Barlow Condensed",sans-serif}
+.steps{margin:10px 0 0;padding-left:24px;font-size:14px}.steps li{margin-bottom:2px;padding:4px 6px;border-radius:4px;cursor:pointer}.steps li.cur{background:var(--sel);font-weight:600}
+.leg{opacity:.14}.leg.cur{opacity:1;stroke-width:4}#routeG.all .leg{opacity:.85}
+.room.lit .fl{fill:var(--lit)}
 .staff{stroke:var(--zone);stroke-width:7;stroke-dasharray:3 2}
 .crawl{stroke:var(--crawl);stroke-width:7}.bucket{stroke:var(--bucket);stroke-width:7}
 .q{font:700 13px "Barlow Condensed",sans-serif;fill:var(--route);text-anchor:middle;dominant-baseline:middle}
@@ -69,7 +73,7 @@ ol{margin:0;padding-left:20px}ol li{margin-bottom:8px}
 <body>
 <div class="band">
  <h1>Act I level map</h1>
- <p class="lede">Traced from the Unity blockout. Walls, doorways and room sizes follow the screenshot; the numbered route shows how the visitor group moves through Act I, up to the point where everyone is back together in Infirmary.</p>
+ <p class="lede">Traced from the Unity blockout. Walls, doorways and room sizes follow the screenshot; step through the route with the arrows, or pick a step from the list, to see how the group moves from the welcome briefing to End.</p>
 
  <div class="wrap">
   <figure>
@@ -77,6 +81,7 @@ ol{margin:0;padding-left:20px}ol li{margin-bottom:8px}
     <defs>
      <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke-width="1.5" style="stroke:var(--zone)"/></pattern>
      <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--route)"/></marker>
+     <marker id="arr3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--chase)"/></marker>
      <marker id="arr2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--alt)"/></marker>
     </defs>
     <g id="rooms"></g>
@@ -84,26 +89,9 @@ ol{margin:0;padding-left:20px}ol li{margin-bottom:8px}
     <g class="walls" id="walls"></g>
     <g class="doors" id="doors"></g>
     <g id="special"><line class="crawl" x1="485" y1="638" x2="485" y2="670"/><line class="staff" x1="212" y1="215" x2="238" y2="215"/><line class="bucket" x1="119" y1="415" x2="140" y2="415"/></g>
-    <g id="routeG">
-     <polyline class="route" marker-end="url(#arr)" points="290,193 230,193 230,228 160,228 160,258"/>
-     <polyline class="route" marker-end="url(#arr)" points="175,262 156,275 156,350 138,365 138,396"/>
-     <polyline class="route" marker-end="url(#arr)" points="146,402 146,372 163,352 163,300 185,270 185,242 220,242 220,345 300,375 356,400 356,510 395,560 395,606 425,606"/>
-     <polyline class="route" marker-end="url(#arr)" points="425,606 455,620 455,650 550,650 550,704 640,704"/>
-     <polyline class="route" marker-end="url(#arr)" points="640,714 560,714 560,662 466,662 466,630 438,604 438,225"/>
-     <polyline class="route" marker-end="url(#arr)" points="447,235 447,590 410,598 385,598 385,540 360,505 335,450 290,450"/>
-     <polyline class="route alt" marker-end="url(#arr2)" points="456,215 456,585 410,612 368,612 368,540 352,505 330,472 290,472"/>
-     
-     <circle cx="470" cy="200" r="6" style="fill:var(--alt)"/>
-     <g class="badges">
-      <circle cx="290" cy="193" r="8"/><text x="290" y="194">1</text>
-      <circle cx="220" cy="318" r="8"/><text x="220" y="319">2</text>
-      <circle cx="520" cy="650" r="8"/><text x="520" y="651">3</text>
-      <circle cx="600" cy="714" r="8"/><text x="600" y="715">4</text>
-      <circle cx="438" cy="450" r="8"/><text x="438" y="451">4</text>
-      <circle cx="447" cy="520" r="8"/><text x="447" y="521">6</text>
-      <g class="b2"><circle cx="470" cy="183" r="8"/><text x="470" y="184">5</text>
-      <circle cx="456" cy="400" r="8"/><text x="456" y="401">7</text></g>
-     </g>
+    <g id="routeG"><g id="legs"></g>
+     <g id="qmark"><circle cx="203" cy="435" r="9" stroke-width="2" style="fill:var(--panel);stroke:var(--route)"/><text class="q" x="203" y="436">?</text></g>
+     <g id="badge" class="badges"></g>
     </g>
     <g id="labels"></g>
    </svg>
@@ -122,18 +110,14 @@ ol{margin:0;padding-left:20px}ol li{margin-bottom:8px}
      <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="7" stroke-dasharray="3 2" style="stroke:var(--zone)"/></svg>Staff door: used only to bring the blindfolded group in, closed to players during the game</li>
      <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="7" style="stroke:var(--crawl)"/></svg>Crawl opening into the Tunnel (the only place players crawl or crouch)</li>
      <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="7" style="stroke:var(--bucket)"/></svg>Hole in the wall with two buckets on a chain, lowered from one bathroom to the other</li>
-     <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="3" stroke-dasharray="7 5" style="stroke:var(--route)"/></svg>Group route</li>
-     <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="3" stroke-dasharray="3 4" style="stroke:var(--alt)"/></svg>Player left behind in Radio</li>
+     <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="3" stroke-dasharray="7 5" style="stroke:var(--route)"/></svg>Whole group</li>
+     <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="3" stroke-dasharray="7 5" style="stroke:var(--chase)"/></svg>Player left behind in Radio, chased</li>
+     <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="3" stroke-dasharray="7 5" style="stroke:var(--alt)"/></svg>Evacuation, guided by light</li>
+     <li><svg width="34" height="14"><rect x="2" y="1" width="30" height="12" style="fill:var(--lit)"/></svg>Lights on, group moves freely</li>
+     <li><svg width="34" height="18"><circle cx="17" cy="9" r="8" stroke-width="2" style="fill:var(--panel);stroke:var(--route)"/><text x="17" y="10" class="q">?</text></svg>Route crosses a wall with no doorway yet</li>
     </ul>
-    <ol class="steps">
-     <li>Staff lead the blindfolded group from Welcome area through the staff door and Corridor into Starting room. Players can't use that door once the game starts.</li>
-     <li>Starting room into First bathroom (through the unnamed room), back to Starting room, then through Corridor, Infirmary, Gates and Level 0 into Bars</li>
-     <li>Bars to Screw, then into the Tunnel</li>
-     <li>Back out of the Tunnel, through Bars to Radio</li>
-     <li>One player stays behind in Radio</li>
-     <li>The rest of the group returns to Infirmary</li>
-     <li>After a while the left-behind player rejoins them in Infirmary</li>
-    </ol>
+    <div class="stepper"><button id="prev" aria-label="Previous step">&larr;</button><span id="stepn"></span><button id="next" aria-label="Next step">&rarr;</button><button id="all" aria-pressed="false">All</button></div>
+    <ol class="steps" id="steps"></ol>
    </div>
    <div class="card" id="info" aria-live="polite">
     <h3>Click a room</h3>
@@ -154,8 +138,8 @@ ol{margin:0;padding-left:20px}ol li{margin-bottom:8px}
    <ol>
         <li>The four side rooms (two unnamed rooms and the two bathrooms) have no doorway into Infirmary. First and Second bathroom are joined only by the bucket hole, which players can't walk through.</li>
         <li>Radio, Bars and the hall down to Screw are one open strip with only one wall (between Radio and Bars). Where Bars stops is my guess.</li>
-    <li>Tunnel leaves Screw to the east and runs off the plan. The group goes in and comes back the same way, so its far end could be a dead end or a turnaround point.</li>
-    <li>The route stops at the reunion in Infirmary. How the group gets from there to End is not set yet.</li>
+    <li>Steps 4 and 5 go between Infirmary and Second bathroom, but the blockout has no doorway there (marked "?").</li>
+    <li>Tunnel leaves Screw to the east and runs off the plan. The group goes in and comes back the same way.</li>
    </ol>
   </div>
  </div>
@@ -192,6 +176,42 @@ const pick=id=>{const r=R.find(x=>x.id===id);document.querySelectorAll(".room").
  $("info").innerHTML=`<h3>${r.n}</h3><p><strong>Opens to:</strong> ${r.c.join(", ")}</p><p>${r.note}</p>`;};
 document.querySelectorAll(".room").forEach(g=>{g.addEventListener("click",()=>pick(g.dataset.id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(g.dataset.id)}})});
 const tog=(b,el)=>b.addEventListener("click",()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);(el.id==="doors"?[el,$("special")]:[el]).forEach(x=>x.classList.toggle("hidden",!on))});
+
+const P={W:"270,193 225,193 225,232 203,235 180,240 160,275",
+ S2B1:"160,290 158,320 158,358 140,380 140,398",
+ B1S:"140,398 140,380 158,358 158,320 175,260 203,235 225,240",
+ CI:"225,240 225,335 270,410",
+ IG:"270,410 320,410 356,430 356,500 367,560 380,606 410,606"};
+const L=[
+ {t:"Staff lead the blindfolded group from Welcome area through the staff door into Starting room.",c:"",p:P.W},
+ {t:"Starting room to First bathroom.",c:"",p:P.S2B1},
+ {t:"Back to Starting room, then through Corridor to Infirmary.",c:"",p:P.B1S+" "+P.CI},
+ {t:"Infirmary to Second bathroom.",c:"",p:"270,425 215,435 160,435",q:1},
+ {t:"Second bathroom back to Infirmary.",c:"",p:"160,445 215,445 280,445",q:1},
+ {t:"Infirmary through Corridor and Starting room to First bathroom again.",c:"",p:"270,410 225,335 225,240 203,235 175,260 158,320 158,358 140,380 140,398"},
+ {t:"Back through Starting room, Corridor, Infirmary, Gates and Level 0 into Bars, up to the door to Radio.",c:"",p:P.B1S+" "+P.CI+" "+P.IG+" 447,606 447,345"},
+ {t:"Down Bars to Screw, then crawl into the Tunnel.",c:"",p:"447,345 447,620 460,640 470,654 554,654 554,708 640,708"},
+ {t:"Out of the Tunnel, through Screw and Bars to Radio.",c:"",p:"640,708 554,708 554,654 470,654 460,640 447,620 447,240"},
+ {t:"The group splits. The main group goes through Bars, Level 0 and Gates to Infirmary. The lights are on, so they move freely between Infirmary, First bathroom and Second bathroom.",c:"",p:"440,240 440,606 410,606 380,606 367,560 356,500 356,440 280,430",lit:1},
+ {t:"The player left behind in Radio is chased all the way through Bars, Level 0 and Gates to Infirmary.",c:"chase",p:"456,240 456,614 410,614 374,614 360,560 348,500 348,450 280,450"},
+ {t:"After the evacuation order, light guides everyone from Infirmary through Gates, Level 0, Bars and Radio to End.",c:"alt",p:"280,430 "+P.IG.split(" ").slice(1).join(" ")+" 447,606 447,90 380,75"}];
+const mk={"":"arr",chase:"arr3",alt:"arr2"};
+$("legs").innerHTML=L.map((l,i)=>`<polyline class="route leg ${l.c}" data-i="${i}" points="${l.p}"/>`).join("");
+$("steps").innerHTML=L.map((l,i)=>`<li data-i="${i}" tabindex="0">${l.t}</li>`).join("");
+let cur=0;
+const show=i=>{cur=Math.max(0,Math.min(L.length-1,i));const all=$("all").getAttribute("aria-pressed")==="true";
+ document.querySelectorAll(".leg").forEach((p,k)=>{const on=k===cur;p.classList.toggle("cur",on&&!all);(on||all)?p.setAttribute("marker-end",`url(#${mk[L[k].c]})`):p.removeAttribute("marker-end")});
+ document.querySelectorAll("#steps li").forEach((li,k)=>li.classList.toggle("cur",k===cur&&!all));
+ const l=L[cur],[x,y]=l.p.split(" ")[0].split(",");
+ $("badge").innerHTML=all?"":`<g class="${l.c==="chase"?"b3":l.c==="alt"?"b2":""}"><circle cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${+y+1}">${cur+1}</text></g>`;
+ $("qmark").style.display=(all||l.q)?"":"none";
+ document.querySelectorAll(".room").forEach(g=>g.classList.toggle("lit",!all&&!!l.lit&&["inf","gates","b1","b2"].includes(g.dataset.id)));
+ $("stepn").textContent=all?"All steps":`Step ${cur+1} of ${L.length}`;$("routeG").classList.toggle("all",all)};
+$("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);
+$("all").onclick=()=>{const b=$("all");b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");show(cur)};
+document.querySelectorAll("#steps li").forEach(li=>{const go=()=>{$("all").setAttribute("aria-pressed","false");show(+li.dataset.i)};li.onclick=go;li.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+document.addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea"))return;if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
+show(0);
 tog($("tRoute"),$("routeG"));tog($("tDoors"),$("doors"));
 }
 </script>
