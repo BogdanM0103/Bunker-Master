@@ -2,14 +2,16 @@
 
 > Working title. Course: **Advanced 3D Game Project**, UPT Game Development Master's.
 > Engine: **Unity (URP)** · Platform: **PC first, mobile later** · Genre: **Reverse-horror management / tycoon**
-> Version 0.2 · 2026-11-30
+> Version 0.3 · 2026-12-11
 
 ---
 
 ## 0. Notes
 
 - The game is based on **Shelter Escape House** (Timișoara), a horror escape room in a former anti-aircraft bunker. The developer works there and has the owner's approval to use the venue as the basis for the game.
-- The game may use the real rooms, story and puzzles where useful. **Puzzle and room details for Act I are still to be provided** (see section 6.5); placeholders are used until then.
+- The game may use the real rooms, story and puzzles where useful.
+- **Act I details for steps 1–21** are in `Docs/Attachments/Act I walkthrough.md` and `Docs/Attachments/Act I level map.md`; section 6.5 summarizes them. **Steps 22–35 are still to be written** (route only so far).
+- Supporting notes (lore, room notes, devlog, playtests) live in the Obsidian vault in `Docs/`. If they conflict with this file, this file wins.
 
 ---
 
@@ -34,7 +36,12 @@ Between rounds the game plays like a **tycoon**: earn money, hire more actors, b
 
 ## 4. Setting and scope
 
-The game currently covers **only Act I: "Adăpostul" (The Shelter)** of Shelter Escape House: the visitors arrive after the last radio transmission of a lost team and must find their way out of the bunker. Act I is made of several rooms played in sequence.
+The game currently covers **only Act I: "Adăpostul" (The Shelter)** of Shelter Escape House: the visitors arrive after the last radio transmission of a lost team and must find their way out of the bunker.
+
+Act I is **not a straight line of rooms**. It is 16 areas that the group crosses back and forth, driven by a chain of puzzle **stages** (see 6.5):
+
+- **Areas:** Welcome area, Starting room, Corridor, Unnamed room (north), Unnamed room (south), First bathroom, Second bathroom, Infirmary, Dark zone, Gates, Level 0, Bars, Screw, Tunnel, Radio, End.
+- **Shape of the route:** a loop of puzzles and chases in the west block (Starting room, Corridor, unnamed rooms, bathrooms, Infirmary), then down through the Dark zone, Gates and Level 0 to Bars and Screw, a crawl through the Tunnel and back, then up to Radio, where the group splits. The exit is Radio → End.
 
 Later acts ("Bucla", "Disperarea") are not part of this design yet.
 
@@ -47,27 +54,29 @@ Visual direction: chunky low-poly concrete, flickering warm lights, green CCTV t
 ### 5.1 One round (5–10 minutes)
 
 ```
- Visitors enter Room 1
+ Visitors are led into Starting room → Stage 1 is active
         │
         ▼
  ┌───────────────────────────────────────────┐
- │ Visitors search the room for clues        │◀──────────┐
- │ (e.g. Room 1: 4 paper pieces that form    │           │
- │  1 full paper with the room instructions) │           │
+ │ Visitors work on the active stage         │◀──────────┐
+ │ (e.g. Stage 2: find 4 paper pieces that   │           │
+ │  form 1 paper → pull the lever)           │           │
  │                                           │           │
- │ Room progress bar fills over time         │           │
+ │ Stage progress bar fills over time        │           │
  │   calm visitors  → fills faster           │           │
  │   scared visitors → fills slower          │           │
  │                                           │           │
- │ GM watches CCTV and sends actors to scare │           │
+ │ GM watches CCTV, sends actors to scare    │           │
+ │ and to perform story handoffs             │           │
  └───────────────────┬───────────────────────┘           │
                      │ bar full                          │
                      ▼                                   │
-           Room complete → next room,  ──────────────────┘
-           progress bar resets to 0
+     Stage complete → next stage unlocks       ──────────┘
+     (may be in a room already visited),
+     progress bar resets to 0
 
- Last room complete before the timer ends → visitors ESCAPE (GM loses the round)
- Timer runs out first                      → visitors are STOPPED (GM wins the round)
+ Last stage complete before the timer ends → visitors ESCAPE (GM loses the round)
+ Timer runs out first                       → visitors are STOPPED (GM wins the round)
 ```
 
 ### 5.2 Between rounds (tycoon layer)
@@ -82,13 +91,13 @@ Visual direction: chunky low-poly concrete, flickering warm lights, green CCTV t
 
 ## 6. Mechanics
 
-### 6.1 Room progress bar ("buffer")
+### 6.1 Stage progress bar ("buffer")
 
-- Each room has a **progress bar** from 0 to 100%.
-- It fills continuously while visitors work on the room: searching for clues, finding items, solving the room's puzzle.
+- Act I is a chain of **stages** (puzzle objectives, see 6.5). Only one stage is active at a time, and the **progress bar belongs to the active stage**, not to a room.
+- The bar goes from 0 to 100%. It fills continuously while visitors work on the stage: searching for clues, finding items, solving the stage's puzzle.
 - **Fill speed depends on the group's fear.** A calm group fills it at full speed; a terrified group barely moves it. Finding a key clue (e.g. a paper piece) gives a small jump.
-- When it reaches 100%, the room is complete: the group moves on to the next room and the bar **empties and starts over**.
-- Clear on-screen display: room name, bar, current fill speed (arrow up/down), and the round timer.
+- When it reaches 100%, the stage is complete: the next stage unlocks (it may be in a room the group already visited) and the bar **empties and starts over**.
+- Clear on-screen display: stage name and the room it is in, bar, current fill speed (arrow up/down), and the round timer.
 
 Example fill rule (tunable in ScriptableObjects):
 
@@ -119,7 +128,14 @@ The group's progress is the sum of what each visitor contributes, so isolating a
 
 **Archetypes (MVP needs 1–2):** Brave (low fear gain), Coward (high fear gain). Possible later: Puzzle Nerd, Skeptic, Couple.
 
-**AI behaviors:** Explore/Search, Pick up clue, Solve (at a puzzle spot), React to scare (scream, flinch, run), Regroup, Hide, Freeze, Move to next room.
+**Roles:** each visitor gets a paper with a role. Two roles matter so far:
+
+- **Prospector:** must enter the Tunnel first, or the tunnel lights stay off (step 17).
+- **Communications:** stays behind in Radio when the rest of the group leaves (step 21).
+
+**Group split:** from step 22 the group splits. The main group returns to Infirmary, while the Communications visitor stays in Radio and is later chased back to the group.
+
+**AI behaviors:** Explore/Search, Pick up clue, Solve (at a puzzle spot), React to scare (scream, flinch, run), Regroup, Hide, Freeze, Move to next stage location, Follow light (guided by light, see 6.8).
 
 ### 6.3 Actors (your crew)
 
@@ -134,9 +150,23 @@ Actors are staff dressed up as monsters. You select an actor, choose an action, 
 | **Grab & abduct** | Grabs one visitor by the leg, drags them into a dark area, holds them, then releases them | That visitor stops contributing for a while and comes back terrified; the group panics |
 | **Steal shoes** | Variant of grab: steals the visitor's shoes while grabbing | Visitor moves slower for the rest of the round |
 | **Throw object** | Throws a prop toward the visitors from out of sight | Medium fear, can interrupt someone solving |
-| **Make noises** | Knocking, scratching, footsteps, growls from behind a wall | Small fear over time, can pull visitors away from clues |
+| **Make noises** | Knocking, scratching, footsteps, growls from behind a wall (e.g. bangs on the staff door to Welcome area, step 5) | Small fear over time, can pull visitors away from clues |
+| **Chase** | Actor with a shovel chases the group from room to room (steps 8–10) | Steady fear while chased; the group runs instead of searching |
 
 Each action has a **stamina cost**, a **cooldown**, and works best under certain conditions (dark room, visitor alone, visitor not looking).
+
+#### Story handoffs
+
+Some stages can only be completed when the GM **dispatches an actor** to hand something over:
+
+| Step | Handoff | Where |
+|---|---|---|
+| 3 | Lower the bucket with the key to the door between Starting room and Corridor | Actor in Second bathroom, through the hole in the wall to First bathroom |
+| 16 | Hand over the paper that sends the group to Screw and into the Tunnel | Actor behind the barred door between Bars and Radio |
+| 18 | Trade the Tunnel key for the plastic tag from Second bathroom | Actor near the end of the Tunnel |
+
+- A well-timed handoff also counts as a scare (e.g. the bucket drop usually gives a fear spike to visitors entering First bathroom).
+- **Anti-stall rule (values tunable):** while a handoff is pending, visitors lose patience and **reputation drains**. After a timeout, staff perform the handoff automatically, with no scare bonus. This stops the GM from winning by never handing anything over.
 
 ### 6.4 Stamina and the break room
 
@@ -149,9 +179,83 @@ Each action has a **stamina cost**, a **cooldown**, and works best under certain
 
 ### 6.5 Rooms and puzzles (Act I)
 
-- Act I is a sequence of rooms. **Room 1:** the visitors must find **4 paper pieces** hidden in the room that together form 1 full paper with the room instructions.
-- The remaining rooms, their clues and puzzles (including real solutions if needed) **will be specified later** by the developer. Until then each room uses a generic "find N clues, then solve" placeholder.
-- Each room defines: clue items and hiding spots, puzzle spot(s), base progress rate, camera positions, actor hiding spots (closets, dark corners), and service corridor entrances.
+Full detail: `Docs/Attachments/Act I walkthrough.md` and `Docs/Attachments/Act I level map.md`.
+
+**What connects to what:**
+
+| Room | Opens to |
+|---|---|
+| Welcome area | Corridor (staff door, closed during the game), End |
+| Starting room | Corridor, Unnamed room (north) |
+| Corridor | Welcome area (staff door, closed during the game), Starting room, Infirmary |
+| Unnamed room (north) | Starting room, First bathroom |
+| First bathroom | Unnamed room (north), Second bathroom (bucket hole only) |
+| Second bathroom | Unnamed room (south), First bathroom (bucket hole only) |
+| Unnamed room (south) | Second bathroom, Infirmary |
+| Infirmary | Corridor, Dark zone, Unnamed room (south) |
+| Dark zone | Infirmary, Gates |
+| Gates | Dark zone, Level 0 |
+| Level 0 | Gates, Bars |
+| Bars | Radio, Level 0, Screw |
+| Screw | Bars, Tunnel (crawl opening) |
+| Tunnel | Screw (crawl opening) |
+| Radio | Bars, End |
+| End | Radio, Welcome area |
+
+**Stages (steps 1–21).** Each step is one move from one room to the next:
+
+| Step | Move | What happens | Actor beat |
+|---|---|---|---|
+| 1 | Welcome area → Starting room | Staff lead the blindfolded group through the staff door into Starting room. | When the game begins, an actor locks himself in with the players, locks the door between Starting room and Corridor, scares them at the "GO" signal, then leaves through a closet while the lights are off and goes back to the admin room. |
+| 2 | Starting room → First bathroom | Find 4 paper pieces that form one paper. It tells them to pull a lever in Starting room, which unlocks the door from Corridor to Infirmary (called 3Z), and then to go to First bathroom. | |
+| 3 | First bathroom → Starting room | The bucket holds the key to the door between Starting room and Corridor. | **Handoff:** actor in Second bathroom lowers a bucket through the hole in the wall, which usually scares the players as they enter First bathroom. |
+| 4 | Starting room → Corridor | Open that door with the bucket key. | |
+| 5 | Corridor → Infirmary | If they pulled the lever at step 2, they can walk into Infirmary. | Bangs on the staff door to Welcome area scare them. |
+| 6 | Infirmary → Second bathroom (through the unnamed room) | Another 4 paper pieces form a paper: find meds in Infirmary, place them on the hospital table and retreat to 3Z. Then an alarm sounds and they can retreat to Second bathroom. | |
+| 7 | Second bathroom → Infirmary (through the unnamed room) | Find a plastic tag in a bucket and a paper that probably sends them back to First bathroom. Light guides them back to Infirmary. | |
+| 8 | Infirmary → Corridor | | Actor with a shovel chases them. |
+| 9 | Corridor → Starting room | | Still chased. |
+| 10 | Starting room → First bathroom | Break the lock on a chest using information from the paper found at step 7. | Chased all the way in. |
+| 11 | First bathroom → Starting room | The key from the chest unlocks a vault with a paper inside. | They meet the Widow. |
+| 12 | Starting room → Corridor | | |
+| 13 | Corridor → Infirmary | | |
+| 14 | Infirmary → Gates (through the dark zone) | They need another code, which opens the padlocked gate to Level 0. | |
+| 15 | Gates → Level 0 | Find the screwing device that mounts on the panel in Screw. | |
+| 16 | Level 0 → Bars, up to the door to Radio | A paper tells them to go to Screw and into the Tunnel. | **Handoff:** actor behind the barred door. |
+| 17 | Bars → Screw | Mount the screwing device on the panel. The tunnel lights come on, but only if the Prospector goes into the Tunnel first. | |
+| 18 | Screw → Tunnel | Crawl almost to the end. | **Handoff:** actor trades a key for the plastic tag from Second bathroom. |
+| 19 | Tunnel → Screw | Crawl back out. | |
+| 20 | Screw → Bars | The Tunnel key opens the barred door. | |
+| 21 | Bars → Radio | A paper says everyone returns to Infirmary except the player with the communications role, who stays in Radio. | |
+
+**Steps 22–35: route only, details TBD.**
+
+- Main group (steps 22–26): Radio → Bars → Level 0 → Gates → Infirmary. Once there the lights are on, and they move freely through Infirmary, Corridor, Starting room, both bathrooms and both unnamed rooms.
+- Communications player (steps 27–30): chased from Radio through Bars, Level 0 and Gates to Infirmary, where they rejoin the group.
+- Evacuation (steps 31–35): after an evacuation order, light guides everyone from Infirmary through Gates, Level 0, Bars and Radio to End.
+
+**Key items:**
+
+| Item | Where | Step | What it does |
+|---|---|---|---|
+| Paper pieces (4) | Starting room | 2 | Form the paper about the lever and First bathroom |
+| Lever | Starting room | 2 | Unlocks the 3Z door from Corridor to Infirmary |
+| Bucket on a chain | Bathroom wall hole | 3 | Lowered by an actor in Second bathroom; holds the Corridor door key |
+| Corridor door key | Bucket | 3 to 4 | Opens the door from Starting room to Corridor |
+| Paper pieces (4) | Infirmary | 6 | Form the paper about the meds and the retreat to 3Z |
+| Meds and hospital table | Infirmary | 6 | Placing the meds leads to the alarm |
+| Plastic tag | Second bathroom bucket | 7 | Traded in the Tunnel at step 18 |
+| Paper | Second bathroom | 7 | Holds the information for the chest lock |
+| Chest | First bathroom | 10 | Holds the vault key |
+| Vault | Starting room | 11 | Holds a paper |
+| Gate code | Gates | 14 | Opens the padlocked gate to Level 0 |
+| Screwing device | Level 0 | 15 | Mounts on the Screw panel |
+| Screw panel | Screw | 17 | Turns on the tunnel lights if the Prospector enters first |
+| Tunnel key | Actor in Tunnel | 18 | Opens the barred door between Bars and Radio |
+| Radio paper | Radio | 21 | Splits the group |
+| Role papers | Every player | Start | Includes the Prospector and the communications role |
+
+**Per stage, the game data defines:** its room, clue items and hiding spots, puzzle spot(s), what it unlocks, an optional story handoff, base progress rate. **Per room:** camera positions, actor hiding spots (closets, dark corners) and service corridor entrances.
 
 ### 6.6 CCTV and cameras
 
@@ -177,6 +281,17 @@ Spend money in the shop on:
 - **Break room upgrades** (better couch, soda machine → faster stamina recovery)
 
 Harder groups (braver visitors, faster solvers, bigger groups) arrive as reputation grows.
+
+### 6.8 Lights
+
+Lighting is part of the Act I script:
+
+- **Lights off** at the start: the actor who locks the group in Starting room leaves through a closet while the lights are off (step 1).
+- **Light guidance:** light guides the group back to Infirmary (step 7), and during the evacuation light guides everyone from Infirmary to End (steps 31–35).
+- **Lights on** after the split: once the main group is back in Infirmary (end of steps 22–26), the lights are on and they move freely through Infirmary, Corridor, Starting room, both bathrooms and both unnamed rooms.
+- **Darkness raises fear.** The Dark zone between Infirmary and Gates is unlit, and actors wait there to pounce on players in Infirmary.
+
+In the MVP, light cues are scripted per stage. GM control of the lights can come later.
 
 ---
 
@@ -237,11 +352,13 @@ Assets/
       Actors/        // ActorDefinition (stats, costume)
       Actions/       // ScareAction assets (ClosetJump, Jumpscare, Grab, StealShoes, Throw, Noise)
       Visitors/      // VisitorArchetype assets
-      Rooms/         // RoomDefinition (clues, base rate, next room)
+      Rooms/         // RoomDefinition (cameras, hiding spots, corridor entrances)
+      Stages/        // StageDefinition (room, clues, unlocks, handoff, base rate)
       Upgrades/      Balancing/
     Scripts/
       Core/          // GameManager, RoundManager, RoundTimer, EventBus, SaveSystem
-      Rooms/         // RoomController, RoomProgressBar, ClueItem, PuzzleSpot
+      Rooms/         // RoomController, StageController, StageProgressBar, ClueItem, PuzzleSpot, LockedDoor, KeyItem
+      Story/         // HandoffRequest, LightCues
       Cameras/       // CCTVCamera, CameraSwitcher, OverviewCamera
       Actors/        // ActorController, Stamina, BreakRoomBehavior
       Actions/       // ScareActionBase + one class per action
@@ -265,8 +382,8 @@ Conventions: one MonoBehaviour per file, PascalCase, ScriptableObjects hold data
 
 ### MVP (semester goal)
 
-- **Act I only**, with Room 1 (4 paper pieces) fully implemented and the next rooms as placeholders until details are provided
-- Room progress bar driven by fear; room transition and reset
+- **Act I only**, with **steps 1–7** fully implemented: 4 paper pieces → lever (3Z) → bucket key → Corridor → Infirmary meds + alarm → plastic tag. The bucket handoff (step 3) is dispatched by the GM.
+- Stage progress bar driven by fear; stage completion, unlock and reset
 - Round timer of 5–10 minutes with win/lose
 - **2–3 actors** with stamina, autonomous break room behavior and idle animations
 - At least 4 scare actions: closet jump-out, jumpscare, grab & abduct, make noises
@@ -278,7 +395,8 @@ Conventions: one MonoBehaviour per file, PascalCase, ScriptableObjects hold data
 ### Stretch
 
 - Steal shoes and throw object actions
-- All Act I rooms with real puzzles
+- Steps 8–21: Chase action, the Widow, Gates → Level 0 → Bars → Screw → Tunnel → Radio (with the step 16 and 18 handoffs)
+- Steps 22–35 once they are written: group split, chase of the Communications player, evacuation
 - More visitor archetypes and harder groups
 - Mobile (Android) build
 - Localization (EN / RO)
@@ -293,14 +411,14 @@ Conventions: one MonoBehaviour per file, PascalCase, ScriptableObjects hold data
 
 | Week | Milestone | Deliverable |
 |---|---|---|
-| 1 | Pre-production | This GDD, Act I room details from the developer, floor plan |
+| 1 | Pre-production | This GDD, Act I room details from the developer, floor plan (done: Act I walkthrough steps 1–21 and level map) |
 | 2 | Project setup | Unity + URP project, Git/LFS, folder structure, Input System |
-| 3 | Greybox level | Act I rooms + control room + break room in ProBuilder, NavMesh baked |
+| 3 | Greybox level | Act I rooms + control room + break room in ProBuilder, NavMesh baked. Fix the blockout gaps from the level map: bucket hole between First and Second bathroom, where Bars stops in the open strip from Radio down to Screw, the Tunnel running off the plan east of Screw |
 | 4 | CCTV system | RenderTexture cameras, camera panel, CCTV post effect, overview map |
-| 5 | Room progress | Progress bar, clue items (4 paper pieces), room transition and reset, round timer |
+| 5 | Stage system | Stage progress bar, steps 1–2 (4 paper pieces, lever), stage completion, unlock and reset, round timer |
 | 6 | Visitor AI v1 | Search, pick up clues, move between rooms |
 | 7 | Perception + fear | Sight/hearing, fear model, fear states, fear → progress speed |
-| 8 | **Playable prototype** | Full round with 1 actor and 2 actions, placeholder art |
+| 8 | **Playable prototype** | Full round of steps 1–7 with 1 actor and 2 actions, placeholder art |
 | 9 | Actor actions | Closet jump-out, jumpscare, grab & abduct, noises |
 | 10 | Stamina + break room | Stamina, auto-return, idle activities, crew rotation |
 | 11 | Tycoon layer | Results, money, reputation, shop, save/load |
@@ -328,10 +446,18 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 | Grab/abduct animation is complex | Start with a simple "drag along path + fade to dark", polish later |
 | Performance with many cameras | Render only the active CCTV camera at full rate, others at low rate/resolution |
 | Act I room details arrive late | Placeholder "find N clues" rooms so development isn't blocked |
+| Backtracking route confuses players | HUD shows the current stage and its room; light guidance |
+| GM stalls story handoffs forever | Anti-stall rule: reputation drain, then automatic handoff after a timeout |
 
 ## 14. Open questions
 
-- Details of every Act I room: clues, puzzles, layout (to be provided).
+- Step 6: is 3Z the Corridor, or a spot by the door between Corridor and Infirmary? The route goes from Infirmary straight to Second bathroom.
+- Step 7: does the Second bathroom paper send the players back to First bathroom?
+- Step 11: who is the Widow, and what does the vault paper say?
+- Step 14: where is the gate code found?
+- Where are the closet in Starting room and the admin room?
+- What happens in steps 22–35, after the split?
+- Anti-stall rule values: how fast reputation drains and how long until the automatic handoff.
 - Final game title.
 - How many actors can be active at once, and how many visitors per group?
 - Does scaring visitors too much ever have a downside (e.g. a visitor quits)?
