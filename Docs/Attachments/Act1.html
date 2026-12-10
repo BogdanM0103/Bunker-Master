@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;
  --bg:light-dark(#e9e7e1,#121513);--ink:light-dark(#1b201d,#e4e6e1);--mute:light-dark(#5d635e,#9aa19b);
  --floor:light-dark(#fbfaf6,#262b28);--wall:light-dark(#171b19,#e4e6e1);--door:light-dark(#5f7a1f,#a9c95a);
- --route:light-dark(#d1192f,#ff5a66);--alt:light-dark(#1f5fc4,#6aa8ff);--lit:light-dark(#ffe58a,#5a4d12);--chase:light-dark(#a3126f,#ff6ec7);--crawl:light-dark(#e07800,#ffa733);--bucket:light-dark(#0b8a84,#3fd0c8);--zone:light-dark(#8b918c,#7c847e);--sel:light-dark(#f3e6a6,#4a4524);--panel:light-dark(#f6f5f0,#1b1f1c)}
+ --route:light-dark(#d1192f,#ff5a66);--alt:light-dark(#1f5fc4,#6aa8ff);--dk:light-dark(#b9b6ad,#070908);--lit:light-dark(#ffe58a,#5a4d12);--chase:light-dark(#a3126f,#ff6ec7);--crawl:light-dark(#e07800,#ffa733);--bucket:light-dark(#0b8a84,#3fd0c8);--zone:light-dark(#8b918c,#7c847e);--sel:light-dark(#f3e6a6,#4a4524);--panel:light-dark(#f6f5f0,#1b1f1c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -53,9 +53,9 @@ button:focus-visible,.room:focus-visible{outline:3px solid var(--route);outline-
 .badges circle{fill:var(--route)}.badges .b2 circle{fill:var(--alt)}.badges text{font:700 10px Barlow,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
 .lbl{paint-order:stroke;stroke:var(--floor);stroke-width:3px;stroke-linejoin:round}
 .stepper{display:flex;align-items:center;gap:8px;margin-top:14px}.stepper span{flex:1;text-align:center;font:700 16px "Barlow Condensed",sans-serif}
-.steps{margin:10px 0 0;padding-left:24px;font-size:14px}.steps li{margin-bottom:2px;padding:4px 6px;border-radius:4px;cursor:pointer}.steps li.cur{background:var(--sel);font-weight:600}
-.leg{opacity:.14}.leg.cur{opacity:1;stroke-width:4}#routeG.all .leg{opacity:.85}
-.room.lit .fl{fill:var(--lit)}
+.steps{max-height:340px;overflow-y:auto;position:relative;margin:10px 0 0;padding-left:24px;font-size:14px}.steps li{margin-bottom:2px;padding:4px 6px;border-radius:4px;cursor:pointer}.steps li.sep{list-style:none;margin:8px 0 4px -18px;font:700 15px "Barlow Condensed",sans-serif;cursor:default}.steps li.cur{background:var(--sel);font-weight:600}
+.leg.past{opacity:.22;stroke-dasharray:none;stroke-width:2}.leg.future{display:none}.leg.cur{opacity:1;stroke-width:4}#routeG.all .leg{opacity:.8}
+.room.lit .fl{fill:var(--lit)}.room.dz .fl{fill:var(--dk)}.room.dz:hover .fl,.room.dz.on .fl{fill:var(--sel)}
 .staff{stroke:var(--zone);stroke-width:7;stroke-dasharray:3 2}
 .crawl{stroke:var(--crawl);stroke-width:7}.bucket{stroke:var(--bucket);stroke-width:7}
 .q{font:700 13px "Barlow Condensed",sans-serif;fill:var(--route);text-anchor:middle;dominant-baseline:middle}
@@ -86,16 +86,16 @@ ol{margin:0;padding-left:20px}ol li{margin-bottom:8px}
     </defs>
     <g id="rooms"></g>
     <rect x="345" y="378" width="43" height="122" class="zone"/>
+    <line x1="295" y1="335" x2="295" y2="500" class="zone"/>
     <g class="walls" id="walls"></g>
     <g class="doors" id="doors"></g>
     <g id="special"><line class="crawl" x1="485" y1="638" x2="485" y2="670"/><line class="staff" x1="212" y1="215" x2="238" y2="215"/><line class="bucket" x1="119" y1="415" x2="140" y2="415"/></g>
     <g id="routeG"><g id="legs"></g>
-     <g id="qmark"><circle cx="203" cy="435" r="9" stroke-width="2" style="fill:var(--panel);stroke:var(--route)"/><text class="q" x="203" y="436">?</text></g>
      <g id="badge" class="badges"></g>
     </g>
     <g id="labels"></g>
    </svg>
-   <figcaption>Heavy lines are walls, green bars are doorways, and the dashed box inside Infirmary is the Gates area.</figcaption>
+   <figcaption>Heavy lines are walls, green bars are doorways, and dashed lines mark open boundaries between Infirmary, the dark zone and Gates.</figcaption>
   </figure>
 
   <div class="side">
@@ -114,7 +114,6 @@ ol{margin:0;padding-left:20px}ol li{margin-bottom:8px}
      <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="3" stroke-dasharray="7 5" style="stroke:var(--chase)"/></svg>Player left behind in Radio, chased</li>
      <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="3" stroke-dasharray="7 5" style="stroke:var(--alt)"/></svg>Evacuation, guided by light</li>
      <li><svg width="34" height="14"><rect x="2" y="1" width="30" height="12" style="fill:var(--lit)"/></svg>Lights on, group moves freely</li>
-     <li><svg width="34" height="18"><circle cx="17" cy="9" r="8" stroke-width="2" style="fill:var(--panel);stroke:var(--route)"/><text x="17" y="10" class="q">?</text></svg>Route crosses a wall with no doorway yet</li>
     </ul>
     <div class="stepper"><button id="prev" aria-label="Previous step">&larr;</button><span id="stepn"></span><button id="next" aria-label="Next step">&rarr;</button><button id="all" aria-pressed="false">All</button></div>
     <ol class="steps" id="steps"></ol>
@@ -136,9 +135,8 @@ ol{margin:0;padding-left:20px}ol li{margin-bottom:8px}
   <div>
    <h2>Gaps to check in the blockout</h2>
    <ol>
-        <li>The four side rooms (two unnamed rooms and the two bathrooms) have no doorway into Infirmary. First and Second bathroom are joined only by the bucket hole, which players can't walk through.</li>
+        <li>First and Second bathroom are joined only by the bucket hole, which players can't walk through.</li>
         <li>Radio, Bars and the hall down to Screw are one open strip with only one wall (between Radio and Bars). Where Bars stops is my guess.</li>
-    <li>Steps 4 and 5 go between Infirmary and Second bathroom, but the blockout has no doorway there (marked "?").</li>
     <li>Tunnel leaves Screw to the east and runs off the plan. The group goes in and comes back the same way.</li>
    </ol>
   </div>
@@ -153,9 +151,10 @@ const R=[
  {id:"nn1",n:"Unnamed room (north)",nl:1,p:"117,338 203,338 203,380 117,380",l:[160,359],s:1,c:["Starting room","First bathroom"],note:"Unnamed side room."},
  {id:"b1",n:"First bathroom",p:"117,380 203,380 203,415 117,415",l:[160,398],s:1,c:["Unnamed room (north)","Second bathroom (bucket hole only)"],note:"No walk-through door to Second bathroom. A hole in the wall lets two buckets on a chain pass items across."},
  {id:"b2",n:"Second bathroom",p:"117,415 203,415 203,455 117,455",l:[160,435],s:1,c:["Unnamed room (south)","First bathroom (bucket hole only)"],note:"The bucket hole is in the top-left corner of the room, in the wall shared with First bathroom."},
- {id:"nn2",n:"Unnamed room (south)",nl:1,p:"117,455 203,455 203,500 117,500",l:[160,478],s:1,c:["Second bathroom"],note:"Unnamed side room."},
- {id:"inf",n:"Infirmary",p:"203,335 347,335 388,378 388,500 203,500",l:[275,415],c:["Corridor","Gates"],note:"Largest room on the west side."},
- {id:"gates",n:"Gates",p:"345,378 388,378 388,500 345,500",l:[376,440],rot:1,c:["Infirmary","Level 0"],note:"East strip of Infirmary, ends in the doorway to Level 0."},
+ {id:"nn2",n:"Unnamed room (south)",nl:1,p:"117,455 203,455 203,500 117,500",l:[160,478],s:1,c:["Second bathroom","Infirmary"],note:"Unnamed side room between Infirmary and Second bathroom."},
+ {id:"inf",n:"Infirmary",p:"203,335 295,335 295,500 203,500",l:[249,380],c:["Corridor","Dark zone","Unnamed room (south)"],note:"Lit area where the players sit. Open on its east side to the dark zone."},
+ {id:"dark",n:"Dark zone",p:"295,335 347,335 388,378 345,378 345,500 295,500",l:[320,455],s:1,dz:1,c:["Infirmary","Gates"],note:"Unlit space between Infirmary and Gates. Actors wait here to pounce on the players sitting in Infirmary."},
+ {id:"gates",n:"Gates",p:"345,378 388,378 388,500 345,500",l:[376,440],rot:1,c:["Dark zone","Level 0"],note:"East strip past the dark zone, ends in the doorway to Level 0."},
  {id:"lvl0",n:"Level 0",p:"345,500 388,500 388,512 410,512 410,637 324,637 324,512 345,512",l:[350,592],c:["Gates","Bars"],note:"Joins the west block to the east hall."},
  {id:"grilaj",n:"Bars",p:"410,328 485,328 485,637 410,637",l:[465,365],c:["Radio","Level 0","Screw"],note:"Long open hall. No wall marks where Bars ends."},
  {id:"radio",n:"Radio",p:"410,140 485,140 485,328 410,328",l:[465,250],rot:1,c:["Bars","End"],note:"Open to End at the north."},
@@ -164,10 +163,10 @@ const R=[
  {id:"tun",n:"Tunnel",p:"485,638 567,638 567,697 645,697 645,720 542,720 542,670 485,670",l:[515,654],s:1,c:["Screw (crawl opening)"],note:"Entered by crawling or crouching from Screw. Runs off the plan to the east."},
  {id:"scrib",n:"Welcome area",p:"117,172 300,172 300,165 345,165 345,215 117,215",l:[165,193],c:["Corridor (staff door, closed during the game)","End"],note:"Where the game master welcomes visitors and explains the rules. Visitors are then led blindfolded through the staff door and Corridor into Starting room. Players cannot use that door during the game."}
 ];
-const W=[[300,42,485,42],[300,42,300,172],[300,172,117,172],[117,172,117,500],[300,165,312,165],[330,165,345,165],[345,165,345,110],[345,110,410,110],[410,110,410,595],[410,617,410,723],[485,42,485,638],[485,670,485,723],[410,723,485,723],[410,328,433,328],[460,328,485,328],[324,637,450,637],[470,637,485,637],[324,512,324,637],[324,512,345,512],[345,500,345,512],[388,500,388,512],[388,512,410,512],[117,500,345,500],[367,500,388,500],[388,378,388,500],[347,335,388,378],[233,335,347,335],[203,335,215,335],[247,218,247,335],[203,218,203,223],[203,247,203,500],[117,215,212,215],[238,215,345,215],[345,165,345,215],[117,338,152,338],[165,338,203,338],[117,380,133,380],[148,380,203,380],[140,415,203,415],[117,455,128,455],[142,455,203,455]];
-const D=[[152,338,165,338],[133,380,148,380],[128,455,142,455],[215,335,233,335],[345,500,367,500],[410,595,410,617],[433,328,460,328],[450,637,470,637],[312,165,330,165],[203,223,203,247]];
+const W=[[300,42,485,42],[300,42,300,172],[300,172,117,172],[117,172,117,500],[300,165,312,165],[330,165,345,165],[345,165,345,110],[345,110,410,110],[410,110,410,595],[410,617,410,723],[485,42,485,638],[485,670,485,723],[410,723,485,723],[410,328,433,328],[460,328,485,328],[324,637,450,637],[470,637,485,637],[324,512,324,637],[324,512,345,512],[345,500,345,512],[388,500,388,512],[388,512,410,512],[117,500,345,500],[367,500,388,500],[388,378,388,500],[347,335,388,378],[233,335,347,335],[203,335,215,335],[247,218,247,335],[203,218,203,223],[203,247,203,468],[203,490,203,500],[117,215,212,215],[238,215,345,215],[345,165,345,215],[117,338,152,338],[165,338,203,338],[117,380,133,380],[148,380,203,380],[140,415,203,415],[117,455,128,455],[142,455,203,455]];
+const D=[[152,338,165,338],[133,380,148,380],[128,455,142,455],[215,335,233,335],[345,500,367,500],[410,595,410,617],[433,328,460,328],[450,637,470,637],[312,165,330,165],[203,223,203,247],[203,468,203,490]];
 const $=id=>document.getElementById(id);
-$("rooms").innerHTML=R.map(r=>`<g class="room" data-id="${r.id}" tabindex="0" role="button" aria-label="${r.n}"><polygon class="fl" points="${r.p}"/></g>`).join("");
+$("rooms").innerHTML=R.map(r=>`<g class="room${r.dz?" dz":""}" data-id="${r.id}" tabindex="0" role="button" aria-label="${r.n}"><polygon class="fl" points="${r.p}"/></g>`).join("");
 $("walls").innerHTML=W.map(w=>`<line x1="${w[0]}" y1="${w[1]}" x2="${w[2]}" y2="${w[3]}"/>`).join("")+`<polyline points="485,638 567,638 567,697 645,697"/><polyline points="485,670 542,670 542,720 645,720"/>`;
 $("doors").innerHTML=D.map(d=>`<line x1="${d[0]}" y1="${d[1]}" x2="${d[2]}" y2="${d[3]}"/>`).join("");
 $("labels").innerHTML=R.filter(r=>!r.nl).map(r=>`<text class="lbl${r.s?" s":""}" x="${r.l[0]}" y="${r.l[1]}"${r.rot?` transform="rotate(90 ${r.l[0]} ${r.l[1]})"`:""}>${r.n}</text>`).join("");
@@ -177,39 +176,54 @@ const pick=id=>{const r=R.find(x=>x.id===id);document.querySelectorAll(".room").
 document.querySelectorAll(".room").forEach(g=>{g.addEventListener("click",()=>pick(g.dataset.id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(g.dataset.id)}})});
 const tog=(b,el)=>b.addEventListener("click",()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);(el.id==="doors"?[el,$("special")]:[el]).forEach(x=>x.classList.toggle("hidden",!on))});
 
-const P={W:"270,193 225,193 225,232 203,235 180,240 160,275",
- S2B1:"160,290 158,320 158,358 140,380 140,398",
- B1S:"140,398 140,380 158,358 158,320 175,260 203,235 225,240",
- CI:"225,240 225,335 270,410",
- IG:"270,410 320,410 356,430 356,500 367,560 380,606 410,606"};
-const L=[
- {t:"Staff lead the blindfolded group from Welcome area through the staff door into Starting room.",c:"",p:P.W},
- {t:"Starting room to First bathroom.",c:"",p:P.S2B1},
- {t:"Back to Starting room, then through Corridor to Infirmary.",c:"",p:P.B1S+" "+P.CI},
- {t:"Infirmary to Second bathroom.",c:"",p:"270,425 215,435 160,435",q:1},
- {t:"Second bathroom back to Infirmary.",c:"",p:"160,445 215,445 280,445",q:1},
- {t:"Infirmary through Corridor and Starting room to First bathroom again.",c:"",p:"270,410 225,335 225,240 203,235 175,260 158,320 158,358 140,380 140,398"},
- {t:"Back through Starting room, Corridor, Infirmary, Gates and Level 0 into Bars, up to the door to Radio.",c:"",p:P.B1S+" "+P.CI+" "+P.IG+" 447,606 447,345"},
- {t:"Down Bars to Screw, then crawl into the Tunnel.",c:"",p:"447,345 447,620 460,640 470,654 554,654 554,708 640,708"},
- {t:"Out of the Tunnel, through Screw and Bars to Radio.",c:"",p:"640,708 554,708 554,654 470,654 460,640 447,620 447,240"},
- {t:"The group splits. The main group goes through Bars, Level 0 and Gates to Infirmary. The lights are on, so they move freely between Infirmary, First bathroom and Second bathroom.",c:"",p:"440,240 440,606 410,606 380,606 367,560 356,500 356,440 280,430",lit:1},
- {t:"The player left behind in Radio is chased all the way through Bars, Level 0 and Gates to Infirmary.",c:"chase",p:"456,240 456,614 410,614 374,614 360,560 348,500 348,450 280,450"},
- {t:"After the evacuation order, light guides everyone from Infirmary through Gates, Level 0, Bars and Radio to End.",c:"alt",p:"280,430 "+P.IG.split(" ").slice(1).join(" ")+" 447,606 447,90 380,75"}];
+const P={
+ "Welcome area>Starting room":"270,193 225,200 225,225 203,235 185,245 160,285",
+ "Starting room>First bathroom":"160,285 158,338 158,358 140,380 145,398",
+ "Starting room>Corridor":"160,285 185,245 203,235 225,250 225,280",
+ "Corridor>Infirmary":"225,280 224,335 250,420",
+ "Infirmary>Second bathroom":"250,425 230,479 203,479 165,479 135,468 135,455 150,435",
+ "Infirmary>Gates":"250,425 320,432 366,440",
+ "Gates>Level 0":"366,440 356,500 367,565",
+ "Level 0>Bars":"367,565 380,606 410,606 447,606 447,345",
+ "Bars>Screw":"447,345 447,620 460,637 447,685",
+ "Screw>Tunnel":"447,685 470,654 485,654 554,654 554,708 625,708",
+ "Bars>Radio":"447,345 447,328 447,240",
+ "Radio>End":"447,240 447,110 380,75"};
+const path=(a,b)=>{if(P[a+">"+b])return P[a+">"+b].split(" ").map(p=>p.split(",").map(Number));return P[b+">"+a].split(" ").reverse().map(p=>p.split(",").map(Number))};
+const S=[];
+const add=(rooms,c,txt,extra)=>{for(let i=0;i<rooms.length-1;i++)S.push(Object.assign({a:rooms[i],b:rooms[i+1],c:c||"",t:txt&&txt[i]},extra||{}))};
+add(["Welcome area","Starting room"],"",["Staff lead the blindfolded group through the staff door into Starting room."]);
+add(["Starting room","First bathroom","Starting room","Corridor","Infirmary","Second bathroom","Infirmary","Corridor","Starting room","First bathroom","Starting room","Corridor","Infirmary","Gates","Level 0"]);
+add(["Level 0","Bars"],"",["Level 0 into Bars, up to the door to Radio."]);
+add(["Bars","Screw","Tunnel","Screw","Bars","Radio"],"",[0,"Screw into the Tunnel, crawling or crouching through the opening.","Back out of the Tunnel into Screw."]);
+const split=S.length;
+add(["Radio","Bars","Level 0","Gates","Infirmary"],"",["The group splits. The main group leaves Radio for Bars, while one player stays behind."]);
+S.push({a:"Infirmary",b:null,c:"",t:"Lights on: the main group moves freely through Infirmary, Corridor, Starting room, both bathrooms and the unnamed rooms.",lit:1});
+add(["Radio","Bars","Level 0","Gates","Infirmary"],"chase",["The player left behind is chased out of Radio into Bars."]);
+add(["Infirmary","Gates","Level 0","Bars","Radio","End"],"alt",["Evacuation order: light guides everyone from Infirmary to Gates."]);
+const used={};
+const off=(pts,d)=>{if(!d)return pts;return pts.map((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];let dx=b[0]-a[0],dy=b[1]-a[1];const L=Math.hypot(dx,dy)||1;return[p[0]-dy/L*d,p[1]+dx/L*d]})};
+S.forEach((s,i)=>{if(!s.b){s.pts=null;return}const bars=s.a==="Bars"||s.b==="Bars";const k=bars?"Bars":[s.a,s.b].sort().join("|");const n=used[k]=(used[k]||0)+1;const d=[0,1,-1,2,-2,3,-3,4,-4,5,-5][(n-1)%11]*(bars?3.5:4);
+ s.pts=off(path(s.a,s.b),d);if(!s.t)s.t=`${s.a} to ${s.b}.`;if(!s.c&&[s.a,s.b].includes("Gates")&&[s.a,s.b].includes("Infirmary"))s.t=`${s.a} through the dark zone to ${s.b}.`;if(!s.c&&[s.a,s.b].includes("Second bathroom")&&[s.a,s.b].includes("Infirmary"))s.t=`${s.a} through the unnamed room to ${s.b}.`;
+ if(s.c==="chase"&&!s.t.startsWith("The player"))s.t=`Chased: ${s.a} to ${s.b}.`;if(s.c==="alt"&&!s.t.startsWith("Evac"))s.t=`Guided by light: ${s.a} to ${s.b}.`});
+const L=S;
 const mk={"":"arr",chase:"arr3",alt:"arr2"};
-$("legs").innerHTML=L.map((l,i)=>`<polyline class="route leg ${l.c}" data-i="${i}" points="${l.p}"/>`).join("");
-$("steps").innerHTML=L.map((l,i)=>`<li data-i="${i}" tabindex="0">${l.t}</li>`).join("");
+$("legs").innerHTML=L.map((l,i)=>l.pts?`<polyline class="route leg ${l.c}" points="${l.pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}"/>`:`<g></g>`).join("");
+$("steps").innerHTML=L.map((l,i)=>`${i===split?'<li class="sep" aria-hidden="true">The group splits</li>':""}<li data-i="${i}" tabindex="0" value="${i+1}">${l.t}</li>`).join("");
 let cur=0;
+const anchor={"Infirmary":[250,425]};
 const show=i=>{cur=Math.max(0,Math.min(L.length-1,i));const all=$("all").getAttribute("aria-pressed")==="true";
- document.querySelectorAll(".leg").forEach((p,k)=>{const on=k===cur;p.classList.toggle("cur",on&&!all);(on||all)?p.setAttribute("marker-end",`url(#${mk[L[k].c]})`):p.removeAttribute("marker-end")});
- document.querySelectorAll("#steps li").forEach((li,k)=>li.classList.toggle("cur",k===cur&&!all));
- const l=L[cur],[x,y]=l.p.split(" ")[0].split(",");
- $("badge").innerHTML=all?"":`<g class="${l.c==="chase"?"b3":l.c==="alt"?"b2":""}"><circle cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${+y+1}">${cur+1}</text></g>`;
- $("qmark").style.display=(all||l.q)?"":"none";
- document.querySelectorAll(".room").forEach(g=>g.classList.toggle("lit",!all&&!!l.lit&&["inf","gates","b1","b2"].includes(g.dataset.id)));
- $("stepn").textContent=all?"All steps":`Step ${cur+1} of ${L.length}`;$("routeG").classList.toggle("all",all)};
+ [...$("legs").children].forEach((p,k)=>{if(p.tagName!=="polyline")return;const on=k===cur;p.classList.toggle("cur",on&&!all);p.classList.toggle("past",!all&&k<cur);p.classList.toggle("future",!all&&k>cur);
+  (on||all)?p.setAttribute("marker-end",`url(#${mk[L[k].c]})`):p.removeAttribute("marker-end")});
+ document.querySelectorAll("#steps li[data-i]").forEach(li=>li.classList.toggle("cur",+li.dataset.i===cur&&!all));
+ const l=L[cur],[x,y]=l.pts?l.pts[0]:anchor[l.a];
+ $("badge").innerHTML=all?"":`<g class="${l.c==="chase"?"b3":l.c==="alt"?"b2":""}"><circle cx="${x}" cy="${y}" r="10"/><text x="${x}" y="${y+1}">${cur+1}</text></g>`;
+  document.querySelectorAll(".room").forEach(g=>g.classList.toggle("lit",!all&&!!l.lit&&["inf","corr","start","b1","b2","nn1","nn2"].includes(g.dataset.id)));
+ $("stepn").textContent=all?"All steps":`Step ${cur+1} of ${L.length}`;$("routeG").classList.toggle("all",all);
+ const li=document.querySelector(`#steps li[data-i="${cur}"]`),box=$("steps");if(li&&!all){const t=li.offsetTop-box.offsetTop;if(t<box.scrollTop||t>box.scrollTop+box.clientHeight-40)box.scrollTop=t-box.clientHeight/2}};
 $("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);
 $("all").onclick=()=>{const b=$("all");b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");show(cur)};
-document.querySelectorAll("#steps li").forEach(li=>{const go=()=>{$("all").setAttribute("aria-pressed","false");show(+li.dataset.i)};li.onclick=go;li.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+document.querySelectorAll("#steps li[data-i]").forEach(li=>{const go=()=>{$("all").setAttribute("aria-pressed","false");show(+li.dataset.i)};li.onclick=go;li.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
 document.addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea"))return;if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
 show(0);
 tog($("tRoute"),$("routeG"));tog($("tDoors"),$("doors"));
