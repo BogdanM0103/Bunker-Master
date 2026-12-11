@@ -128,6 +128,8 @@ The group's progress is the sum of what each visitor contributes, so isolating a
 
 **Archetypes (MVP needs 1–2):** Brave (low fear gain), Coward (high fear gain). Possible later: Puzzle Nerd, Skeptic, Couple.
 
+**Group size:** the MVP uses a fixed group of **4** visitors. Later, groups are **3–6**, with bigger groups arriving as reputation grows. The minimum of 3 keeps a real group after the split, when the Communications visitor stays in Radio. (The real venue takes groups of 2–6 players for Act I.)
+
 **Roles:** each visitor gets a paper with a role. Two roles matter so far:
 
 - **Prospector:** must enter the Tunnel first, or the tunnel lights stay off (step 17).
@@ -155,6 +157,8 @@ Actors are staff dressed up as monsters. You select an actor, choose an action, 
 
 Each action has a **stamina cost**, a **cooldown**, and works best under certain conditions (dark room, visitor alone, visitor not looking).
 
+**Active cap:** only a limited number of actors can be in the bunker at once. The cap starts at **2**, and you start with **3 hired** actors; the rest wait in the break room. An actor doing a story handoff (below) uses an active slot. The cap can be raised in the shop (see 6.7). (The real venue runs Act I with 1–2 actors on shift.)
+
 #### Story handoffs
 
 Some stages can only be completed when the GM **dispatches an actor** to hand something over:
@@ -176,6 +180,7 @@ Some stages can only be completed when the GM **dispatches an actor** to hand so
 - In the break room they recover by doing idle activities: **drinking soda, smoking a cigarette, scrolling on their phone**, etc. (animated, visible from the GM's camera).
 - You can also send an actor on break early. A recovered actor is ready to be sent back in.
 - Since you can't keep everyone active at once, **rotating your crew** is the main strategic layer during a round.
+- Because the active cap is below the crew size, someone is always resting, so rotation never stops.
 
 ### 6.5 Rooms and puzzles (Act I)
 
@@ -279,6 +284,7 @@ Spend money in the shop on:
 - **Props** (throwable objects, closets/hiding spots, noise makers)
 - **Cameras** (cover more of the bunker)
 - **Break room upgrades** (better couch, soda machine → faster stamina recovery)
+- **Active cap** (more actors in the bunker at once: 2 → 3 → 4)
 
 Harder groups (braver visitors, faster solvers, bigger groups) arrive as reputation grows.
 
@@ -385,7 +391,8 @@ Conventions: one MonoBehaviour per file, PascalCase, ScriptableObjects hold data
 - **Act I only**, with **steps 1–7** fully implemented: 4 paper pieces → lever (3Z) → bucket key → Corridor → Infirmary meds + alarm → plastic tag. The bucket handoff (step 3) is dispatched by the GM.
 - Stage progress bar driven by fear; stage completion, unlock and reset
 - Round timer of 5–10 minutes with win/lose
-- **2–3 actors** with stamina, autonomous break room behavior and idle animations
+- **3 hired actors, 2 active at once**, with stamina, autonomous break room behavior and idle animations
+- A fixed group of **4 visitors**
 - At least 4 scare actions: closet jump-out, jumpscare, grab & abduct, make noises
 - 1–2 visitor archetypes with perception and fear AI
 - CCTV cameras + overview map
@@ -459,5 +466,4 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 - What happens in steps 22–35, after the split?
 - Anti-stall rule values: how fast reputation drains and how long until the automatic handoff.
 - Final game title.
-- How many actors can be active at once, and how many visitors per group?
 - Does scaring visitors too much ever have a downside (e.g. a visitor quits)?

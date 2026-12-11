@@ -7,7 +7,7 @@ Tick items off as you go. Rules and details live in the GDD (`CLAUDE.md`); secti
 - [x] GDD written (v0.2)
 - [ ] Act I room details: clues, puzzles, layout for every room (§6.5, §14)
 - [x] Floor plan of Act I
-- [ ] Decide: visitors per group, max active actors (§14)
+- [x] Decide: visitors per group, max active actors (§14)
 
 ## Week 2 – Project setup
 - [x] Unity + URP project
