@@ -14,9 +14,7 @@ Heavy lines are walls, green bars are doorways, and dashed lines mark open bound
 - Evacuation, guided by light
 - Lights on, group moves freely
 
-Step 1 of 35
-
-**Step 1** When the game begins, an actor locks himself in with the players and locks the door between Starting room and Corridor. He scares them at the "GO" signal, then leaves through a closet while the lights are off and goes back to the admin room.
+All steps
 
 1. Staff lead the blindfolded group through the staff door into Starting room.
 2. Starting room to First bathroom.

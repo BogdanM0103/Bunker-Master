@@ -151,7 +151,7 @@ ol{margin:0;padding-left:20px}ol li{margin-bottom:8px}
 <script>
 {
 const R=[
- {id:"start",n:"Starting room",p:"117,218 203,218 203,338 117,338",l:[160,280],c:["Corridor","Unnamed room (north)"],note:"Player spawn."},
+ {id:"start",n:"Starting room",p:"117,218 203,218 203,338 117,338",l:[165,248],c:["Corridor","Unnamed room (north)"],note:"Player spawn."},
  {id:"corr",n:"Corridor",p:"203,218 247,218 247,335 203,335",l:[225,270],rot:1,c:["Welcome area (staff door, closed during the game)","Starting room","Infirmary"],note:"Narrow passage north of Infirmary."},
  {id:"nn1",n:"Unnamed room (north)",nl:1,p:"117,338 203,338 203,380 117,380",l:[160,359],s:1,c:["Starting room","First bathroom"],note:"Unnamed side room."},
  {id:"b1",n:"First bathroom",p:"117,380 203,380 203,415 117,415",l:[160,398],s:1,c:["Unnamed room (north)","Second bathroom (bucket hole only)"],note:"No walk-through door to Second bathroom. A hole in the wall lets two buckets on a chain pass items across."},
@@ -213,22 +213,22 @@ S.forEach((s,i)=>{if(!s.b){s.pts=null;return}const bars=s.a==="Bars"||s.b==="Bar
  if(s.c==="chase"&&!s.t.startsWith("The player"))s.t=`Chased: ${s.a} to ${s.b}.`;if(s.c==="alt"&&!s.t.startsWith("Evac"))s.t=`Guided by light: ${s.a} to ${s.b}.`});
 const INFO={
 1:["When the game begins, an actor locks himself in with the players and locks the door between Starting room and Corridor. He scares them at the \"GO\" signal, then leaves through a closet while the lights are off and goes back to the admin room."],
-2:["The players look for 4 paper pieces that form one whole paper. It tells them to pull a lever in Starting room, which unlocks the door from Corridor to Infirmary (3Z), and then to move to First bathroom.",[[132,240,"Lever"]]],
-3:["An actor sitting in Second bathroom lowers a bucket through the hole in the wall. It usually scares the players as they enter First bathroom. Inside is the key to the door between Starting room and Corridor.",[[128,422,"Bucket"]]],
+2:["The players look for 4 paper pieces that form one whole paper. It tells them to pull a lever in the bottom-right corner of Starting room, which unlocks the door from Corridor to Infirmary (3Z), and then to move to First bathroom.",[[193,328,"Lever","l"]]],
+3:["An actor sitting in Second bathroom lowers a bucket through the hole in the wall. It usually scares the players as they enter First bathroom. The bucket hangs in First bathroom, and inside it is the key to the door between Starting room and Corridor.",[[127,405,"Bucket with key"]]],
 4:["The players use the bucket key to open the door to Corridor.",[[203,235,"Key door"]]],
 5:["Bangs on the staff door to Welcome area scare the players. If they pulled the lever at step 2, they can walk straight into Infirmary through 3Z.",[[225,215,"Bangs"],[224,335,"3Z"]]],
-6:["Another 4 paper pieces form a paper telling them to find meds in Infirmary, place them on the hospital table and retreat to 3Z. Once they do, an alarm sounds and they can retreat to Second bathroom.",[[240,360,"Hospital table"]]],
-7:["In Second bathroom they find a plastic tag in a bucket and a paper that probably sends them back to First bathroom. Light guides them to Infirmary.",[[180,440,"Tag"]]],
+6:["Another 4 paper pieces form a paper telling them to find meds in Infirmary, place them on the hospital table (center-left of Infirmary) and retreat to 3Z. Once they do, an alarm sounds and they can retreat to Second bathroom.",[[218,418,"Hospital table"]]],
+7:["In Second bathroom they find a plastic tag in a bucket in the top-left corner and a paper that probably sends them back to First bathroom. Light guides them to Infirmary.",[[127,425,"Tag"]]],
 8:["An actor with a shovel chases them into Corridor."],
 9:["Still chased, they run into Starting room."],
 10:["Chased into First bathroom. They break the lock on a chest, using information from the paper found at step 7.",[[185,398,"Chest"]]],
-11:["Back in Starting room they use the key from the chest to unlock a vault with a paper inside. Here they meet the Widow.",[[182,305,"Vault"]]],
+11:["Back in Starting room they use the key from the chest to unlock a vault on the middle-left of the room, with a paper inside. Here they meet the Widow.",[[126,278,"Vault"]]],
 12:["On the way to Gates, where they need another code."],
 13:["On the way to Gates, where they need another code."],
 14:["At Gates they find a code that opens the padlocked gate to Level 0.",[[356,500,"Padlock"]]],
 15:["In Level 0 they need to find the screwing device that mounts on the panel in Screw.",[[350,545,"Screwing device"]]],
 16:["At Bars, an actor behind the barred door to Radio hands them a paper telling them to go to Screw and into the Tunnel.",[[447,328,"Barred door"]]],
-17:["They mount the screwing device on the panel and the tunnel lights come on. The player with the Prospector role must go into the Tunnel first, or the lights stay off. Each player gets a paper with a role.",[[430,705,"Panel"]]],
+17:["They mount the screwing device on the panel in the bottom-right corner of Screw and the tunnel lights come on. The player with the Prospector role must go into the Tunnel first, or the lights stay off. Each player gets a paper with a role.",[[476,714,"Panel","l"]]],
 18:["Near the end of the Tunnel, an actor trades them a key for the plastic tag from Second bathroom.",[[605,708,"Actor with key"]]],
 19:["The players crawl back out into Screw."],
 20:["From Screw to Bars, where the key from the Tunnel opens the barred door.",[[447,328,"Barred door"]]],
@@ -245,7 +245,7 @@ const show=i=>{cur=Math.max(0,Math.min(L.length-1,i));const all=$("all").getAttr
  document.querySelectorAll("#steps li[data-i]").forEach(li=>li.classList.toggle("cur",+li.dataset.i===cur&&!all));
  const l=L[cur],[x,y]=l.pts?l.pts[0]:anchor[l.a];
  const d=INFO[cur+1];$("what").innerHTML=all||!d?"":`<b>Step ${cur+1}</b>${d[0]}`;
- $("props").innerHTML=all||!d||!d[1]?"":d[1].map(([x,y,t])=>`<g class="prop"><path d="M${x} ${y-6}L${x+6} ${y}L${x} ${y+6}L${x-6} ${y}Z"/><text class="plbl" x="${x+9}" y="${y-8}">${t}</text></g>`).join("");
+ $("props").innerHTML=all||!d||!d[1]?"":d[1].map(([x,y,t,a])=>`<g class="prop"><path d="M${x} ${y-6}L${x+6} ${y}L${x} ${y+6}L${x-6} ${y}Z"/><text class="plbl" x="${a?x-9:x+9}" y="${y-8}"${a?' text-anchor="end"':""}>${t}</text></g>`).join("");
  $("badge").innerHTML=all?"":`<g class="${l.c==="chase"?"b3":l.c==="alt"?"b2":""}"><circle cx="${x}" cy="${y}" r="10"/><text x="${x}" y="${y+1}">${cur+1}</text></g>`;
   document.querySelectorAll(".room").forEach(g=>g.classList.toggle("lit",!all&&!!l.lit&&["inf","corr","start","b1","b2","nn1","nn2"].includes(g.dataset.id)));
  $("stepn").textContent=all?"All steps":`Step ${cur+1} of ${L.length}`;$("routeG").classList.toggle("all",all);

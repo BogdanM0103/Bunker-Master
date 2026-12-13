@@ -21,7 +21,7 @@ You are the **Game Master** of a horror escape room in an old bunker. Watch the 
 
 ## 2. Concept
 
-Most horror games put you in the victim's shoes. This one flips it: you sit in the control room. A group of AI visitors enters the bunker and tries to complete each room and escape. A round lasts **about 5–10 real minutes**. Your job as GM is to **stop them from escaping before the time runs out**.
+Most horror games put you in the victim's shoes. This one flips it: you sit in the control room. A group of AI visitors enters the bunker and tries to complete each stage and escape. A round lasts **about 5–10 real minutes**. Your job as GM is to **stop them from escaping before the time runs out**.
 
 Visitors who are calm search fast and solve fast. Visitors who are scared search slowly, fumble, and lose time. So fear is your weapon: the scarier you are, the slower they progress. But your actors have limited stamina, so you have to choose when and how to scare.
 
@@ -30,7 +30,7 @@ Between rounds the game plays like a **tycoon**: earn money, hire more actors, b
 ## 3. Pillars
 
 1. **You are the puppet master.** Information (cameras, fear levels, progress bar) plus timing equals power.
-2. **Fear slows them down.** Every scare has a visible effect on the room progress bar.
+2. **Fear slows them down.** Every scare has a visible effect on the stage progress bar.
 3. **Your crew is human.** Actors get tired, go on break, and come back. Managing rotation is the core skill.
 4. **Spooky-cute, not gory.** Stylized low-poly / cartoon look. Funny and creepy at the same time.
 
@@ -244,21 +244,23 @@ Full detail: `Docs/Attachments/Act I walkthrough.md` and `Docs/Attachments/Act I
 | Item | Where | Step | What it does |
 |---|---|---|---|
 | Paper pieces (4) | Starting room | 2 | Form the paper about the lever and First bathroom |
-| Lever | Starting room | 2 | Unlocks the 3Z door from Corridor to Infirmary |
-| Bucket on a chain | Bathroom wall hole | 3 | Lowered by an actor in Second bathroom; holds the Corridor door key |
+| Lever | Starting room (bottom-right corner) | 2 | Unlocks the 3Z door from Corridor to Infirmary |
+| Bucket on a chain | Bathroom wall hole; hangs in First bathroom | 3 | Lowered by an actor in Second bathroom; holds the Corridor door key |
 | Corridor door key | Bucket | 3 to 4 | Opens the door from Starting room to Corridor |
 | Paper pieces (4) | Infirmary | 6 | Form the paper about the meds and the retreat to 3Z |
-| Meds and hospital table | Infirmary | 6 | Placing the meds leads to the alarm |
-| Plastic tag | Second bathroom bucket | 7 | Traded in the Tunnel at step 18 |
+| Meds and hospital table | Infirmary (table center-left) | 6 | Placing the meds leads to the alarm |
+| Plastic tag | Second bathroom bucket (top-left corner) | 7 | Traded in the Tunnel at step 18 |
 | Paper | Second bathroom | 7 | Holds the information for the chest lock |
 | Chest | First bathroom | 10 | Holds the vault key |
-| Vault | Starting room | 11 | Holds a paper |
+| Vault | Starting room (middle-left) | 11 | Holds a paper |
 | Gate code | Gates | 14 | Opens the padlocked gate to Level 0 |
 | Screwing device | Level 0 | 15 | Mounts on the Screw panel |
-| Screw panel | Screw | 17 | Turns on the tunnel lights if the Prospector enters first |
+| Screw panel | Screw (bottom-right corner) | 17 | Turns on the tunnel lights if the Prospector enters first |
 | Tunnel key | Actor in Tunnel | 18 | Opens the barred door between Bars and Radio |
 | Radio paper | Radio | 21 | Splits the group |
 | Role papers | Every player | Start | Includes the Prospector and the communications role |
+
+Positions are as seen on the level map, north up.
 
 **Per stage, the game data defines:** its room, clue items and hiding spots, puzzle spot(s), what it unlocks, an optional story handoff, base progress rate. **Per room:** camera positions, actor hiding spots (closets, dark corners) and service corridor entrances.
 
@@ -315,7 +317,7 @@ Designed for **tap/click only** from day one so the mobile port is easy.
 | Send actor on break | Break button | Tap button |
 
 HUD layout (landscape):
-- **Top:** round timer, current room name, **room progress bar** with fill-speed indicator.
+- **Top:** round timer, current stage name and its room, **stage progress bar** with fill-speed indicator.
 - **Center:** CCTV feed (or overview map).
 - **Right:** camera list with thumbnails.
 - **Bottom:** actor portraits with stamina bars and status (active / tired / on break), action buttons for the selected actor.
@@ -330,7 +332,7 @@ UI rules: large buttons (min ~88 px at 1080p), no hover-only info, Unity **Input
 1. **CCTV camera system:** multiple cameras rendering to RenderTextures, camera switching, custom URP post effect (grain, scanlines, vignette, tint), plus a Cinemachine overview camera.
 2. **NavMesh actor AI:** actors path through rooms and hidden service corridors; off-mesh links for closets and doors; abduction drags a visitor along a path into a dark zone.
 3. **Visitor perception and emotion AI:** sight cones (raycast + angle), hearing radius for noise events, a fear model with decay, and a state machine / utility AI (Search, Solve, React, Regroup, Hide, Freeze).
-4. **Fear-driven progress system:** the room progress bar is driven directly by the AI's emotional state.
+4. **Fear-driven progress system:** the stage progress bar is driven directly by the AI's emotional state.
 5. **Stamina and autonomous break behavior:** actors decide on their own to return to the break room and play idle activities.
 6. **Dynamic lighting with URP:** dark zones, flicker, light probes; baked + realtime mix for performance.
 7. **Data-driven design:** actors, actions, visitors, rooms and upgrades as ScriptableObjects for balancing without code changes.
@@ -420,7 +422,7 @@ Conventions: one MonoBehaviour per file, PascalCase, ScriptableObjects hold data
 |---|---|---|
 | 1 | Pre-production | This GDD, Act I room details from the developer, floor plan (done: Act I walkthrough steps 1–21 and level map) |
 | 2 | Project setup | Unity + URP project, Git/LFS, folder structure, Input System |
-| 3 | Greybox level | Act I rooms + control room + break room in ProBuilder, NavMesh baked. Fix the blockout gaps from the level map: bucket hole between First and Second bathroom, where Bars stops in the open strip from Radio down to Screw, the Tunnel running off the plan east of Screw |
+| 3 | Greybox level | Act I rooms + control room + break room in ProBuilder, NavMesh baked. Fix the blockout gaps from the level map: bucket hole between First and Second bathroom, where Bars stops in the open strip from Radio down to Screw, the Tunnel running off the plan east of Screw. Place markers for the step props at their positions: lever and vault (Starting room), bucket (First bathroom), tag bucket (Second bathroom), hospital table (Infirmary), panel (Screw) |
 | 4 | CCTV system | RenderTexture cameras, camera panel, CCTV post effect, overview map |
 | 5 | Stage system | Stage progress bar, steps 1–2 (4 paper pieces, lever), stage completion, unlock and reset, round timer |
 | 6 | Visitor AI v1 | Search, pick up clues, move between rooms |
