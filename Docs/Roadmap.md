@@ -15,8 +15,8 @@ Tick items off as you go. Rules and details live in the GDD (`CLAUDE.md`); secti
 - [x] Input System
 - [x] ProBuilder
 - [x] Obsidian vault (Docs/)
-- [ ] Install AI Navigation package
-- [ ] Install Cinemachine package
+- [x] Install AI Navigation package
+- [x] Install Cinemachine package
 - [ ] Create `Assets/_Project/` folder structure (§9)
 - [ ] Move/rename SampleScene → `_Project/Scenes/Act1_Shelter.unity`
 

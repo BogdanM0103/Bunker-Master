@@ -377,12 +377,89 @@ Assets/
     Settings/
       URP/           // PC_High, Mobile_Low
       Input/
+    Tests/           // EditMode tests for pure logic (see 9.1, rule 7)
   ThirdParty/
 ```
 
 Recommended packages: **Universal RP**, **Input System**, **Cinemachine**, **AI Navigation**, **TextMeshPro**. Optional: **DOTween**.
 
 Conventions: one MonoBehaviour per file, PascalCase, ScriptableObjects hold data, MonoBehaviours hold behavior. Use **Git + Git LFS** and Unity's `.gitignore`, Asset Serialization set to *Force Text*.
+
+### 9.1 Code architecture
+
+These rules apply to every script in the project. Each one says what to do, why it matters here, and an example from this game.
+
+**1. Data in ScriptableObjects, state in plain C#.**
+- *What:* definitions are assets that are only read at runtime: ActorDefinition, ScareAction, VisitorArchetype, StageDefinition, RoomDefinition, upgrades. Values that change during a round live in plain C# objects owned by a MonoBehaviour.
+- *Why:* balancing fear, stamina and fill rates (§13, the biggest risk) happens in the Inspector without code changes. Writing to an SO during play changes the asset itself in the editor, and the change stays after Play mode stops.
+- *Example:* `ActorDefinition` holds max stamina 100 and recovery 5/s. `ActorState` holds the current stamina 37 and the cooldown timers.
+
+**2. Event bus for everything that "happens".**
+- *What:* one typed `EventBus` in `Scripts/Core`. Events are small structs: `ScareEvent`, `NoiseEvent`, `ClueFound`, `StageCompleted`, `HandoffRequested`, `ActorExhausted`, `RoundEnded`. Systems publish them, and any system can listen. Subscribe in `OnEnable`, unsubscribe in `OnDisable`.
+- *Why:* one scare touches visitor fear, the stage bar, money combos, the HUD and audio. Without events, the actor script would have to know about all of them.
+- *Example:* a closet jump-out publishes `ScareEvent(position, strength)`. `Perception` decides which visitors noticed it, `ResultsTracker` counts the combo, and the HUD flashes. The actor knows none of them.
+
+**3. One-way dependencies.**
+- *What:* `Core` knows nothing about the game. Gameplay systems (Rooms/Stages, Visitors, Actors, Actions, Economy) talk through events, interfaces and SO data. `UI` only reads state and listens to events, and holds no game rules.
+- *Why:* each system can be built, tested and replaced on its own, and a bug in the UI can't break the rules.
+- *Example:* Visitors never reference Actors. A visitor reacts to a `ScareEvent` its `Perception` noticed, whether an actor, a handoff or a scripted light cue caused it.
+
+**4. State machines for AI.**
+- *What:* each AI state is a small plain C# class with `Enter / Tick / Exit`. The brain holds the current state and switches it.
+- *Why:* the behaviors in §6.2 and §6.4 are clear states, a state machine is easy to debug (show the state name over the head) and it is a grading point (§8.3). Utility scoring that picks the best state can be added later without a rewrite.
+- *Example:* VisitorBrain: Search, Solve, React, Regroup, Hide, Freeze, FollowLight. Actor: Idle, Moving, Hiding, Performing, Exhausted, OnBreak. At 0 stamina an actor goes to Exhausted, which walks it to the break room (§6.4).
+
+**5. Command pattern for GM orders.**
+- *What:* select actor → choose action → choose target builds one `ActorCommand` object, and the actor executes it.
+- *Why:* mouse, touch and UI buttons all create the same command, so the mobile port (§7) needs no new logic. Commands can also be queued or cancelled later.
+- *Example:* `new ActorCommand(actor: Ghoul, action: ClosetJump, target: StartingRoomCloset)`. A story handoff is also a command: `HandoffCommand(step 3, bucket)`.
+
+**6. Strategy for scare actions.**
+- *What:* `ScareActionBase` defines `CanExecute(actor, target)` and `Execute(actor, target)`. Each action is one subclass plus a ScareAction asset with its cost, cooldown, fear amount and best conditions.
+- *Why:* the MVP has 4 actions and the stretch adds more (§10). A new action is a new class and a new asset, and the actor code doesn't change.
+- *Example:* `StealShoes` extends the grab behavior and adds a slow-down. Its asset sets stamina cost 30 and cooldown 20 s.
+
+**7. Pure logic kept testable.**
+- *What:* the fear model, `searchEfficiency`, stage bar fill, stamina drain and money/reputation math are plain C# functions with no MonoBehaviour. EditMode tests (Unity Test Framework) live in `_Project/Tests/`.
+- *Why:* the numbers decide whether the game is fun. Tests catch a balancing change that breaks a rule in seconds, without playing a round.
+- *Example:* a test checks that `searchEfficiency(fear: 80)` returns 0.15 (§6.1) and that the bar never passes 100%.
+
+**8. Few managers, no singleton chain.**
+- *What:* the `Boot` scene creates `GameManager` and `RoundManager`. Scene objects get references through `[SerializeField]` fields set in the Inspector. No `FindObjectOfType`, and no `static Instance` except on the EventBus.
+- *Why:* hidden global access makes it unclear who changes what, and it breaks when scenes load in a different order.
+- *Example:* `StageController` gets its `StageDefinition` list and `StageProgressBar` through the Inspector, not by searching the scene.
+
+**9. Assembly definitions and namespaces.**
+- *What:* three assemblies, created with the first scripts (Week 5): `Shelter.Runtime` (Scripts), `Shelter.Editor` and `Shelter.Tests`. Namespaces match the folders: `Shelter.Core`, `Shelter.Visitors`, `Shelter.Actors`, and so on.
+- *Why:* faster compiles, editor code never ships in a build, and the assembly references make rule 3 visible.
+- *Example:* `Shelter.Tests` references `Shelter.Runtime` to test `FearModel`. Runtime code never references Tests or Editor.
+
+**10. Code style.**
+- *What:* one class per file, and the file name matches the class. PascalCase for types and methods, `_camelCase` for private fields. `[SerializeField] private` instead of public fields. `[Header]` and `[Tooltip]` on tunables, `[RequireComponent]` where a script needs another component.
+- *Why:* consistent code is quicker to read back months later, and the professor can read it too.
+- *Example:* `[SerializeField, Tooltip("Fear lost per second when calm")] private float _fearDecay = 2f;`
+
+**11. Debug as you go.**
+- *What:* every system gets a way to see it working: Gizmos for sight cones and hearing radius, an on-screen overlay with each visitor's fear and the current fill rate (§13), and the AI state name over each character. `Sandbox_AI` is for tuning without a full round.
+- *Why:* AI bugs are invisible without this, and the overlay also shows the systems in the grading video.
+- *Example:* toggle the overlay with F1 to see "Visitor 2: Fear 64 · Scared · Regroup · fill ×0.4".
+
+**12. Git habit.**
+- *What:* one feature branch per milestone (e.g. `stage-system`, `cctv`), merged into main when it works. Commits are small and named after what changed. The developer stages and commits.
+- *Why:* main always opens and plays, and a broken experiment can be thrown away.
+- *Example:* `stage-system` holds Week 5 and merges into main after steps 1–2 play through.
+
+#### SOLID
+
+The rules above follow the SOLID principles:
+
+- **S, Single responsibility:** one class, one job. `FearModel` computes fear, `Perception` senses, `VisitorBrain` decides, `StageProgressBar` fills, and the UI only displays. SOs hold data, MonoBehaviours hold behavior (rules 1, 3, 4).
+- **O, Open/closed:** new scare actions, AI states and stages are added as new classes or assets without editing existing code (rules 4, 6, and StageDefinition assets).
+- **L, Liskov substitution:** any `ScareActionBase` subclass or AI state can stand in for its base. Callers never check the concrete type (rules 4, 6).
+- **I, Interface segregation:** small interfaces instead of one large one: `IScareable` (visitors), `IStaminaUser` (actors), `IInteractable` (clues, puzzle spots, doors).
+- **D, Dependency inversion:** systems depend on events, SO definitions and interfaces, not on each other's concrete classes. References come in through `[SerializeField]`, not `Find` (rules 2, 3, 8).
+
+Pragmatic limit: apply SOLID where it pays off. A one-off script such as a flickering light doesn't need an interface or an event.
 
 ---
 
