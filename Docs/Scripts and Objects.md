@@ -1,0 +1,221 @@
+---
+status: checklist
+source: CLAUDE.md §5–§10, §9.1
+---
+
+# Scripts and Objects
+
+Everything the game needs: scripts, data assets, prefabs and scene objects, grouped by system. The GDD (`CLAUDE.md`) wins on any conflict. Architecture rules: GDD §9.1 and [[Architecture]].
+
+Kinds:
+- **MB** = MonoBehaviour (on a GameObject)
+- **SO** = ScriptableObject (data asset)
+- **C#** = plain class/struct, testable
+- **I** = interface
+
+☆ = stretch, not needed for the MVP (steps 1–7).
+
+## Build order (tick as you go, one feature branch each)
+
+### 1. Core + stage loop
+- [ ] EventBus, IGameEvent, event structs
+- [ ] RoundSettings, RoundTimer, RoundManager
+- [ ] StageDefinition (+ Step01–Step07 assets), StageChain, StageProgress, StageProgressBar, StageController
+- [ ] ClueItem, PuzzleSpot, LockedDoor
+- [ ] DebugOverlay (fear slider in place of visitors)
+
+### 2. CCTV
+- [ ] CCTVCamera, CameraSwitcher
+- [ ] CCTVEffect (renderer feature + shader)
+- [ ] OverviewCamera (Cinemachine)
+- [ ] Placeholder HUD
+
+### 3. Visitors v1
+- [ ] Visitor, VisitorMotor
+- [ ] VisitorBrain: Search, Solve, MoveToStage
+- [ ] GroupCoordinator, VisitorSpawner
+
+### 4. Fear
+- [ ] Perception (sight + hearing)
+- [ ] FearModel per visitor
+- [ ] React, Regroup, Hide, Freeze
+- [ ] Fear → fill rate
+
+### 5. Actors + input → ⭐ playable prototype (steps 1–7)
+- [ ] Actor, ActorController
+- [ ] SelectionController, ActorCommand
+- [ ] ClosetJump, Jumpscare
+- [ ] HandoffRequest (step 3 bucket)
+
+### 6. More actions + stamina
+- [ ] GrabAbduct, MakeNoise
+- [ ] CrewManager, BreakRoom, BreakRoomBehavior, IdleActivity
+
+### 7. Tycoon
+- [ ] ResultsTracker, RoundScoring
+- [ ] Wallet, Reputation, Shop, SaveSystem
+- [ ] ResultsScreen, ShopUI
+
+### 8. Polish
+- [ ] LightCues, AudioManager
+- [ ] Art
+- [ ] MainMenu, Boot
+
+---
+
+# Reference by system
+
+## 1. Core (no game knowledge)
+| Script | Kind | Job |
+|---|---|---|
+| `EventBus` | static C# | Publish/subscribe for events |
+| `IGameEvent` | I | Marker for event structs |
+| `IState`, `StateMachine` | I, C# | Used by the visitor and actor AI |
+| `GameManager` | MB | Lives across scenes. Loads scenes, holds the save. |
+| `SaveSystem` | C# | Money, reputation, crew and upgrades to and from JSON |
+| `SceneLoader` | C# | Boot → MainMenu → Act1_Shelter |
+
+**Events (structs):**
+- Round flow: `RoundStarted`, `RoundEnded`, `StageStarted`, `StageCompleted`.
+- Clues and story: `ClueFound`, `HandoffRequested`, `HandoffDelivered`.
+- Scares: `ScareEvent`, `NoiseEvent`, `VisitorFearChanged`.
+- Actors: `ActorExhausted`, `ActorReturned`.
+- Lights: `LightCue`.
+
+## 2. Round and stages (§5.1, §6.1, §6.5)
+| Script | Kind | Job |
+|---|---|---|
+| `RoundSettings` | SO | Round length 5–10 min, clue bonus, anti-stall values |
+| `RoundTimer` | C# | Countdown |
+| `RoundManager` | MB | Starts and ends the round, decides win or lose |
+| `StageDefinition` | SO | Step, name, room, base rate, clues needed, puzzle, handoff yes/no |
+| `StageChain` | C# | Active stage, progress 0–1, clue count, waiting for a handoff |
+| `StageProgress` | C# | Fill math: `baseRate × searchEfficiency × skill` |
+| `StageController` | MB | Runs the StageChain each frame and publishes stage events |
+| `StageProgressBar` | MB | The active stage's bar value and fill rate, using StageProgress math; the HUD reads it |
+| `ClueItem` | MB, `IInteractable` | Paper pieces, plastic tag |
+| `PuzzleSpot` | MB, `IInteractable` | Lever, hospital table, ☆ chest, ☆ vault |
+| `KeyItem` | MB | Corridor door key (from the bucket) |
+| `LockedDoor` | MB | Opens on a given stage or key. Toggles its NavMeshObstacle. |
+| `RoomDefinition` | SO | Room name, camera spots, hiding spots, corridor entrances |
+| `RoomController` | MB | One per room. Holds its spots and tells whether a visitor is inside. |
+
+**Assets:**
+- `Step01` … `Step07` StageDefinitions (☆ up to `Step21`).
+- 16 RoomDefinitions (MVP: Starting room, Corridor, the 2 unnamed rooms, the 2 bathrooms, Infirmary).
+- `RoundSettings`.
+
+## 3. Story and lights (§6.3 handoffs, §6.8)
+| Script | Kind | Job |
+|---|---|---|
+| `HandoffRequest` | MB | Spot + item. Waits for an actor, then publishes `HandoffDelivered`. Runs the anti-stall timer. |
+| `LightCues` | MB | Per-stage light script: lights off at step 1, the light path back to Infirmary at step 7 |
+| `FlickerLight` | MB | Ambient flicker. A one-off script, no event needed. |
+| `AlarmSiren` | MB | Step 6 alarm: sound + red light |
+
+## 4. Visitors (§6.2, §8.3)
+| Script | Kind | Job |
+|---|---|---|
+| `VisitorArchetype` | SO | Bravery, search skill, sight range and angle, hearing radius, fear decay (Brave, Coward) |
+| `VisitorRole` | enum | None, Prospector, Communications |
+| `FearModel` | C# | Fear states, efficiency, scare, decay |
+| `Visitor` | MB, `IScareable` | Holds fear and archetype. Its fear bar sits above its head. |
+| `Perception` | MB | Sight cone (raycast + angle) and hearing. Listens to Scare/Noise events. |
+| `VisitorBrain` | MB | StateMachine with states `SearchState`, `SolveState`, `MoveToStageState`, `ReactState`, `RegroupState`, `HideState`, `FreezeState`, ☆ `FollowLightState` |
+| `VisitorMotor` | MB | Wraps NavMeshAgent: walk, run, slow (☆ for stolen shoes) |
+| `GroupCoordinator` | MB, `IGroupState` | Average fear, search contribution, regroup point. Feeds StageController. |
+| `VisitorSpawner` | MB | Spawns 4 visitors with archetypes and roles at the step 1 entry |
+
+**Assets:** `Brave` and `Coward` VisitorArchetypes.
+
+**Prefab:** `Visitor`: capsule + NavMeshAgent + Visitor + Perception + Brain + Motor + fear bar.
+
+## 5. Actors and actions (§6.3, §6.4, §8.2, §8.5)
+| Script | Kind | Job |
+|---|---|---|
+| `ActorDefinition` | SO | Name, max stamina, recovery, speed, costume |
+| `ActorState` | C# | Current stamina, cooldowns, on shift or on break |
+| `Actor` | MB, `IStaminaUser` | Owns its ActorState and NavMeshAgent |
+| `ActorController` | MB | StateMachine with states `IdleState`, `MovingState`, `HidingState`, `PerformingState`, `ExhaustedState`, `OnBreakState` |
+| `ActorCommand`, `HandoffCommand` | C# | One GM order |
+| `CrewManager` | MB | Hired crew, active cap (2 → 3 → 4), who is in the bunker and who is on break |
+| `ScareAction` | SO | Cost, cooldown, fear, radius, best conditions |
+| `ScareActionBase` | abstract C# | Checks stamina and cooldown, then calls `Perform` |
+| `ClosetJump`, `Jumpscare`, `GrabAbduct`, `MakeNoise` | C# | MVP actions |
+| ☆ `StealShoes`, `ThrowObject`, `Chase` | C# | Stretch actions |
+| `HidingSpot` | MB | Closet or dark corner, with an off-mesh link to get in |
+| `ServiceCorridorEntrance` | MB | Hidden door between a room and the service corridors |
+| `BreakRoom` | MB | Recovery spots and idle activity slots |
+| `BreakRoomBehavior` | MB | On the actor: walks to the break room, picks an IdleActivity, recovers stamina |
+| `IdleActivity` | MB | Soda, cigarette, phone: an animation and a recovery bonus |
+
+**Assets:**
+- 3 ActorDefinitions (e.g. Ghoul, Nurse, Widow).
+- 4 ScareActions (☆ +3).
+
+**Prefabs:** `Actor` (capsule + NavMeshAgent + Actor + Controller), `Closet`, `IdleActivity` spots.
+
+## 6. GM input and cameras (§6.6, §7, §8.1)
+| Script | Kind | Job |
+|---|---|---|
+| `InputSystem_Actions` | asset | Already exists: pointer + touch + number keys |
+| `SelectionController` | MB | Click or tap: select actor → action → target, then builds the ActorCommand |
+| `ISelectable` | I | Actors, visitors and spots you can click |
+| `CCTVCamera` | MB | Renders to a RenderTexture. Low frame rate when not active. |
+| `CameraSwitcher` | MB | Camera panel and number keys |
+| `CCTVEffect` | URP Renderer Feature + shader | Grain, scanlines, vignette, green tint |
+| `OverviewCamera` | MB + Cinemachine | Top-down, pan and zoom |
+
+**Scene objects:**
+- One CCTVCamera per room at its camera spot, with RenderTextures.
+- A Cinemachine overview camera.
+
+## 7. UI (§7)
+| Script | Kind | Job |
+|---|---|---|
+| `HUD` | MB | Timer, stage + room, progress bar with fill arrow |
+| `ActorBar` / `ActorPortrait` | MB | Portraits, stamina bars, status, action buttons, break button |
+| `CameraPanel` | MB | Camera thumbnails on the right |
+| `VisitorFearBar` | MB | World-space bar over each visitor |
+| `HandoffPrompt` | MB | "Handoff needed" alert with the anti-stall countdown |
+| `ResultsScreen` | MB | Won or lost, money, reputation, how far the visitors got |
+| `ShopUI` | MB | Hire, train, costumes, cameras, active cap |
+| `MainMenu` | MB | Start and quit |
+| `DebugOverlay` | MB | F1: fear, state names, fill rate (rule 11) |
+
+**Prefabs:** `HUD` canvas (1920×1080 scaler), `ResultsScreen`, `Shop`.
+
+## 8. Economy and tycoon (§6.7)
+| Script | Kind | Job |
+|---|---|---|
+| `ResultsTracker` | MB | Counts scares and combos during the round |
+| `RoundScoring` | C# | Money and reputation from the results. Tested. |
+| `Wallet`, `Reputation` | C# | Saved values |
+| `UpgradeDefinition` | SO | Cost, effect (stamina, recovery, active cap, camera, costume) |
+| `Shop` | C# | Buy → apply the upgrade → save |
+| `DifficultyCurve` | SO | Group size and archetype mix by reputation (☆ 3–6 visitors) |
+
+**Assets:** UpgradeDefinitions for hire, training, costumes, cameras, break room and active cap.
+
+## 9. Audio and feedback (§12)
+- `AudioManager` (MB) listens to events and plays stingers, screams and knocks.
+- `AmbienceZone` (MB) plays a drone per room.
+- An AudioMixer with Music, SFX and Ambience groups.
+
+## 10. Scenes and hierarchy
+- `Boot`: GameManager, AudioManager, then loads MainMenu.
+- `MainMenu`: menu UI.
+- `Act1_Shelter`:
+  - `_Managers`: RoundManager, StageController, CrewManager, GroupCoordinator, ResultsTracker
+  - `Rooms/`: one root per area, each with a RoomController and markers (ClueSpots, PuzzleSpot, CameraSpots, HidingSpots, CorridorEntrances)
+  - `ServiceCorridors`, `ControlRoom`, `BreakRoom`
+  - `Cameras` (CCTV + overview)
+  - `UI`
+  - NavMeshSurface
+- `Sandbox_AI`: one room, 4 visitors, 1 actor, the debug overlay.
+
+## 11. Tests (`Shelter.Tests`, EditMode)
+FearModel, StageProgress, StageChain, RoundTimer, EventBus, StateMachine, ScareActionBase (stamina and cooldown), RoundScoring, Shop.
+
+---
+
