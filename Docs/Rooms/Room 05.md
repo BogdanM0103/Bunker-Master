@@ -23,6 +23,7 @@ status: todo   # todo / basic / complete
 - Where CCTV cameras are / should be:
 - Service corridor access for actors:
 - Best scare moments in real life:
+- Room controls and scenario buttons (what the GM can press here, one-shot or tended):
 
 ## Simplify for the game?
 - Anything too complex to build → simpler version:

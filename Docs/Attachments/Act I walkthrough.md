@@ -15,7 +15,7 @@ Act I takes the visitor group from a blindfolded entry into Starting room, throu
 
 ### Arrival and the first loop (steps 1 to 7)
 
-1. **Welcome area to Starting room.** Staff lead the blindfolded group through the staff door into Starting room. When the game begins, an actor locks himself in with them and locks the door between Starting room and Corridor. He scares them at the "GO" signal, then slips out through a closet while the lights are off and returns to the admin room.
+1. **Welcome area to Starting room.** Staff lead the blindfolded group through the staff door into Starting room. When the game begins, an actor locks himself in with them and locks the door between Starting room and Corridor. He scares them at the "GO" signal, then slips out through a closet while the lights are off and returns to the GM room.
 2. **Starting room to First bathroom.** The players find 4 paper pieces that form one paper. It tells them to pull a lever in Starting room, which unlocks the door from Corridor to Infirmary (called 3Z), and then to go to First bathroom.
 3. **First bathroom to Starting room.** An actor in Second bathroom lowers a bucket through the hole in the wall, which usually scares the players as they enter First bathroom. The bucket holds the key to the door between Starting room and Corridor.
 4. **Starting room to Corridor.** The players open that door with the bucket key.
@@ -85,5 +85,5 @@ Each item is listed with where it is found and what it unlocks or does.
 - [ ] Step 7: does the Second bathroom paper send the players back to First bathroom?
 - [ ] Step 11: who is the Widow, and what does the vault paper say?
 - [ ] Step 14: where is the gate code found?
-- [ ] Where are the closet in Starting room and the admin room?
+- [ ] Where is the closet in Starting room? (The GM room is the control room, break room and admin room.)
 - [ ] What happens in steps 22 to 35, after the split?

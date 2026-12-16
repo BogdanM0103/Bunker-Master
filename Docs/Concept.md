@@ -4,5 +4,5 @@ AI Visitors who are calm search fast and solve fast. Visitors who are scared sea
 
 However, there is a catch..
 
-Each [[Actor]] has a level of stamina. Once every interval of time, the actor goes back to your room(the administrative room) and takes a break.
+Each [[Actor]] has a level of stamina. Every action drains it. At 0 stamina the actor walks back to your room (the GM room) on their own and takes a break. An actor who waits with no orders for too long goes back too.
 

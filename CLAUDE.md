@@ -21,7 +21,7 @@ You are the **Game Master** of a horror escape room in an old bunker. Watch the 
 
 ## 2. Concept
 
-Most horror games put you in the victim's shoes. This one flips it: you sit in the control room. A group of AI visitors enters the bunker and tries to complete each stage and escape. A round lasts **about 5–10 real minutes**. Your job as GM is to **stop them from escaping before the time runs out**.
+Most horror games put you in the victim's shoes. This one flips it: you sit in the GM room. A group of AI visitors enters the bunker and tries to complete each stage and escape. A round lasts **about 5–10 real minutes**. Your job as GM is to **stop them from escaping before the time runs out**.
 
 Visitors who are calm search fast and solve fast. Visitors who are scared search slowly, fumble, and lose time. So fear is your weapon: the scarier you are, the slower they progress. But your actors have limited stamina, so you have to choose when and how to scare.
 
@@ -157,7 +157,27 @@ Actors are staff dressed up as monsters. You select an actor, choose an action, 
 
 Each action has a **stamina cost**, a **cooldown**, and works best under certain conditions (dark room, visitor alone, visitor not looking).
 
-**Active cap:** only a limited number of actors can be in the bunker at once. The cap starts at **2**, and you start with **3 hired** actors; the rest wait in the break room. An actor doing a story handoff (below) uses an active slot. The cap can be raised in the shop (see 6.7). (The real venue runs Act I with 1–2 actors on shift.)
+**Scenario actions.** Some actions are offered only in a specific room or stage. Their buttons are defined as data on the room or stage definition, and they appear only while that scenario is active. The clown in the Infirmary is the first example.
+
+**Clown lifecycle:**
+1. **Send Clown.** The GM presses the button. The clown pathfinds from the GM room to the Infirmary and stays there.
+2. **Waiting.** In the Infirmary the clown stays in the dark and does nothing. He doesn't interact with the visitors until the GM gives an order.
+3. **Orders.** On arrival, the action buttons that need the clown in the Infirmary appear. Two kinds:
+   - **Basic scare (repeatable):** a random pick from a weighted table: a jump scare (fear spike on the visitors), a shoe steal (the StealShoes effect, chance-based and not required for progress), or a trip and fall (a mistake, no fear applied). Each use costs stamina and triggers the cooldown.
+   - **One-shot actions:** for example, "Clown pushes wheelchair." The action happens once, and its button disappears for good.
+4. **Idle timeout.** If the clown waits too long with no order, he walks back to the GM room. He can't be sent to the Infirmary again until he is back in the GM room and his stamina is full.
+5. **Exhaustion.** Each basic scare costs stamina. When stamina hits 0, the clown finishes the action he is doing, then walks back to the GM room on his own (§6.4). Like the idle timeout, he can't be sent out again until his stamina is full. One-shot actions still count as actions, so a one-shot that empties his stamina also ends his shift.
+6. **Rushed visit.** If the visitors finish the room before the clown has arrived, he turns back to the GM room without acting. This is a deliberate penalty: the GM sent the actor too late, and the walk back disrupts the GM's next orders.
+
+Walk times, the idle timeout, stamina costs and cooldowns for scenario actions are tunable (see §14).
+
+**Room controls.** Each room has its own small control set on its CCTV feed (§6.6). A control appears only while its room is in use, and its rules are data on the room definition. There are two kinds, inspired by the room-specific controls of FNAF Ultimate Custom Night and the music box in FNAF 2:
+- **One-shot buttons** (scenario buttons, such as "Clown pushes wheelchair"): the action happens once, then the button is gone for good.
+- **Tended controls** (the music box): a meter drains while the control's condition holds, and the GM taps to top it up. If the meter empties, a consequence fires. Unlike FNAF, the GM is the cause of the fear here, so a tended control keeps something of the GM's own in line rather than calming an enemy. Example: **actor nerves.** An actor waiting in a closet or dark corner gets nervous over time. The GM tops up the meter from the feed. If it empties, the actor breaks cover early and the visitors notice.
+
+The GM's attention is split across rooms, so the room you aren't watching is the one that can go wrong.
+
+**Active cap:** only a limited number of actors can be in the bunker at once. The cap starts at **2**, and you start with **3 hired** actors; the rest wait in the GM room. An actor doing a story handoff (below) uses an active slot. The cap can be raised in the shop (see 6.7). (The real venue runs Act I with 1–2 actors on shift.)
 
 #### Story handoffs
 
@@ -172,12 +192,14 @@ Some stages can only be completed when the GM **dispatches an actor** to hand so
 - A well-timed handoff also counts as a scare (e.g. the bucket drop usually gives a fear spike to visitors entering First bathroom).
 - **Anti-stall rule (values tunable):** while a handoff is pending, visitors lose patience and **reputation drains**. After a timeout, staff perform the handoff automatically, with no scare bonus. This stops the GM from winning by never handing anything over.
 
-### 6.4 Stamina and the break room
+### 6.4 Stamina and the GM room
+
+**GM room:** the one room where the GM sits. It holds the CCTV control panel and the break area where actors rest. Older notes call it the control room, the break room or the admin room; they all mean the GM room.
 
 - Every action uses stamina. Bigger actions (grab, jumpscare) cost more.
 - As stamina drops, the actor gets slower and their scares get weaker.
-- At 0 stamina the actor **leaves the room on their own and walks back to the break room** next to the control room.
-- In the break room they recover by doing idle activities: **drinking soda, smoking a cigarette, scrolling on their phone**, etc. (animated, visible from the GM's camera).
+- At 0 stamina the actor **leaves the room on their own and walks back to the GM room**.
+- In the GM room's break area they recover by doing idle activities: **drinking soda, smoking a cigarette, scrolling on their phone**, etc. (animated, visible from the GM's camera).
 - You can also send an actor on break early. A recovered actor is ready to be sent back in.
 - Since you can't keep everyone active at once, **rotating your crew** is the main strategic layer during a round.
 - Because the active cap is below the crew size, someone is always resting, so rotation never stops.
@@ -211,7 +233,7 @@ Full detail: `Docs/Attachments/Act I walkthrough.md` and `Docs/Attachments/Act I
 
 | Step | Move | What happens | Actor beat |
 |---|---|---|---|
-| 1 | Welcome area → Starting room | Staff lead the blindfolded group through the staff door into Starting room. | When the game begins, an actor locks himself in with the players, locks the door between Starting room and Corridor, scares them at the "GO" signal, then leaves through a closet while the lights are off and goes back to the admin room. |
+| 1 | Welcome area → Starting room | Staff lead the blindfolded group through the staff door into Starting room. | When the game begins, an actor locks himself in with the players, locks the door between Starting room and Corridor, scares them at the "GO" signal, then leaves through a closet while the lights are off and goes back to the GM room. |
 | 2 | Starting room → First bathroom | Find 4 paper pieces that form one paper. It tells them to pull a lever in Starting room, which unlocks the door from Corridor to Infirmary (called 3Z), and then to go to First bathroom. | |
 | 3 | First bathroom → Starting room | The bucket holds the key to the door between Starting room and Corridor. | **Handoff:** actor in Second bathroom lowers a bucket through the hole in the wall, which usually scares the players as they enter First bathroom. |
 | 4 | Starting room → Corridor | Open that door with the bucket key. | |
@@ -269,6 +291,7 @@ Positions are as seen on the level map, north up.
 - The GM sees the bunker **only through CCTV cameras** in each room, switched from a camera panel. CCTV view has grain, scanlines and a green tint.
 - An **overview map** (top-down RTS-style camera) shows the floor plan with visitor and actor icons, used to give orders.
 - Some corners have no camera until you buy one in the shop.
+- Under each feed, a control strip shows that room's room controls (§6.3). It appears only while the room is in use and has controls available.
 
 ### 6.7 Round results and tycoon economy
 
@@ -285,7 +308,7 @@ Spend money in the shop on:
 - **Costumes** (monster outfits that raise fear power)
 - **Props** (throwable objects, closets/hiding spots, noise makers)
 - **Cameras** (cover more of the bunker)
-- **Break room upgrades** (better couch, soda machine → faster stamina recovery)
+- **GM room upgrades** (better couch, soda machine → faster stamina recovery)
 - **Active cap** (more actors in the bunker at once: 2 → 3 → 4)
 
 Harder groups (braver visitors, faster solvers, bigger groups) arrive as reputation grows.
@@ -320,7 +343,7 @@ HUD layout (landscape):
 - **Top:** round timer, current stage name and its room, **stage progress bar** with fill-speed indicator.
 - **Center:** CCTV feed (or overview map).
 - **Right:** camera list with thumbnails.
-- **Bottom:** actor portraits with stamina bars and status (active / tired / on break), action buttons for the selected actor.
+- **Bottom:** actor portraits with stamina bars and status (active / tired / on break), action buttons for the selected actor. Room controls sit on each CCTV feed, not in this bar.
 - Visitor fear shown as a small icon/bar above each visitor in the feed.
 
 UI rules: large buttons (min ~88 px at 1080p), no hover-only info, Unity **Input System** with pointer + touch bindings, **Canvas Scaler** at 1920×1080 reference, respect safe areas.
@@ -333,7 +356,7 @@ UI rules: large buttons (min ~88 px at 1080p), no hover-only info, Unity **Input
 2. **NavMesh actor AI:** actors path through rooms and hidden service corridors; off-mesh links for closets and doors; abduction drags a visitor along a path into a dark zone.
 3. **Visitor perception and emotion AI:** sight cones (raycast + angle), hearing radius for noise events, a fear model with decay, and a state machine / utility AI (Search, Solve, React, Regroup, Hide, Freeze).
 4. **Fear-driven progress system:** the stage progress bar is driven directly by the AI's emotional state.
-5. **Stamina and autonomous break behavior:** actors decide on their own to return to the break room and play idle activities.
+5. **Stamina and autonomous break behavior:** actors decide on their own to return to the GM room and play idle activities.
 6. **Dynamic lighting with URP:** dark zones, flicker, light probes; baked + realtime mix for performance.
 7. **Data-driven design:** actors, actions, visitors, rooms and upgrades as ScriptableObjects for balancing without code changes.
 8. **Event-driven architecture:** scares, noises and clue events through an event bus so AI and UI stay decoupled.
@@ -354,13 +377,13 @@ Assets/
     Scenes/
       Boot.unity          // loads managers, then MainMenu
       MainMenu.unity
-      Act1_Shelter.unity  // the game level (all Act I rooms + control room + break room)
+      Act1_Shelter.unity  // the game level (all Act I rooms + GM room)
       Sandbox_AI.unity    // test scene for AI tuning
     ScriptableObjects/
       Actors/        // ActorDefinition (stats, costume)
       Actions/       // ScareAction assets (ClosetJump, Jumpscare, Grab, StealShoes, Throw, Noise)
       Visitors/      // VisitorArchetype assets
-      Rooms/         // RoomDefinition (cameras, hiding spots, corridor entrances)
+      Rooms/         // RoomDefinition (cameras, hiding spots, corridor entrances, room controls, scenario buttons)
       Stages/        // StageDefinition (room, clues, unlocks, handoff, base rate)
       Upgrades/      Balancing/
     Scripts/
@@ -368,7 +391,7 @@ Assets/
       Rooms/         // RoomController, StageController, StageProgressBar, ClueItem, PuzzleSpot, LockedDoor, KeyItem
       Story/         // HandoffRequest, LightCues
       Cameras/       // CCTVCamera, CameraSwitcher, OverviewCamera
-      Actors/        // ActorController, Stamina, BreakRoomBehavior
+      Actors/        // ActorController, Stamina, GMRoomBehavior
       Actions/       // ScareActionBase + one class per action
       Visitors/      // VisitorBrain, FearModel, Perception, GroupCoordinator
       Economy/       // Wallet, Reputation, Shop
@@ -407,7 +430,7 @@ These rules apply to every script in the project. Each one says what to do, why 
 **4. State machines for AI.**
 - *What:* each AI state is a small plain C# class with `Enter / Tick / Exit`. The brain holds the current state and switches it.
 - *Why:* the behaviors in §6.2 and §6.4 are clear states, a state machine is easy to debug (show the state name over the head) and it is a grading point (§8.3). Utility scoring that picks the best state can be added later without a rewrite.
-- *Example:* VisitorBrain: Search, Solve, React, Regroup, Hide, Freeze, FollowLight. Actor: Idle, Moving, Hiding, Performing, Exhausted, OnBreak. At 0 stamina an actor goes to Exhausted, which walks it to the break room (§6.4).
+- *Example:* VisitorBrain: Search, Solve, React, Regroup, Hide, Freeze, FollowLight. Actor: Idle, Moving, Hiding, Performing, Exhausted, OnBreak. At 0 stamina an actor goes to Exhausted, which walks it to the GM room (§6.4).
 
 **5. Command pattern for GM orders.**
 - *What:* select actor → choose action → choose target builds one `ActorCommand` object, and the actor executes it.
@@ -470,7 +493,7 @@ Pragmatic limit: apply SOLID where it pays off. A one-off script such as a flick
 - **Act I only**, with **steps 1–7** fully implemented: 4 paper pieces → lever (3Z) → bucket key → Corridor → Infirmary meds + alarm → plastic tag. The bucket handoff (step 3) is dispatched by the GM.
 - Stage progress bar driven by fear; stage completion, unlock and reset
 - Round timer of 5–10 minutes with win/lose
-- **3 hired actors, 2 active at once**, with stamina, autonomous break room behavior and idle animations
+- **3 hired actors, 2 active at once**, with stamina, autonomous GM room behavior and idle animations
 - A fixed group of **4 visitors**
 - At least 4 scare actions: closet jump-out, jumpscare, grab & abduct, make noises
 - 1–2 visitor archetypes with perception and fear AI
@@ -499,14 +522,14 @@ Pragmatic limit: apply SOLID where it pays off. A one-off script such as a flick
 |---|---|---|
 | 1 | Pre-production | This GDD, Act I room details from the developer, floor plan (done: Act I walkthrough steps 1–21 and level map) |
 | 2 | Project setup | Unity + URP project, Git/LFS, folder structure, Input System |
-| 3 | Greybox level | Act I rooms + control room + break room in ProBuilder, NavMesh baked. Fix the blockout gaps from the level map: bucket hole between First and Second bathroom, where Bars stops in the open strip from Radio down to Screw, the Tunnel running off the plan east of Screw. Place markers for the step props at their positions: lever and vault (Starting room), bucket (First bathroom), tag bucket (Second bathroom), hospital table (Infirmary), panel (Screw) |
-| 4 | CCTV system | RenderTexture cameras, camera panel, CCTV post effect, overview map |
+| 3 | Greybox level | Act I rooms + GM room in ProBuilder, NavMesh baked. Fix the blockout gaps from the level map: bucket hole between First and Second bathroom, where Bars stops in the open strip from Radio down to Screw, the Tunnel running off the plan east of Screw. Place markers for the step props at their positions: lever and vault (Starting room), bucket (First bathroom), tag bucket (Second bathroom), hospital table (Infirmary), panel (Screw) |
+| 4 | CCTV system | RenderTexture cameras, camera panel, CCTV post effect, overview map, room control strip under each feed |
 | 5 | Stage system | Stage progress bar, steps 1–2 (4 paper pieces, lever), stage completion, unlock and reset, round timer |
 | 6 | Visitor AI v1 | Search, pick up clues, move between rooms |
 | 7 | Perception + fear | Sight/hearing, fear model, fear states, fear → progress speed |
 | 8 | **Playable prototype** | Full round of steps 1–7 with 1 actor and 2 actions, placeholder art |
-| 9 | Actor actions | Closet jump-out, jumpscare, grab & abduct, noises |
-| 10 | Stamina + break room | Stamina, auto-return, idle activities, crew rotation |
+| 9 | Actor actions | Closet jump-out, jumpscare, grab & abduct, noises, scenario buttons (clown lifecycle) |
+| 10 | Stamina + GM room | Stamina, auto-return, idle activities, crew rotation |
 | 11 | Tycoon layer | Results, money, reputation, shop, save/load |
 | 12 | Art pass | Low-poly models, monster costumes, lighting, audio |
 | 13 | Polish + balance | Tuning, UI juice, bug fixing, playtests |
@@ -519,7 +542,7 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 ## 12. Art and audio
 
 - **Models:** low-poly, flat or gradient-mapped materials, shared texture atlases.
-- **Actors:** staff in exaggerated monster costumes with readable silhouettes; funny idle animations in the break room (soda, cigarette, phone).
+- **Actors:** staff in exaggerated monster costumes with readable silhouettes; funny idle animations in the GM room's break area (soda, cigarette, phone).
 - **Visitors:** big-headed cartoon characters with clear fear expressions (wide eyes, shaking, screaming).
 - **Lighting:** warm bulbs vs. cold concrete, dark zones for grabs and ambushes.
 - **Audio:** low drone ambience, radio static, knocking/scratching, comedic stingers on scares, cartoonish screams.
@@ -534,6 +557,7 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 | Act I room details arrive late | Placeholder "find N clues" rooms so development isn't blocked |
 | Backtracking route confuses players | HUD shows the current stage and its room; light guidance |
 | GM stalls story handoffs forever | Anti-stall rule: reputation drain, then automatic handoff after a timeout |
+| GM overwhelmed by buttons and meters | Room controls appear only while their room is in use; a meter close to empty is flagged on the feed |
 
 ## 14. Open questions
 
@@ -541,7 +565,13 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 - Step 7: does the Second bathroom paper send the players back to First bathroom?
 - Step 11: who is the Widow, and what does the vault paper say?
 - Step 14: where is the gate code found?
-- Where are the closet in Starting room and the admin room?
+- Where is the closet in Starting room? (The GM room is defined in §6.4.)
+- Scenario actions: stamina cost, cooldown, walk time (pathfinding) and idle timeout for the clown and other scenario actions.
+- Scenario actions: is "Send Clown" alone a scare, or only a deployment (the scares are the buttons that appear after arrival)? The current text says deployment only.
+- Scenario actions: how long the clown waits before the idle timeout, and whether a one-shot action drains stamina like the basic scare.
+- Is the clown in the MVP? §10 lists four scare actions, and the clown is a scenario action.
+- Room controls: which tended controls each room has, the meter drain rate and top-up amount, and what happens when a meter empties.
+- Actor nerves: how fast the meter builds while an actor hides, and what the early breakout costs.
 - What happens in steps 22–35, after the split?
 - Anti-stall rule values: how fast reputation drains and how long until the automatic handoff.
 - Final game title.

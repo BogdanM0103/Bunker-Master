@@ -8,17 +8,17 @@
         "type": "tabs",
         "children": [
           {
-            "id": "5e07ba83fc5097d7",
+            "id": "3be65805e29c370b",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Attachments/Act I walkthrough.md",
+                "file": "Roadmap.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Act I walkthrough"
+              "title": "Roadmap"
             }
           }
         ]
@@ -31,46 +31,13 @@
             "id": "e9093ff531f5190c",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Roadmap.md",
-                "mode": "preview",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Roadmap"
-            }
-          },
-          {
-            "id": "96566d5eed681011",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "file:C:/Users/BogdanWork/ShelterTheGame/CLAUDE.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "CLAUDE"
-            }
-          },
-          {
-            "id": "b1bc6da38db00d7f",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "file:C:/Users/BogdanWork/ShelterTheGame/Library/PackageCache/com.unity.ai.navigation@bb03111bde40/README.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "README"
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -90,7 +57,7 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": true,
+                "autoReveal": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
@@ -148,7 +115,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "file:C:/Users/BogdanWork/ShelterTheGame/CLAUDE.md",
+                "file": "Concept.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -223,7 +190,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -236,43 +204,38 @@
       "bases:Create new base": false
     }
   },
-  "active": "96566d5eed681011",
+  "active": "3be65805e29c370b",
   "lastOpenFiles": [
-    "Roadmap.md",
-    "file:C:/Users/BogdanWork/ShelterTheGame/Library/PackageCache/com.unity.ai.navigation@bb03111bde40/README.md",
-    "Attachments/Act I level map.md",
-    "Attachments/claude-download-03285cec1af8e670.part",
-    "Attachments/claude-download-380ee5ca333bc12b.part",
-    "Attachments/Act I walkthrough.md",
     "One Line Pitch.md",
-    "Rooms/Room 01.md",
+    "AI Visitors.md",
+    "Actor.md",
+    "Templates/Room.md",
     "00 Inbox/proposal_thursday_late.md",
+    "Roadmap.md",
+    "Roadmap.md.tmp.17668.4c84f9a4d832",
+    "Templates",
+    "Rooms/Room 10.md",
+    "Rooms/Room 09.md",
+    "Rooms/Room 08.md",
+    "Rooms/Room 07.md",
     "Rooms/Room 06.md",
     "Rooms/Room 05.md",
     "Rooms/Room 04.md",
     "Rooms/Room 03.md",
     "Rooms/Room 02.md",
-    "file:C:/Users/BogdanWork/ShelterTheGame/CLAUDE.md",
-    "Concept.md",
-    "Rooms/Room 10.md",
-    "Rooms/Room 09.md",
-    "Rooms/Room 08.md",
-    "Rooms/Room 07.md",
+    "Rooms/Room 01.md",
     "Rooms/Act I Overview.md",
-    "Attachments/Act1.html",
-    "Attachments/Act I.html",
-    "Templates/Room.md",
-    "Attachments",
     "Rooms",
-    "Templates/Room.md.tmp.17716.68879d6765d7",
-    "Templates",
-    "Roadmap.md.tmp.16728.b1358d4661cf",
-    "file:C:/Users/BogdanWork/Desktop/Shelter The Game.md",
-    "AI Visitors.md",
-    "Actor.md",
+    "Attachments/Act1.html",
+    "Attachments/Act I walkthrough.md",
+    "Attachments/Act I level map.md",
+    "Attachments",
+    "00 Inbox",
+    "Concept.md",
     "New folder",
     "Untitled.canvas",
     "Lore/The Player.md",
-    "Welcome.md"
+    "Welcome.md",
+    "Lore"
   ]
 }

@@ -17,15 +17,15 @@ Tick items off as you go. Rules and details live in the GDD (`CLAUDE.md`); secti
 - [x] Obsidian vault (Docs/)
 - [x] Install AI Navigation package
 - [x] Install Cinemachine package
-- [ ] Create `Assets/_Project/` folder structure (§9)
-- [ ] Move/rename SampleScene → `_Project/Scenes/Act1_Shelter.unity`
+- [x] Create `Assets/_Project/` folder structure (§9)
+- [x] Move/rename SampleScene → `_Project/Scenes/Act1_Shelter.unity`
 
 ## Week 3 – Greybox level
 - [x] Blockout of rooms in ProBuilder
-- [ ] Hierarchy: one root per area (Room_01…, ServiceCorridors, ControlRoom, BreakRoom)
+- [ ] Hierarchy: one root per area (Room_01…, ServiceCorridors, GMRoom)
 - [ ] Markers per room: ClueSpots, PuzzleSpot, CameraSpots, HidingSpots, CorridorEntrances
 - [ ] Room 1: 4 clue spots for the paper pieces
-- [ ] Bake NavMesh; check rooms, corridors, break room are reachable
+- [ ] Bake NavMesh; check rooms, corridors, GM room are reachable
 
 ## Week 4 – CCTV system (§6.6, §8.1)
 - [ ] CCTVCamera rendering to RenderTexture
@@ -33,6 +33,7 @@ Tick items off as you go. Rules and details live in the GDD (`CLAUDE.md`); secti
 - [ ] CCTV post effect: grain, scanlines, vignette, green tint
 - [ ] Overview map (Cinemachine top-down, pan/zoom)
 - [ ] Placeholder HUD: feed center, camera list right (1920×1080 scaler)
+- [ ] Room control strip under each CCTV feed (§6.3, §6.6)
 
 ## Week 5 – Room progress (§6.1)
 - [ ] Room progress bar 0–100% with fill-speed indicator
@@ -61,12 +62,14 @@ Tick items off as you go. Rules and details live in the GDD (`CLAUDE.md`); secti
 - [ ] Grab & abduct
 - [ ] Make noises
 - [ ] Off-mesh links for closets and doors
+- [ ] Scenario buttons: Send Clown lifecycle (waiting, one-shot actions, idle timeout, exhaustion, re-send after full stamina)
 
-## Week 10 – Stamina + break room (§6.4)
+## Week 10 – Stamina + GM room (§6.4)
 - [ ] Stamina cost per action, weaker when tired
-- [ ] Auto-return to break room at 0 stamina
+- [ ] Auto-return to GM room at 0 stamina
 - [ ] Idle activities (soda, cigarette, phone)
 - [ ] Send on break early
+- [ ] Tended room control: actor nerves meter (§6.3)
 
 ## Week 11 – Tycoon layer (§6.7)
 - [ ] Results screen

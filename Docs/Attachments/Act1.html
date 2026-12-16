@@ -212,7 +212,7 @@ S.forEach((s,i)=>{if(!s.b){s.pts=null;return}const bars=s.a==="Bars"||s.b==="Bar
  s.pts=off(path(s.a,s.b),d);if(!s.t)s.t=`${s.a} to ${s.b}.`;if(!s.c&&[s.a,s.b].includes("Gates")&&[s.a,s.b].includes("Infirmary"))s.t=`${s.a} through the dark zone to ${s.b}.`;if(!s.c&&[s.a,s.b].includes("Second bathroom")&&[s.a,s.b].includes("Infirmary"))s.t=`${s.a} through the unnamed room to ${s.b}.`;
  if(s.c==="chase"&&!s.t.startsWith("The player"))s.t=`Chased: ${s.a} to ${s.b}.`;if(s.c==="alt"&&!s.t.startsWith("Evac"))s.t=`Guided by light: ${s.a} to ${s.b}.`});
 const INFO={
-1:["When the game begins, an actor locks himself in with the players and locks the door between Starting room and Corridor. He scares them at the \"GO\" signal, then leaves through a closet while the lights are off and goes back to the admin room."],
+1:["When the game begins, an actor locks himself in with the players and locks the door between Starting room and Corridor. He scares them at the \"GO\" signal, then leaves through a closet while the lights are off and goes back to the GM room."],
 2:["The players look for 4 paper pieces that form one whole paper. It tells them to pull a lever in the bottom-right corner of Starting room, which unlocks the door from Corridor to Infirmary (3Z), and then to move to First bathroom.",[[193,328,"Lever","l"]]],
 3:["An actor sitting in Second bathroom lowers a bucket through the hole in the wall. It usually scares the players as they enter First bathroom. The bucket hangs in First bathroom, and inside it is the key to the door between Starting room and Corridor.",[[127,405,"Bucket with key"]]],
 4:["The players use the bucket key to open the door to Corridor.",[[203,235,"Key door"]]],
