@@ -1,13 +1,15 @@
 # Roadmap
 
-Tick items off as you go. Rules and details live in the GDD (`CLAUDE.md`); section numbers in brackets.
+Part of [[Home]] · matches GDD v0.8 §10–§11
+
+Tick items off as you go. Rules and details live in the GDD (`CLAUDE.md`); section numbers are in brackets.
 **Current position:** finishing Week 3 → next up Week 4 (CCTV).
 
 ## Week 1 – Pre-production
-- [x] GDD written (v0.2)
-- [x] Act I room details: clues, puzzles, layout for every room (§6.5, §14)
+- [x] GDD written (now v0.8)
+- [x] Act I details: [[Act I walkthrough]] steps 1–21 and [[Act I level map]] (§6.5)
 - [x] Floor plan of Act I
-- [x] Decide: visitors per group, max active actors (§14)
+- [x] Decide: visitor count (4) and max active actors (2 of 3 hired)
 
 ## Week 2 – Project setup
 - [x] Unity + URP project
@@ -20,12 +22,14 @@ Tick items off as you go. Rules and details live in the GDD (`CLAUDE.md`); secti
 - [x] Create `Assets/_Project/` folder structure (§9)
 - [x] Move/rename SampleScene → `_Project/Scenes/Act1_Shelter.unity`
 
-## Week 3 – Greybox level
+## Week 3 – Greybox level ([[Act I Overview]], [[Act I level map]])
 - [x] Blockout of rooms in ProBuilder
-- [ ] Hierarchy: one root per area (Room_01…, ServiceCorridors, GMRoom)
-- [ ] Markers per room: ClueSpots, PuzzleSpot, CameraSpots, HidingSpots, CorridorEntrances
-- [ ] Room 1: 4 clue spots for the paper pieces
-- [ ] Bake NavMesh; check rooms, corridors, GM room are reachable
+- [ ] Hierarchy: one root per area (the 16 areas, ServiceCorridors, [[GM room]])
+- [ ] Fix blockout gaps: bucket hole between the bathrooms, where Bars stops, the Tunnel east of Screw
+- [ ] Markers per area: ClueSpots, PuzzleSpot, CameraSpots, HidingSpots, CorridorEntrances
+- [ ] Prop markers: lever, vault, closet (top-left) and analog clock (north wall, between the closet and the Corridor door) in Starting room; bucket (First bathroom); tag bucket (Second bathroom); hospital table, wheelchair and desk (Infirmary); panel (Screw)
+- [ ] Starting room: 4 clue spots for the paper pieces
+- [ ] Bake NavMesh; check rooms, corridors and the GM room are reachable
 
 ## Week 4 – CCTV system (§6.6, §8.1)
 - [ ] CCTVCamera rendering to RenderTexture
@@ -35,55 +39,60 @@ Tick items off as you go. Rules and details live in the GDD (`CLAUDE.md`); secti
 - [ ] Placeholder HUD: feed center, camera list right (1920×1080 scaler)
 - [ ] Room control strip under each CCTV feed (§6.3, §6.6)
 
-## Week 5 – Room progress (§6.1)
-- [ ] Room progress bar 0–100% with fill-speed indicator
-- [ ] Clue items: 4 paper pieces in Room 1
-- [ ] Room complete → next room, bar resets
-- [ ] Round timer 5–10 min, win/lose
+## Week 5 – Stage system (§6.1)
+- [ ] Stage progress bar 0–100% with fill-speed indicator
+- [ ] Steps 1–2: 4 paper pieces in Starting room, the lever (3Z)
+- [ ] Stage complete → next stage unlocks, bar resets
+- [ ] Game timer 5–10 min, win/lose
 
 ## Week 6 – Visitor AI v1 ([[AI Visitors]], §6.2)
 - [ ] Search behavior
 - [ ] Pick up clues
 - [ ] Move between rooms
+- [ ] Role papers ([[Roles]])
 
-## Week 7 – Perception + fear (§6.2, §8.3)
-- [ ] Sight cone + hearing radius
-- [ ] Fear model with decay
+## Week 7 – Perception + fear ([[Visitor fear meter]], §6.1, §6.2, §8.3)
+- [ ] Sight cone + hearing radius (actors noticed only when they step out of the dark)
+- [ ] Visitor fear meter (one shared meter) with decay
 - [ ] Fear states: Calm / Nervous / Scared / Terrified
 - [ ] Fear → progress fill speed
-- [ ] 1–2 archetypes: Brave, Coward
+- [ ] Forfeit → "You win" screen
+- [ ] 1–2 archetypes (names and effects not decided yet)
 
 ## Week 8 – ⭐ Playable prototype
-- [ ] Full round with 1 actor and 2 actions, placeholder art
+- [ ] Full game of steps 1–7 with 1 actor and 2 actions, placeholder art
 
-## Week 9 – Actor actions ([[Actor]], §6.3)
+## Week 9 – Actor actions ([[Actor]], [[Characters]], §6.3)
 - [ ] Closet jump-out
 - [ ] Jumpscare approach
 - [ ] Grab & abduct
-- [ ] Make noises
+- [ ] Make noises (including the actor bangs on the Starting room door, step 2)
+- [ ] Scripted staff door bangs (step 5, no actor)
 - [ ] Off-mesh links for closets and doors
-- [ ] Scenario buttons: Send Clown lifecycle (waiting, one-shot actions, idle timeout, exhaustion, re-send after full stamina)
+- [ ] Bucket handoff, step 3 ([[Story handoffs]])
+- [ ] Scenario buttons: Send Clown lifecycle (waiting, basic scare with shoe steal, one-shot actions, idle timeout, exhaustion, re-send after full stamina)
+- [ ] Wheelchair push (any actor in the Infirmary)
+- [ ] GM alarm button (step 6)
+- [ ] GM light controls ([[Lights]]; panel or button, to be decided)
+- [ ] Constantin in steps 6–7 (padlock, waits in the dark zone)
 
-## Week 10 – Stamina + GM room (§6.4)
+## Week 10 – Stamina + GM room ([[GM room]], §6.4)
 - [ ] Stamina cost per action, weaker when tired
-- [ ] Auto-return to GM room at 0 stamina
+- [ ] Auto-return to the GM room at 0 stamina
 - [ ] Idle activities (soda, cigarette, phone)
 - [ ] Send on break early
-- [ ] Tended room control: actor nerves meter (§6.3)
+- [ ] Active cap 2, crew of 3
 
-## Week 11 – Tycoon layer (§6.7)
-- [ ] Results screen
-- [ ] Money + reputation
-- [ ] Shop: hire, train, costumes
-- [ ] Save/load
+## Week 11 – Results screen (§6.7)
+- [ ] Results screen: win, forfeit or escape, and how far the visitors got
 
 ## Week 12 – Art pass (§12)
-- [ ] Low-poly models, monster costumes
+- [ ] Low-poly models, monster costumes ([[Characters]])
 - [ ] Lighting: dark zones, flicker
 - [ ] Audio: ambience, scare stingers, screams
 
 ## Week 13 – Polish + balance
-- [ ] Debug overlay (fear, fill rate)
+- [ ] Debug overlay (visitor fear, fill rate)
 - [ ] Balance tuning in ScriptableObjects
 - [ ] Playtests
 - [ ] Bug fixing
@@ -94,9 +103,14 @@ Tick items off as you go. Rules and details live in the GDD (`CLAUDE.md`); secti
 - [ ] Presentation slides
 
 ## Stretch (§10)
-- [ ] Steal shoes
+- [ ] Steal shoes as a standalone action for any actor
 - [ ] Throw object
-- [ ] All Act I rooms with real puzzles
-- [ ] More archetypes / harder groups
+- [ ] Steps 8–21: Constantin's chase, Gates → Level 0 → Bars → Screw → Tunnel → Radio, handoffs at 16 and 18
+- [ ] Steps 22–35 (on hold, not designed yet): the split, the Communications chase, the evacuation
+- [ ] More archetypes / harder visitors
 - [ ] Android build
 - [ ] Localization EN / RO
+
+## Later
+- [ ] Tended room controls (actor nerves), anti-stall rule
+- [ ] Money, reputation, shop, save/load

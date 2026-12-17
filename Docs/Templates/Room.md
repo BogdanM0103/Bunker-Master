@@ -1,32 +1,49 @@
 ---
-room:
-status: todo   # todo / basic / complete
+type: room
+area:
+zone:            # north / west block / middle / east hall / tunnel
+visitor_access:  # yes / no / transit only (pass through between two lit rooms; no staying, no clues)
+lighting:        # lit / dark / unlit / changes (say when in the note)
+mvp:             # true if it is used in steps 1–7
+steps: []        # every step the visitors are in or pass through this room
+connects: []     # "[[Room]]" links to the rooms it opens to
+props: []
+characters: []   # named characters who act here
+status: todo     # todo / basic / complete
 ---
-# Room XX – 
+# Room name
 
-## Basics (needed for greybox + level)
-- Real name:
-- Size / shape (approx. m, or small / medium / large):
-- Connects from → to (doors):
-- Lighting (bright / dim / dark zones):
-- What's in the room (furniture, props):
+Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthrough]]
 
-## Clues & puzzle (needed for progress bar)
-- Goal of the room (what opens the way out):
-- Clues to find (how many, what, where hidden):
-- Puzzle / lock (type: code, key, mechanism…):
-- Solution:
-- Typical real-life time to solve (min):
+## Basics
+- **Description:**
+- **Opens to:**
+- **Lighting:**
+- **Size / shape:** not measured yet
+- **Visitors allowed:**
 
-## For the game (GM side)
-- Good actor hiding spots (closets, dark corners):
-- Where CCTV cameras are / should be:
-- Service corridor access for actors:
+## Steps in this room
+| Step | Move | What happens here |
+|---|---|---|
+
+## Props and items
+| Item | Where in the room | Step | Purpose |
+|---|---|---|---|
+
+## Actors and scares
+- **Hiding spots:**
+- **Actor beats here:**
+- **Actor routes through here:**
+
+## GM controls
+- **Room controls and scenario buttons:**
+- **Lights:** any light can be switched by the GM (see [[Lights]])
+- **CCTV cameras:** not placed yet
+
+## Real venue notes (to fill in)
+- Typical real-life time spent here:
 - Best scare moments in real life:
-- Room controls and scenario buttons (what the GM can press here, one-shot or tended):
+- Anything too complex to build, and a simpler version:
 
-## Simplify for the game?
-- Anything too complex to build → simpler version:
-
-## Photos / sketch
-
+## Open questions
+-

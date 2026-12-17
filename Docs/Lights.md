@@ -1,0 +1,19 @@
+# Lights
+
+Part of [[Home]] · GDD §6.6, §6.8 · related: [[Visitor fear meter]], [[Characters]], [[Roles]], [[Act I walkthrough]]
+
+## GM light controls
+The GM can turn **any light** in the bunker on or off at any time, from an in-game light panel or a button. The exact UI is not decided. Lights are not a room control, so they are always available.
+
+## Scripted light cues
+| Step | Cue |
+|---|---|
+| 1 | Lights off at the start. The step 1 actor slips out through the closet in the dark |
+| 7 | Light guides the visitors back to the Infirmary |
+| 10 | The GM cuts the lights in First bathroom as [[Characters#Constantin|Constantin]] swings his ice axe, then turns them back on so he seems to vanish |
+| 17 | The tunnel lights come on only if the Prospector enters first (see [[Roles]]) |
+| 26 | Lights on: the main visitors move freely through the west block |
+| 31–35 | Evacuation: after the evacuation order (a paper on the Infirmary desk, see [[Papers]]) and its alarm, light guides everyone from the Infirmary through Gates to End |
+
+## Darkness
+Darkness raises fear on the [[Visitor fear meter]]. The dark zone between Infirmary and Gates is unlit, and actors wait there to pounce on visitors in the Infirmary.
