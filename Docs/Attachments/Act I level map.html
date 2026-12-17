@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Act I level map</title>
+<meta name="claude:search" content="A clean top-down floor plan of a bunker game level, traced from a Unity blockout. Rooms are labelled, doorways are marked, and a numbered route shows how the group moves between rooms, including a player who is left behind and rejoins later. Toggle the route and doorways, and click a room to see what it connects to.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a site engineer's working plan, plain and exact
+   IDEA: a stencilled bunker floor plan pinned to a concrete wall
+   PICTURE: the traced level itself, walls heavy, doors cut, route in signal red
+   COLOUR and TYPE: concrete paper, ink walls, olive doors, signal red route; Barlow Condensed + Barlow
+   LAYOUT: modest title, big plan, then connections and open questions side by side */
+:root{color-scheme:light dark;
+ --bg:light-dark(#e9e7e1,#121513);--ink:light-dark(#1b201d,#e4e6e1);--mute:light-dark(#5d635e,#9aa19b);
+ --floor:light-dark(#fbfaf6,#262b28);--wall:light-dark(#171b19,#e4e6e1);--door:light-dark(#5f7a1f,#a9c95a);
+ --route:light-dark(#d1192f,#ff5a66);--alt:light-dark(#1f5fc4,#6aa8ff);--dk:light-dark(#b9b6ad,#070908);--lit:light-dark(#ffe58a,#5a4d12);--chase:light-dark(#a3126f,#ff6ec7);--crawl:light-dark(#e07800,#ffa733);--bucket:light-dark(#0b8a84,#3fd0c8);--actor:light-dark(#6f7470,#a3aaa4);--zone:light-dark(#8b918c,#7c847e);--sel:light-dark(#f3e6a6,#4a4524);--panel:light-dark(#f6f5f0,#1b1f1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,5vw,48px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 8px;text-wrap:balance}
+h2{font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:0 0 12px}
+.lede{margin:0;color:var(--mute);max-width:68ch}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin-top:20px;align-items:start}
+figure{margin:0;background:var(--panel);border-radius:6px;padding:12px}
+svg.plan{display:block;width:100%;height:auto;max-height:82vh}
+figcaption{font-size:14px;color:var(--mute);padding:8px 4px 0}
+.side{display:grid;gap:16px}
+.card{background:var(--panel);border-radius:6px;padding:16px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,.room:focus-visible{outline:3px solid var(--route);outline-offset:2px}
+.key{list-style:none;margin:12px 0 0;padding:0;font-size:14px;display:grid;gap:6px}
+.key li{display:flex;align-items:center;gap:10px}
+.key svg{flex:none}
+#info h3{font:700 22px "Barlow Condensed",sans-serif;margin:0 0 4px}
+#info p{margin:0;font-size:15px}
+.room{cursor:pointer}
+.room .fl{fill:var(--floor);transition:fill .15s}
+.room:hover .fl,.room.on .fl{fill:var(--sel)}
+.lbl{font:600 11px Barlow,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.lbl.s{font-size:9.5px}
+.walls line,.walls polyline{stroke:var(--wall);stroke-width:4;stroke-linecap:square;fill:none}
+.doors line{stroke:var(--door);stroke-width:5;stroke-linecap:butt}
+.zone{fill:none;stroke:var(--zone);stroke-width:1.2;stroke-dasharray:4 3}
+.route{fill:none;stroke:var(--route);stroke-width:3;stroke-dasharray:7 5;stroke-linecap:round;stroke-linejoin:round}
+.route.chase{stroke:var(--chase)}.badges .b3 circle{fill:var(--chase)}
+.route.alt{stroke:var(--alt);stroke-dasharray:3 4}
+.badges circle{fill:var(--route)}.badges .b2 circle{fill:var(--alt)}.badges text{font:700 10px Barlow,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+.lbl{paint-order:stroke;stroke:var(--floor);stroke-width:3px;stroke-linejoin:round}
+#what{margin-top:10px;padding:12px 14px;border-radius:6px;background:var(--sel);font-size:15px;line-height:1.45}#what:empty{display:none}#what b{display:block;font:700 17px "Barlow Condensed",sans-serif;margin-bottom:2px}
+.route.actor{stroke:var(--actor);stroke-width:3;stroke-dasharray:2 4}.closet{fill:var(--zone);opacity:.55}
+.prop path{fill:var(--ink)}.plbl{font:700 9.5px Barlow,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--floor);stroke-width:3px;stroke-linejoin:round}
+.steps li.has::after{content:" •";color:var(--route)}
+.stepper{display:flex;align-items:center;gap:8px;margin-top:14px}.stepper span{flex:1;text-align:center;font:700 16px "Barlow Condensed",sans-serif}
+.steps{max-height:340px;overflow-y:auto;position:relative;margin:10px 0 0;padding-left:24px;font-size:14px}.steps li{margin-bottom:2px;padding:4px 6px;border-radius:4px;cursor:pointer}.steps li.sep{list-style:none;margin:8px 0 4px -18px;font:700 15px "Barlow Condensed",sans-serif;cursor:default}.steps li.cur{background:var(--sel);font-weight:600}
+.leg.past{opacity:.22;stroke-dasharray:none;stroke-width:2}.leg.future{display:none}.leg.cur{opacity:1;stroke-width:4}#routeG.all .leg{opacity:.8}
+.room.lit .fl{fill:var(--lit)}.room.off .fl{fill:var(--dk)}.room.dz .fl{fill:var(--dk)}.room.gm .fl{fill:url(#hatch)}.room.gm:hover .fl,.room.gm.on .fl{fill:var(--sel)}.room.dz:hover .fl,.room.dz.on .fl{fill:var(--sel)}
+.staff{stroke:var(--zone);stroke-width:7;stroke-dasharray:3 2}
+.crawl{stroke:var(--crawl);stroke-width:7}.bucket{stroke:var(--bucket);stroke-width:7}
+.q{font:700 13px "Barlow Condensed",sans-serif;fill:var(--route);text-anchor:middle;dominant-baseline:middle}
+.hidden{display:none}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent);vertical-align:top}
+th{font:700 15px "Barlow Condensed",sans-serif}
+ol{margin:0;padding-left:20px}ol li{margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){.room .fl{transition:none}}
+@media(max-width:900px){.wrap,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="band">
+ <h1>Act I level map</h1>
+ <p class="lede">Traced from the Unity blockout. Walls, doorways and room sizes follow the screenshot; step through the route with the arrows, or pick a step from the list, to see how the group moves from the welcome briefing to End. Steps with a red dot also say what happens there, and the props involved are marked on the plan.</p>
+
+ <div class="wrap">
+  <figure>
+   <svg class="plan" viewBox="100 30 560 705" role="img" aria-label="Top-down plan of Act I: a west block with Starting room, Corridor, side rooms and Infirmary, linked through Gates and Level 0 to a long east hall with Bars, Radio and End, plus Screw and an exit Tunnel at the bottom.">
+    <defs>
+     <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke-width="1.5" style="stroke:var(--zone)"/></pattern>
+     <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--route)"/></marker>
+     <marker id="arr3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--chase)"/></marker>
+     <marker id="arr4" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--actor)"/></marker>
+     <marker id="arr2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--alt)"/></marker>
+    </defs>
+    <g id="rooms"></g>
+    <rect x="345" y="378" width="43" height="122" class="zone"/>
+    <line x1="295" y1="335" x2="295" y2="500" class="zone"/>
+    <g class="walls" id="walls"></g>
+    <g class="doors" id="doors"></g>
+    <g id="special"><rect class="closet" x="119" y="220" width="14" height="12"/><line class="staff" x1="270" y1="172" x2="292" y2="172"/><line class="crawl" x1="485" y1="638" x2="485" y2="670"/><line class="staff" x1="212" y1="215" x2="238" y2="215"/><line class="staff" x1="304" y1="215" x2="338" y2="215"/><line class="bucket" x1="119" y1="415" x2="140" y2="415"/></g>
+    <g id="routeG"><g id="legs"></g>
+     <g id="actorP"></g>
+     <g id="props"></g>
+     <g id="badge" class="badges"></g>
+    </g>
+    <g id="labels"></g>
+   </svg>
+   <figcaption>Heavy lines are walls, green bars are doorways, the hatched square in the middle is the GM room, and dashed lines mark open boundaries between Infirmary, the dark zone and Gates.</figcaption>
+  </figure>
+
+  <div class="side">
+   <div class="card">
+    <div class="toggles">
+     <button id="tRoute" aria-pressed="true">Route</button>
+     <button id="tDoors" aria-pressed="true">Doorways</button>
+    </div>
+    <ul class="key">
+     <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="4" style="stroke:var(--wall)"/></svg>Wall</li>
+     <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="5" style="stroke:var(--door)"/></svg>Doorway seen in the blockout</li>
+     <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="7" stroke-dasharray="3 2" style="stroke:var(--zone)"/></svg>Staff-only door, closed to visitors during the game</li>
+     <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="7" style="stroke:var(--crawl)"/></svg>Crawl opening into the Tunnel (the only place players crawl or crouch)</li>
+     <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="7" style="stroke:var(--bucket)"/></svg>Hole in the wall with two buckets on a chain, lowered from one bathroom to the other</li>
+     <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="3" stroke-dasharray="2 4" style="stroke:var(--actor)"/></svg>Actor path</li>
+     <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="3" stroke-dasharray="7 5" style="stroke:var(--route)"/></svg>Whole group</li>
+     <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="3" stroke-dasharray="7 5" style="stroke:var(--chase)"/></svg>Player left behind in Radio, chased</li>
+     <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke-width="3" stroke-dasharray="7 5" style="stroke:var(--alt)"/></svg>Evacuation, guided by light</li>
+     <li><svg width="34" height="14"><rect x="2" y="1" width="30" height="12" style="fill:var(--lit)"/></svg>Lights on, group moves freely</li>
+    </ul>
+    <div class="stepper"><button id="prev" aria-label="Previous step">&larr;</button><span id="stepn"></span><button id="next" aria-label="Next step">&rarr;</button><button id="all" aria-pressed="false">All</button></div>
+    <div id="what" aria-live="polite"></div>
+    <ol class="steps" id="steps"></ol>
+   </div>
+   <div class="card" id="info" aria-live="polite">
+    <h3>Click a room</h3>
+    <p>Its connections and notes show here.</p>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="band" style="padding-top:0">
+ <div class="grid2">
+  <div>
+   <h2>What connects to what</h2>
+   <table class="stack"><thead><tr><th>Room</th><th>Opens to</th></tr></thead><tbody id="conn"></tbody></table>
+  </div>
+  <div>
+   <h2>Gaps to check in the blockout</h2>
+   <ol>
+        <li>First and Second bathroom are joined only by the bucket hole, which players can't walk through.</li>
+        <li>Radio, Bars and the hall down to Screw are one open strip with only one wall (between Radio and Bars). Where Bars stops is my guess.</li>
+    <li>Tunnel leaves Screw to the east and runs off the plan. The group goes in and comes back the same way.</li>
+   </ol>
+  </div>
+ </div>
+</div>
+
+<script>
+{
+const R=[
+ {id:"start",n:"Starting room",p:"117,218 203,218 203,338 117,338",l:[165,248],c:["Corridor","Unnamed room (north)"],note:"Player spawn."},
+ {id:"corr",n:"Corridor",p:"203,218 247,218 247,335 203,335",l:[225,270],rot:1,c:["Welcome area (staff door, closed during the game)","Starting room","Infirmary"],note:"Narrow passage north of Infirmary."},
+ {id:"nn1",n:"Unnamed room (north)",nl:1,p:"117,338 203,338 203,380 117,380",l:[160,359],s:1,c:["Starting room","First bathroom"],note:"Unnamed side room."},
+ {id:"b1",n:"First bathroom",p:"117,380 203,380 203,415 117,415",l:[160,398],s:1,c:["Unnamed room (north)","Second bathroom (bucket hole only)"],note:"No walk-through door to Second bathroom. A hole in the wall lets two buckets on a chain pass items across."},
+ {id:"b2",n:"Second bathroom",p:"117,415 203,415 203,455 117,455",l:[160,435],s:1,c:["Unnamed room (south)","First bathroom (bucket hole only)"],note:"The bucket hole is in the top-left corner of the room, in the wall shared with First bathroom."},
+ {id:"nn2",n:"Unnamed room (south)",nl:1,p:"117,455 203,455 203,500 117,500",l:[160,478],s:1,c:["Second bathroom","Infirmary"],note:"Unnamed side room between Infirmary and Second bathroom."},
+ {id:"inf",n:"Infirmary",p:"203,335 295,335 295,500 203,500",l:[249,380],c:["Corridor","Dark zone","Unnamed room (south)"],note:"Lit area where the players sit. Open on its east side to the dark zone."},
+ {id:"gm",n:"GM room",p:"247,215 410,215 410,378 388,378 347,335 247,335",l:[328,272],gm:1,c:["Welcome area (staff door, its only door)"],note:"The game master's control room, a square in the middle of the facility. Visitors never enter it. It shares walls with Welcome area, Corridor, Infirmary, the dark zone, Gates, Radio and Bars."},
+ {id:"dark",n:"Dark zone",p:"295,335 347,335 388,378 345,378 345,500 295,500",l:[320,455],s:1,dz:1,c:["Infirmary","Gates"],note:"Unlit space between Infirmary and Gates. Actors wait here to pounce on the players sitting in Infirmary."},
+ {id:"gates",n:"Gates",p:"345,378 388,378 388,500 345,500",l:[376,440],rot:1,c:["Dark zone","Level 0"],note:"East strip past the dark zone, ends in the doorway to Level 0."},
+ {id:"lvl0",n:"Level 0",p:"345,500 388,500 388,512 410,512 410,637 324,637 324,512 345,512",l:[350,592],c:["Gates","Bars"],note:"Joins the west block to the east hall."},
+ {id:"grilaj",n:"Bars",p:"410,328 485,328 485,637 410,637",l:[465,365],c:["Radio","Level 0","Screw"],note:"Long open hall. No wall marks where Bars ends."},
+ {id:"radio",n:"Radio",p:"410,140 485,140 485,328 410,328",l:[465,250],rot:1,c:["Bars","End"],note:"Open to End at the north."},
+ {id:"end",n:"End",p:"300,42 485,42 485,140 410,140 410,110 345,110 345,165 300,165",l:[392,60],c:["Radio","Welcome area"],note:"L-shaped final room."},
+ {id:"screw",n:"Screw",p:"410,637 485,637 485,723 410,723",l:[447,690],c:["Bars","Tunnel (crawl opening)"],note:"South end of the hall. Players crawl or crouch through the opening into the Tunnel."},
+ {id:"tun",n:"Tunnel",p:"485,638 567,638 567,697 645,697 645,720 542,720 542,670 485,670",l:[515,654],s:1,c:["Screw (crawl opening)"],note:"Entered by crawling or crouching from Screw. Runs off the plan to the east."},
+ {id:"scrib",n:"Welcome area",p:"117,172 300,172 300,165 345,165 345,215 117,215",l:[165,193],c:["Corridor (staff door, closed during the game)","End","GM room (staff door, closed to visitors)"],note:"Where the game master welcomes visitors and explains the rules. Visitors are then led blindfolded through the staff door and Corridor into Starting room. Players cannot use that door during the game."}
+];
+const W=[[300,42,485,42],[300,42,300,172],[300,172,292,172],[270,172,117,172],[117,172,117,500],[300,165,312,165],[330,165,345,165],[345,165,345,110],[345,110,410,110],[410,110,410,595],[410,617,410,723],[485,42,485,638],[485,670,485,723],[410,723,485,723],[410,328,433,328],[460,328,485,328],[324,637,450,637],[470,637,485,637],[324,512,324,637],[324,512,345,512],[345,500,345,512],[388,500,388,512],[388,512,410,512],[117,500,345,500],[367,500,388,500],[388,378,388,500],[347,335,388,378],[233,335,347,335],[203,335,215,335],[247,218,247,335],[203,218,203,223],[203,247,203,468],[203,490,203,500],[117,215,212,215],[238,215,304,215],[338,215,345,215],[345,165,345,215],[345,215,410,215],[388,378,410,378],[117,338,152,338],[165,338,203,338],[117,380,133,380],[148,380,203,380],[140,415,203,415],[117,455,128,455],[142,455,203,455]];
+const D=[[152,338,165,338],[133,380,148,380],[128,455,142,455],[215,335,233,335],[345,500,367,500],[410,595,410,617],[433,328,460,328],[450,637,470,637],[203,223,203,247],[203,468,203,490],[312,165,330,165]];
+const $=id=>document.getElementById(id);
+$("rooms").innerHTML=R.map(r=>`<g class="room${r.dz?" dz":""}${r.gm?" gm":""}" data-id="${r.id}" tabindex="0" role="button" aria-label="${r.n}"><polygon class="fl" points="${r.p}"/></g>`).join("");
+$("walls").innerHTML=W.map(w=>`<line x1="${w[0]}" y1="${w[1]}" x2="${w[2]}" y2="${w[3]}"/>`).join("")+`<polyline points="485,638 567,638 567,697 645,697"/><polyline points="485,670 542,670 542,720 645,720"/>`;
+$("doors").innerHTML=D.map(d=>`<line x1="${d[0]}" y1="${d[1]}" x2="${d[2]}" y2="${d[3]}"/>`).join("");
+$("labels").innerHTML=R.filter(r=>!r.nl).map(r=>`<text class="lbl${r.s?" s":""}" x="${r.l[0]}" y="${r.l[1]}"${r.rot?` transform="rotate(90 ${r.l[0]} ${r.l[1]})"`:""}>${r.n}</text>`).join("");
+$("conn").innerHTML=R.map(r=>`<tr><td>${r.n}</td><td>${r.c.join(", ")}</td></tr>`).join("");
+const pick=id=>{const r=R.find(x=>x.id===id);document.querySelectorAll(".room").forEach(g=>g.classList.toggle("on",g.dataset.id===id));
+ $("info").innerHTML=`<h3>${r.n}</h3><p><strong>Opens to:</strong> ${r.c.join(", ")}</p><p>${r.note}</p>`;};
+document.querySelectorAll(".room").forEach(g=>{g.addEventListener("click",()=>pick(g.dataset.id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(g.dataset.id)}})});
+const tog=(b,el)=>b.addEventListener("click",()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);(el.id==="doors"?[el,$("special")]:[el]).forEach(x=>x.classList.toggle("hidden",!on))});
+
+const P={
+ "Welcome area>Starting room":"270,193 225,200 225,225 203,235 185,245 160,285",
+ "Starting room>First bathroom":"160,285 158,338 158,358 140,380 145,398",
+ "Starting room>Corridor":"160,285 185,245 203,235 225,250 225,280",
+ "Corridor>Infirmary":"225,280 224,335 250,420",
+ "Infirmary>Second bathroom":"250,425 230,479 203,479 165,479 135,468 135,455 150,435",
+ "Infirmary>Gates":"250,425 320,432 366,440",
+ "Gates>Level 0":"366,440 356,500 367,565",
+ "Level 0>Bars":"367,565 380,606 410,606 447,606 447,345",
+ "Bars>Screw":"447,345 447,620 460,637 447,685",
+ "Screw>Tunnel":"447,685 470,654 485,654 554,654 554,708 625,708",
+ "Bars>Radio":"447,345 447,328 447,240",
+ "Radio>End":"447,240 447,110 380,75"};
+const path=(a,b)=>{if(P[a+">"+b])return P[a+">"+b].split(" ").map(p=>p.split(",").map(Number));return P[b+">"+a].split(" ").reverse().map(p=>p.split(",").map(Number))};
+const S=[];
+const add=(rooms,c,txt,extra)=>{for(let i=0;i<rooms.length-1;i++)S.push(Object.assign({a:rooms[i],b:rooms[i+1],c:c||"",t:txt&&txt[i]},extra||{}))};
+add(["Welcome area","Starting room"],"",["Staff lead the blindfolded group through the staff door into Starting room."]);
+add(["Starting room","First bathroom","Starting room","Corridor","Infirmary","Second bathroom","Infirmary","Corridor","Starting room","First bathroom","Starting room","Corridor","Infirmary","Gates","Level 0"]);
+add(["Level 0","Bars"],"",["Level 0 into Bars, up to the door to Radio."]);
+add(["Bars","Screw","Tunnel","Screw","Bars","Radio"],"",[0,"Screw into the Tunnel, crawling or crouching through the opening.","Back out of the Tunnel into Screw."]);
+const split=S.length;
+add(["Radio","Bars","Level 0","Gates","Infirmary"],"",["The group splits. The main group leaves Radio for Bars, while one player stays behind."]);
+S.push({a:"Infirmary",b:null,c:"",t:"Lights on: the main group moves freely through Infirmary, Corridor, Starting room, both bathrooms and the unnamed rooms.",lit:1});
+add(["Radio","Bars","Level 0","Gates","Infirmary"],"chase",["The player left behind is chased out of Radio into Bars."]);
+add(["Infirmary","Gates","Level 0","Bars","Radio","End"],"alt",["Evacuation order: light guides everyone from Infirmary to Gates."]);
+const used={};
+const off=(pts,d)=>{if(!d)return pts;return pts.map((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];let dx=b[0]-a[0],dy=b[1]-a[1];const L=Math.hypot(dx,dy)||1;return[p[0]-dy/L*d,p[1]+dx/L*d]})};
+S.forEach((s,i)=>{if(!s.b){s.pts=null;return}const bars=s.a==="Bars"||s.b==="Bars";const k=bars?"Bars":[s.a,s.b].sort().join("|");const n=used[k]=(used[k]||0)+1;const d=[0,1,-1,2,-2,3,-3,4,-4,5,-5][(n-1)%11]*(bars?3.5:4);
+ s.pts=off(path(s.a,s.b),d);if(!s.t)s.t=`${s.a} to ${s.b}.`;if(!s.c&&[s.a,s.b].includes("Gates")&&[s.a,s.b].includes("Infirmary"))s.t=`${s.a} through the dark zone to ${s.b}.`;if(!s.c&&[s.a,s.b].includes("Second bathroom")&&[s.a,s.b].includes("Infirmary"))s.t=`${s.a} through the unnamed room to ${s.b}.`;
+ if(s.c==="chase"&&!s.t.startsWith("The player"))s.t=`Chased: ${s.a} to ${s.b}.`;if(s.c==="alt"&&!s.t.startsWith("Evac"))s.t=`Guided by light: ${s.a} to ${s.b}.`});
+const INFO={
+1:["An actor walks from the GM room into Starting room with the blindfolded group, who can't see him. When the game begins, he locks himself in with the players and locks the door between Starting room and Corridor. He scares them at the \"GO\" signal, then leaves through a closet while the lights are off and goes back to the GM room (shown at step 2).",null,"321,262 321,205 262,200 230,205 230,228 203,232 175,240 150,268"],
+2:["The players look for 4 paper pieces that form one whole paper. It tells them to pull a lever in the bottom-right corner of Starting room, which unlocks the door from Corridor to Infirmary (3Z), and then to move to First bathroom. Meanwhile the actor from step 1 slips into the closet in the top-left corner, follows a hidden passage around Welcome area, comes in through the staff door at its top and returns to the GM room. From there he goes to the Corridor side of the Starting room door and bangs on it to scare the visitors. Another actor leaves the GM room through its door, crosses Welcome area into End and takes the long way through Radio, Bars, Level 0, Gates and Infirmary to Second bathroom, ready to lower the bucket at step 3.",[[193,328,"Lever","l"],[126,226,"Closet"],[212,236,"Bangs","l"]],["126,226 108,226 108,158 281,158 281,185 321,200 321,262","313,262 313,207 255,200 220,207 220,226 211,234","326,262 326,205 321,185 321,140 321,92 458,92 458,330 458,600 410,600 375,590 362,560 350,505 340,455 300,465 255,470 220,476 203,476 160,476 132,466 132,450 155,437"]],
+3:["An actor sitting in Second bathroom lowers a bucket through the hole in the wall. It usually scares the players as they enter First bathroom. The bucket hangs in First bathroom, and inside it is the key to the door between Starting room and Corridor. Once the bucket is down, the actor goes back through the unnamed room and Infirmary to the dark zone, where he waits for the visitors to reach Infirmary.",[[127,405,"Bucket with key"]],"150,440 140,452 140,472 168,486 203,486 245,488 300,478 320,470"],
+4:["The players use the bucket key to open the door to Corridor. The bucket actor waits in the dark zone.",[[203,235,"Key door"]],null,[[320,470,"Bucket actor waits"]]],
+5:["Bangs on the staff door to Welcome area scare the players. If they pulled the lever at step 2, they can walk straight into Infirmary through 3Z. When they reach the middle of Infirmary, the bucket actor pushes a wheelchair at them out of the dark zone to scare them. Other actors who scare at this step come from the GM room to Infirmary, either the back way through End, Radio, Bars, Level 0 and Gates, or through Welcome area and Corridor. Actors in the dark zone can also move into the unnamed room next to Second bathroom, watch the visitors from there and jump at them at will.",[[225,215,"Bangs"],[224,335,"3Z"],[300,428,"Wheelchair"]],["318,460 300,440 262,420","330,262 330,205 325,185 325,140 325,98 452,98 452,330 452,592 410,592 380,582 360,552 347,505 338,450 305,405","296,282 296,207 234,205 234,232 234,300 228,330 245,372","312,485 250,492 203,482 172,484"],[[320,470,"Bucket actor"],[160,486,"Actors watch, jump at will"]]],
+6:["Another 4 paper pieces form a paper telling them to find meds in Infirmary, place them on the hospital table (center-left of Infirmary) and retreat to 3Z. Once they do, an alarm sounds and they can retreat to Second bathroom. The actors go back to the GM room the back way, through Gates, Level 0, Bars, Radio and End. Another actor dresses up as Constantin the zombie general and walks from the GM room through Welcome area and Corridor to the dark zone, where he waits with a shovel for the visitors to come back at step 7. If he has time, he first closes the padlock on the gate to Level 0. Some other actors leave the GM room with him, once the visitors reach Second bathroom, and hide in Starting room to wait for them.",[[218,418,"Hospital table"],[356,500,"Padlock (if time)"]],["318,455 342,505 355,550 372,578 410,603 463,603 463,104 318,104 318,165 318,190 318,212 318,250","165,478 203,472 250,465 318,455","318,282 318,209 226,207 226,232 226,300 222,330 280,395 325,410","330,418 352,470 356,492","328,282 328,211 218,211 216,232 203,240 172,266 152,292"],[[325,410,"Constantin waits"],[150,300,"Actors hide"]]],
+7:["In Second bathroom they find a plastic tag in a bucket in the top-left corner and a paper that probably sends them back to First bathroom. Light guides them to Infirmary. Constantin waits in the dark zone and the other actors hide in Starting room.",[[127,425,"Tag"]],null,[[325,410,"Constantin waits"],[150,300,"Actors hide"]]],
+8:["Constantin the zombie general jumps out of the dark zone at them with his shovel. The visitors run to Corridor and he chases them, banging his shovel.",null,"325,412 272,398 233,348 233,290",[[150,300,"Actors hide"]]],
+9:["Constantin chases them down into Starting room, where the other actors are lying in wait to scare them.",null,"233,288 233,250 212,240 182,262",[[150,300,"Actors lie in wait"]]],
+10:["Constantin chases the visitors into First bathroom, where they break the lock on a chest using information from the paper found at step 7. The actors who were hiding in Starting room go back to the GM room. Constantin also returns to the GM room, picks up his ice axe, comes back and jumps at the visitors as if to strike. As he swings, the GM cuts the lights in First bathroom. Constantin slips out in the dark, and the GM turns the lights back on once he is gone, so he seems to vanish. He then returns to the GM room.",[[185,398,"Chest"]],["182,268 166,300 164,338 164,358 147,380 150,394","148,298 170,268 203,240 224,234 224,213 332,213 332,282","143,398 139,380 152,360 152,338 160,300 188,262 203,236 214,232 214,217 318,217 318,290","325,290 325,221 230,221 230,238 203,244 178,268 158,320 158,338 158,360 141,380 136,398","132,400 135,380 149,360 149,338 156,300 186,258 203,231 236,229 236,209 310,209 310,296"],null,["b1"]],
+11:["Back in Starting room they use the key from the chest to unlock a vault on the middle-left of the room, with a paper inside. Here they meet the Widow.",[[126,278,"Vault"]]],
+12:["On the way to Gates, where they need another code. An actor leaves the GM room the back way, through End, Radio and Bars, and waits in Level 0 for the visitors to reach Gates.",null,"322,262 322,205 316,185 316,100 455,100 455,330 455,600 410,600 372,575",[[367,570,"Actor waits"]]],
+13:["On the way to Gates, where they need another code. The actor is still waiting in Level 0.",null,null,[[367,570,"Actor waits"]]],
+14:["At Gates they find a code that opens the padlocked gate to Level 0. Meanwhile the actor in Level 0 bangs on the gate from the inside, then circles back the long way through Bars, Radio, End, Welcome area and Corridor to the dark zone. Other actors come from the GM room through Welcome area and Corridor to the dark zone, where they terrorize the visitors at Gates.",[[356,500,"Padlock"]],["367,555 358,512","372,582 410,610 466,610 466,106 327,106 327,165 300,195 222,205 222,232 222,300 220,330 276,394 308,420","318,282 318,209 226,207 226,232 226,300 222,330 280,390 316,404"],[[367,560,"Bangs on gate"],[318,412,"Actors terrorize"]]],
+15:["In Level 0 they need to find the screwing device that mounts on the panel in Screw. Once the visitors unlock the gate, the actors in the dark zone go back to the GM room through Corridor and Welcome area.",[[350,545,"Screwing device"]],"312,415 270,390 217,333 217,230 217,214 307,214 307,290"],
+16:["An actor goes from the GM room through End into Radio and waits behind the barred door. When the visitors reach it, he pounces at the bars, shows them a paper and passes it through a hole in the door. It tells them to go to Screw and into the Tunnel. Once the visitors have left Level 0 for Bars, an actor goes from the GM room through Corridor, Infirmary, Gates, Level 0 and Screw into the Tunnel, and hides at its far end.",[[447,328,"Barred door"]],["314,262 314,205 319,185 319,96 438,96 438,276","310,285 310,210 220,210 220,232 220,332 280,400 358,440 356,500 365,560 380,612 448,612 456,630 465,660 485,660 548,660 548,714 612,712"],[[612,708,"Actor hides"],[438,282,"Passes paper"]]],
+17:["They mount the screwing device on the panel in the bottom-right corner of Screw and the tunnel lights come on. The player with the Prospector role must go into the Tunnel first, or the lights stay off. Each player gets a paper with a role. The actor from the barred door goes back from Radio through End and Welcome area to the GM room.",[[476,714,"Panel","l"]],"446,276 446,104 327,104 327,165 327,190 330,212 330,262",[[612,708,"Actor hides"]]],
+18:["Near the end of the Tunnel, an actor trades them a key for the plastic tag from Second bathroom.",[[605,708,"Actor with key"]]],
+19:["The players crawl back out into Screw. As they leave, the actor hiding in the Tunnel can grab the last visitor's leg and drag them back.",null,"612,704 552,704 552,662 508,662",[[508,662,"Grabs last visitor"]]],
+20:["From Screw to Bars, where the key from the Tunnel opens the barred door. Once they leave for Bars, the Tunnel actor climbs out and zombie-walks toward them while they try to unlock it. Then he returns to the GM room through Level 0 and Gates, then Infirmary, then Corridor (and Welcome area to the GM door).",[[447,328,"Barred door"]],["505,662 485,656 465,656 458,637 442,600 442,370","432,380 432,598 410,598 378,588 360,555 348,505 340,450 285,398 224,335 224,232 224,210 334,210 334,262"]],
+21:["In Radio a paper says everyone returns to Infirmary except the player with the communications role, who stays in Radio.",[[430,195,"Paper"]]]};
+const L=S;
+const mk={"":"arr",chase:"arr3",alt:"arr2"};
+$("legs").innerHTML=L.map((l,i)=>l.pts?`<polyline class="route leg ${l.c}" points="${l.pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}"/>`:`<g></g>`).join("");
+$("steps").innerHTML=L.map((l,i)=>`${i===split?'<li class="sep" aria-hidden="true">The group splits</li>':""}<li data-i="${i}" tabindex="0" value="${i+1}"${INFO[i+1]?' class="has"':""}>${l.t}</li>`).join("");
+let cur=0;
+const anchor={"Infirmary":[250,425]};
+const show=i=>{cur=Math.max(0,Math.min(L.length-1,i));const all=$("all").getAttribute("aria-pressed")==="true";
+ [...$("legs").children].forEach((p,k)=>{if(p.tagName!=="polyline")return;const on=k===cur;p.classList.toggle("cur",on&&!all);p.classList.toggle("past",!all&&k<cur);p.classList.toggle("future",!all&&k>cur);
+  (on||all)?p.setAttribute("marker-end",`url(#${mk[L[k].c]})`):p.removeAttribute("marker-end")});
+ document.querySelectorAll("#steps li[data-i]").forEach(li=>li.classList.toggle("cur",+li.dataset.i===cur&&!all));
+ const l=L[cur],[x,y]=l.pts?l.pts[0]:anchor[l.a];
+ const d=INFO[cur+1];$("what").innerHTML=all||!d?"":`<b>Step ${cur+1}</b>${d[0]}`;
+ $("actorP").innerHTML=all?Object.values(INFO).filter(x=>x[2]).flatMap(x=>[].concat(x[2])).map(p=>`<polyline class="route actor" style="opacity:.6" points="${p}"/>`).join(""):(d&&d[2]?[].concat(d[2]).map(p=>`<polyline class="route actor" marker-end="url(#arr4)" points="${p}"/>`).join(""):"");
+ if(!all&&d&&d[3])$("actorP").innerHTML+=d[3].map(([x,y,t])=>`<circle cx="${x}" cy="${y}" r="7" style="fill:var(--actor)"/><text class="plbl" x="${x}" y="${y+18}" text-anchor="middle">${t}</text>`).join("");
+ $("props").innerHTML=all||!d||!d[1]?"":d[1].map(([x,y,t,a])=>`<g class="prop"><path d="M${x} ${y-6}L${x+6} ${y}L${x} ${y+6}L${x-6} ${y}Z"/><text class="plbl" x="${a?x-9:x+9}" y="${y-8}"${a?' text-anchor="end"':""}>${t}</text></g>`).join("");
+ $("badge").innerHTML=all?"":`<g class="${l.c==="chase"?"b3":l.c==="alt"?"b2":""}"><circle cx="${x}" cy="${y}" r="10"/><text x="${x}" y="${y+1}">${cur+1}</text></g>`;
+  document.querySelectorAll(".room").forEach(g=>g.classList.toggle("off",!all&&!!(INFO[cur+1]&&INFO[cur+1][4]&&INFO[cur+1][4].includes(g.dataset.id))));
+ document.querySelectorAll(".room").forEach(g=>g.classList.toggle("lit",!all&&!!l.lit&&["inf","corr","start","b1","b2","nn1","nn2"].includes(g.dataset.id)));
+ $("stepn").textContent=all?"All steps":`Step ${cur+1} of ${L.length}`;$("routeG").classList.toggle("all",all);
+ const li=document.querySelector(`#steps li[data-i="${cur}"]`),box=$("steps");if(li&&!all){const t=li.offsetTop-box.offsetTop;if(t<box.scrollTop||t>box.scrollTop+box.clientHeight-40)box.scrollTop=t-box.clientHeight/2}};
+$("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);
+$("all").onclick=()=>{const b=$("all");b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");show(cur)};
+document.querySelectorAll("#steps li[data-i]").forEach(li=>{const go=()=>{$("all").setAttribute("aria-pressed","false");show(+li.dataset.i)};li.onclick=go;li.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+document.addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea"))return;if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
+show(0);
+tog($("tRoute"),$("routeG"));tog($("tDoors"),$("doors"));
+}
+</script>
+</body>
+</html>

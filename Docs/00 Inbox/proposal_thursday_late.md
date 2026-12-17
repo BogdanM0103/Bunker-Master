@@ -1,5 +1,5 @@
 ---
-status: proposal (not applied to CLAUDE.md)
+status: archived (applied in GDD v0.3, superseded by GDD v0.8; see [[Home]])
 date: 2026-12-11
 ---
 

@@ -115,3 +115,6 @@ InitTestScene*.unity*
 
 # Unity Version Control (Plastic SCM) workspace metadata
 /.plastic/
+
+# Obsidian window layout (changes on every use, causes merge conflicts)
+Docs/.obsidian/workspace.json

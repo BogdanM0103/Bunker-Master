@@ -1,22 +1,25 @@
 # Act I level map
 
-Traced from the Unity blockout. Walls, doorways and room sizes follow the screenshot; step through the route with the arrows, or pick a step from the list, to see how the group moves from the welcome briefing to End. Steps with a red dot also say what happens there, and the props involved are marked on the plan.
+Part of [[Home]] · step by step: [[Act I walkthrough]] · overview: [[Act I Overview]] · interactive version: [[Act I level map.html]] · [[GM room]]
 
-Heavy lines are walls, green bars are doorways, and dashed lines mark open boundaries between Infirmary, the dark zone and Gates.
+Traced from the Unity blockout. Walls, doorways and room sizes follow the screenshot; step through the route with the arrows, or pick a step from the list, to see how the visitors move from the welcome briefing to End. Steps with a red dot also say what happens there, and the props involved are marked on the plan.
+
+Heavy lines are walls, green bars are doorways, the hatched square in the middle is the GM room, and dashed lines mark open boundaries between Infirmary, the dark zone and Gates.
 
 - Wall
 - Doorway seen in the blockout
-- Staff door: used only to bring the blindfolded group in, closed to players during the game
-- Crawl opening into the Tunnel (the only place players crawl or crouch)
+- Staff-only door, closed to visitors during the game
+- Crawl opening into the Tunnel (the only place visitors crawl or crouch)
 - Hole in the wall with two buckets on a chain, lowered from one bathroom to the other
-- Whole group
-- Player left behind in Radio, chased
+- Actor path
+- All visitors
+- Visitor left behind in Radio, chased
 - Evacuation, guided by light
-- Lights on, group moves freely
+- Lights on, visitors move freely
 
-All steps
+Step 35 of 35
 
-1. Staff lead the blindfolded group through the staff door into Starting room.
+1. Staff lead the blindfolded visitors through the staff door into Starting room.
 2. Starting room to First bathroom.
 3. First bathroom to Starting room.
 4. Starting room to Corridor.
@@ -37,12 +40,12 @@ All steps
 19. Back out of the Tunnel into Screw.
 20. Screw to Bars.
 21. Bars to Radio.
-22. The group splits. The main group leaves Radio for Bars, while one player stays behind.
+22. The visitors split. The main visitors leave Radio for Bars, while one visitor stays behind.
 23. Bars to Level 0.
 24. Level 0 to Gates.
 25. Gates through the dark zone to Infirmary.
-26. Lights on: the main group moves freely through Infirmary, Corridor, Starting room, both bathrooms and the unnamed rooms.
-27. The player left behind is chased out of Radio into Bars.
+26. Lights on: the main visitors move freely through Infirmary, Corridor, Starting room, both bathrooms and the unnamed rooms.
+27. The visitor left behind is chased out of Radio into Bars.
 28. Chased: Bars to Level 0.
 29. Chased: Level 0 to Gates.
 30. Chased: Gates to Infirmary.
@@ -67,6 +70,7 @@ Its connections and notes show here.
 | Second bathroom | Unnamed room (south), First bathroom (bucket hole only) |
 | Unnamed room (south) | Second bathroom, Infirmary |
 | Infirmary | Corridor, Dark zone, Unnamed room (south) |
+| GM room | Welcome area (staff door, its only door) |
 | Dark zone | Infirmary, Gates |
 | Gates | Dark zone, Level 0 |
 | Level 0 | Gates, Bars |
@@ -75,10 +79,10 @@ Its connections and notes show here.
 | End | Radio, Welcome area |
 | Screw | Bars, Tunnel (crawl opening) |
 | Tunnel | Screw (crawl opening) |
-| Welcome area | Corridor (staff door, closed during the game), End |
+| Welcome area | Corridor (staff door, closed during the game), End, GM room (staff door, closed to visitors) |
 
 ## Gaps to check in the blockout
 
-1. First and Second bathroom are joined only by the bucket hole, which players can't walk through.
+1. First and Second bathroom are joined only by the bucket hole, which visitors can't walk through.
 2. Radio, Bars and the hall down to Screw are one open strip with only one wall (between Radio and Bars). Where Bars stops is my guess.
-3. Tunnel leaves Screw to the east and runs off the plan. The group goes in and comes back the same way.
+3. Tunnel leaves Screw to the east and runs off the plan. The visitors go in and come back the same way.
