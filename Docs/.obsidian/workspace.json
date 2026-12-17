@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Roadmap.md",
+                "file": "Attachments/Act I walkthrough.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Roadmap"
+              "title": "Act I walkthrough"
             }
           }
         ]
@@ -206,12 +206,14 @@
   },
   "active": "3be65805e29c370b",
   "lastOpenFiles": [
+    "Attachments/Act I level map.html",
+    "Attachments/Act I level map.md",
+    "Roadmap.md",
     "One Line Pitch.md",
     "AI Visitors.md",
     "Actor.md",
     "Templates/Room.md",
     "00 Inbox/proposal_thursday_late.md",
-    "Roadmap.md",
     "Roadmap.md.tmp.17668.4c84f9a4d832",
     "Templates",
     "Rooms/Room 10.md",
@@ -228,7 +230,6 @@
     "Rooms",
     "Attachments/Act1.html",
     "Attachments/Act I walkthrough.md",
-    "Attachments/Act I level map.md",
     "Attachments",
     "00 Inbox",
     "Concept.md",
