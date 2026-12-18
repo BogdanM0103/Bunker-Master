@@ -17,7 +17,7 @@ Rules 2, 3, 8 and 9. Dependencies point one way only. Gameplay systems never cal
 
 ```mermaid
 flowchart TB
-    subgraph RT["Shelter.Runtime"]
+    subgraph RT["BunkerMaster.Runtime"]
         direction TB
 
         subgraph IN["Input"]
@@ -30,20 +30,20 @@ flowchart TB
             direction LR
             subgraph BOOT["Managers (Boot scene)"]
                 GM["GameManager"]
-                RM["RoundManager"]
-                RTM["RoundTimer"]
+                RM["GameSession"]
+                RTM["GameTimer"]
             end
             subgraph ACT["Actors + Actions"]
                 AC["ActorController"]
                 ST["Stamina"]
-                BR["BreakRoomBehavior"]
+                BR["GMRoomBehavior"]
                 SA["ScareActionBase + subclasses"]
             end
             subgraph VIS["Visitors"]
                 PER["Perception"]
                 FM["FearModel"]
                 VB["VisitorBrain"]
-                GC["GroupCoordinator"]
+                GC["VisitorCoordinator"]
             end
             subgraph ROOM["Rooms / Stages"]
                 SC["StageController"]
@@ -74,8 +74,8 @@ flowchart TB
         SO["ActorDefinition · ScareAction · VisitorArchetype · StageDefinition · RoomDefinition · Upgrades · Balancing"]
     end
 
-    TESTS["Shelter.Tests (EditMode)"]
-    EDITOR["Shelter.Editor"]
+    TESTS["BunkerMaster.Tests (EditMode)"]
+    EDITOR["BunkerMaster.Editor"]
 
     SEL --> CMD
     HUD -- "action buttons" --> CMD
@@ -90,7 +90,7 @@ flowchart TB
     ROOM -.->|"ClueFound / StageCompleted"| BUS
     STORY -.->|"HandoffRequested"| BUS
     ACT -.->|"ActorExhausted"| BUS
-    ECO -.->|"RoundEnded"| BUS
+    ECO -.->|"GameEnded"| BUS
 
     TESTS --> RT
     EDITOR --> RT
@@ -132,7 +132,7 @@ sequenceDiagram
     and
         BUS-->>HUD: ScareEvent (flash)
     end
-    SPB->>FM: read group fear each tick
+    SPB->>FM: read the visitor fear meter each tick
     SPB->>SPB: fill slows (searchEfficiency)
 ```
 
@@ -155,7 +155,7 @@ stateDiagram-v2
     React --> Regroup: fear 50–75
     React --> Hide: fear > 75
     React --> Freeze: fear > 75
-    Regroup --> Search: with group, fear falls
+    Regroup --> Search: back together, fear falls
     Hide --> Regroup: fear falls below 75
     Freeze --> Regroup: fear falls below 75
     Search --> FollowLight: light cue (§6.8)
@@ -174,7 +174,7 @@ stateDiagram-v2
     Performing --> Idle: action done, stamina > 0
     Performing --> Exhausted: stamina = 0
     Idle --> Exhausted: GM sends on break
-    Exhausted --> OnBreak: walks to break room
+    Exhausted --> OnBreak: walks to the GM room
     OnBreak --> Idle: stamina recovered
 ```
 
@@ -182,7 +182,7 @@ stateDiagram-v2
 
 ## 4. Data vs. state, and the scare action strategy
 
-Rules 1, 6 and 7, plus SOLID. ScriptableObjects hold the tunable data. Plain C# objects hold what changes during a round. Each scare action is one subclass, so a new action never changes existing code. Pure math lives in plain classes that the Tests assembly covers.
+Rules 1, 6 and 7, plus SOLID. ScriptableObjects hold the tunable data. Plain C# objects hold what changes during a game. Each scare action is one subclass, so a new action never changes existing code. Pure math lives in plain classes that the Tests assembly covers.
 
 ```mermaid
 classDiagram

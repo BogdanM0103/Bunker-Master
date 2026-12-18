@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
-namespace Shelter.Visitors
+namespace BunkerMaster.Visitors
 {
     [RequireComponent(typeof(NavMeshAgent))]
     public class NavTestTarget : MonoBehaviour

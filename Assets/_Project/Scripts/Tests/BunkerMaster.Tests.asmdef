@@ -1,0 +1,24 @@
+{
+    "name": "BunkerMaster.Tests",
+    "rootNamespace": "BunkerMaster.Tests",
+    "references": [
+        "GUID:56cea882f8ffa4d46a173de34fcc24c7",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
