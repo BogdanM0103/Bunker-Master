@@ -2,7 +2,7 @@
 
 > Formerly ShelterTheGame. Course: **Advanced 3D Game Project**, UPT Game Development Master's.
 > Engine: **Unity (URP)** · Platform: **PC first, mobile later** · Genre: **Reverse-horror management**
-> Version 0.20 · 2026-12-18
+> Version 0.22 · 2026-12-18
 
 ---
 
@@ -307,6 +307,10 @@ Full detail: `Docs/Attachments/Act I walkthrough.md`, `Docs/Attachments/Act I le
 - The visitors already have their **role papers**: they get them off camera, before the game starts.
 - The strobe needs a photosensitivity warning and an option to replace it with a softer effect.
 - The **speaker** is near the closet. The **strobe** is in the middle of the ceiling.
+- **Line-up:** the opening to Unnamed room (north) is in the middle of the bottom wall, so two visitors stand on each side of it.
+- **Corridor door:** a single door, about 1.5 m wide.
+- **Closet:** about 1.5 × 1.5 m, in the north-west corner.
+- **Fear drain:** 0.3 per second (tunable), so the scare still slows the start of step 2.
 - The way to Unnamed room (north) is an **open doorway with no door**, so it is never closed. The visitors stay in Starting room until step 2 starts.
 
 **Step 2 in detail (paper pieces and lever).**
@@ -697,10 +701,6 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 - Analog clock (step 11): what does setting it unlock on the way to Gates?
 - Evacuation alarm (step 31): who sounds it, the GM (as at step 6) or a script?
 - Placing the evacuation order (after step 20): does it use an active actor slot?
-- Step 1, real room: the opening to Unnamed room (north) is in the middle of the bottom wall, where the visitors line up. Proposed: two visitors on each side.
-- Step 1, real room: the gap to Corridor is 3.5 m wide. Proposed: narrow it to about 1.5 m for a single door.
-- Step 1, real room: closet size. Proposed: about 1.5 × 1.5 m in the north-west corner.
-- Step 1: fear drain. At 1 per second the visitors are Calm again about 8 seconds after the scare. Proposed: 0.3 per second.
 - Step 4: is it its own stage, or part of step 3 (the bar completes when the door opens)?
 - Step 4: is unlocking the door instant, or slower when the visitors are scared?
 - Step 4: can the GM still order the door bang while they unlock the door, and what happens if they catch the actor in Corridor?
@@ -741,3 +741,5 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 | 0.18 | 2026-12-18 | Step 3 details: two buckets on one chain through the wall; the GM presses a button to lower it; the crash is the scare; it comes down by itself with no scare if the GM does nothing; one visitor takes the key. Doll pillar placed middle right in Starting room. |
 | 0.19 | 2026-12-18 | Consistency pass for steps 1–3 across the GDD and the vault. Open questions for step 4 logged. |
 | 0.20 | 2026-12-18 | Added §0.1 (how Claude should work) and §9.2 (scene naming). §9 matches the real test folder and lists `Sandbox_Step1`. Open questions for step 1 in the real room logged. |
+| 0.21 | 2026-12-18 | Step 1 in the real room decided: two visitors on each side of the opening, 1.5 m Corridor door, 1.5 × 1.5 m closet, fear drain 0.3 per second. §9.2 describes the room hierarchy. |
+| 0.22 | 2026-12-18 | Step 1 plays in the real Starting room with placeholder capsules. |

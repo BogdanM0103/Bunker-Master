@@ -50,6 +50,10 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 - The visitors already have their **role papers ([[Roles]])**: they get them off camera, before the game starts.
 - The strobe needs a photosensitivity warning and an option to replace it with a softer effect.
 - The **speaker** is near the closet. The **strobe** is in the middle of the ceiling.
+- **Line-up:** the opening to Unnamed room (north) is in the middle of the bottom wall, so two visitors stand on each side of it.
+- **Corridor door:** a single door, about 1.5 m wide.
+- **Closet:** about 1.5 × 1.5 m, in the north-west corner.
+- **Fear drain:** 0.3 per second (tunable), so the scare still slows the start of step 2.
 - The way to Unnamed room (north) is an **open doorway with no door**, so it is never closed. The visitors stay in Starting room until step 2 starts.
 
 ## Step 2 in detail
@@ -83,7 +87,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## GM controls
 - **Room controls and scenario buttons:** none yet.
 - **Lights:** any light can be switched by the GM (see [[Lights]]).
-- **CCTV cameras:** not placed yet.
+- **CCTV cameras:** `Cam_StartingRoom_01`, high on the north wall at the east end, looking south-west.
 
 ## Real venue notes (to fill in)
 - Typical real-life time spent here:
@@ -91,6 +95,5 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 - Anything too complex to build, and a simpler version:
 
 ## Open questions
-- Step 1 in the real room: line-up, door width, closet size (proposals in [[Step 1 scene setup]]).
 - GM lights: is there a cooldown before the GM can turn the same light off again?
 - What does setting the analog clock unlock on the way to [[Gates]]?

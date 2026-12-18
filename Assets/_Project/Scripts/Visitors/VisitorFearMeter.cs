@@ -9,7 +9,7 @@ namespace BunkerMaster.Visitors
     /// </summary>
     public class VisitorFearMeter : MonoBehaviour
     {
-        [SerializeField, Tooltip("Fear lost per second while nothing scares the visitors")] private float _drainPerSecond = 1f;
+        [SerializeField, Tooltip("Fear lost per second while nothing scares the visitors")] private float _drainPerSecond = 0.3f;
         [SerializeField, Tooltip("Seconds after a scare before fear starts to drain")] private float _drainDelay = 3f;
 
         private readonly FearModel _fear = new();
