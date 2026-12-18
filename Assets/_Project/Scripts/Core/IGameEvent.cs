@@ -1,6 +1,5 @@
-using UnityEngine;
 
-namespace Shelter.Core
+namespace BunkerMaster.Core
 {
     public interface IGameEvent { }
 }

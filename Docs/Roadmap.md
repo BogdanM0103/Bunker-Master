@@ -42,7 +42,7 @@ Every script and object to build, in build order: [[Scripts and Objects]].
 
 ## Week 5 – Stage system (§6.1)
 - [ ] Stage progress bar 0–100% with fill-speed indicator
-- [ ] Step 1: automatic opening sequence (entry, countdown, strobe, closet exit), with a photosensitivity option
+- [ ] Step 1: automatic opening sequence (entry, countdown, strobe, closet exit), with a photosensitivity option. Scripts written; scene setup and playtest left: [[Step 1 scene setup]]
 - [ ] Step 2: 4 paper pieces in Starting room, the lever (3Z)
 - [ ] Stage complete → next stage unlocks, bar resets
 - [ ] Game timer 5–10 min, win/lose

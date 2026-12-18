@@ -1,8 +1,12 @@
 {
-    "name": "Shelter.Runtime",
-    "rootNamespace": "Shelter",
-    "references": [],
-    "includePlatforms": [],
+    "name": "BunkerMaster.Editor",
+    "rootNamespace": "BunkerMaster.Editor",
+    "references": [
+        "GUID:56cea882f8ffa4d46a173de34fcc24c7"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,

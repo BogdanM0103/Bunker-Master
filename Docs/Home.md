@@ -30,4 +30,7 @@ The map of this vault. The GDD (`CLAUDE.md`, v0.19) is the source of truth: if a
 
 ## Planning
 - [[Roadmap]]: week-by-week checklist
+- [[Scripts and Objects]]: every script and object, in build order
+- [[Architecture]]: code architecture diagrams
+- [[Step 1 scene setup]]: how to wire step 1 in Unity
 - [[proposal_thursday_late]]: archived proposal (applied, superseded)
