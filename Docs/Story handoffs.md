@@ -11,7 +11,8 @@ Some stages can only be completed when the GM **dispatches an [[Actor]]** to han
 | 18 | Trade the Tunnel key for the plastic tag from Second bathroom | Actor near the end of the Tunnel |
 
 - A well-timed handoff also counts as a scare on the [[Visitor fear meter]]. For example, the bucket drop usually scares the visitors as they enter First bathroom.
+- **Late bucket actor (step 3):** he is late if he reaches the bucket after the visitors have arrived in First bathroom. He still lowers it, but the scare is weak or fails completely.
 - **Anti-stall rule** (*later*): while a handoff is pending, reputation drains, and after a timeout staff do it automatically.
 
 ## Open
-- The MVP includes the step 3 handoff, but nothing stops the GM from stalling it until the anti-stall rule exists.
+- Step 3 can't be stalled: the bucket comes down by itself after about 30 seconds (tunable), with no scare. The full anti-stall rule for steps 16 and 18 is *later*.

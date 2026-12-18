@@ -31,10 +31,19 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 | 11 | First bathroom → [[Starting room]] | They leave with the vault key from the chest. |
 | 26 | — | Lights on: the visitors move freely through the west block. |
 
+## Step 3 in detail
+- **The buckets:** one chain hangs through the hole in the wall, with a bucket on each end: one in First bathroom, one in Second bathroom.
+- **Lowering it:** once the bucket actor is in Second bathroom, the GM presses a button and he lowers the bucket with the key.
+- **The scare:** the bucket comes crashing down on its chain as if a ghost moved it. The visitors never see the actor.
+- **Fallback:** if the GM does not send an actor or never presses the button, the bucket comes down by itself after about 30 seconds (tunable), with no scare.
+- **The key:** one visitor takes it from the bucket and they go back to the door in Starting room.
+- **Progress bar:** it fills when the key is taken and brought back to the door.
+- **Other scares:** none in First bathroom during this step for now.
+
 ## Props and items
 | Item | Where in the room | Step | Purpose |
 |---|---|---|---|
-| Bucket on a chain | Hangs from the wall hole | 3 | Lowered from [[Second bathroom]]; holds the Corridor door key |
+| Bucket on a chain | Hangs from the wall hole; the other end of the chain holds a second bucket in [[Second bathroom]] | 3 | Holds the Corridor door key |
 | Corridor door key | In the bucket | 3–4 | Opens the door from [[Starting room]] to [[Corridor]] |
 | Chest | In the room | 10 | Lock solved with the step 7 paper; holds the vault key |
 

@@ -20,6 +20,7 @@ The GM selects an actor, chooses an action and taps a target. The actor pathfind
 
 ## Door beats
 - The bangs on the **staff door** to Welcome area (step 5) play by themselves. They need no actor.
+- The GM can order the **Starting room door** bang more than once; each use costs stamina.
 - The bangs on the **Starting room door** (step 2) and the **gate to Level 0** (step 14) **must be done by an actor**.
 
 ## Setup tasks

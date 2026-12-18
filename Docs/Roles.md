@@ -2,7 +2,7 @@
 
 Part of [[Home]] · GDD §6.2 · related: [[AI Visitors]], [[Act I walkthrough]]
 
-At the start, each of the [[AI Visitors]] gets a paper with a role.
+Each of the [[AI Visitors]] gets a paper with a role off camera, before the game starts.
 
 | Role | What it does |
 |---|---|

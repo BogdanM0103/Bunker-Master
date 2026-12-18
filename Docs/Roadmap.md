@@ -1,12 +1,12 @@
 # Roadmap
 
-Part of [[Home]] · matches GDD v0.8 §10–§11
+Part of [[Home]] · matches GDD v0.19 §10–§11
 
 Tick items off as you go. Rules and details live in the GDD (`CLAUDE.md`); section numbers are in brackets.
 **Current position:** finishing Week 3 → next up Week 4 (CCTV).
 
 ## Week 1 – Pre-production
-- [x] GDD written (now v0.8)
+- [x] GDD written (now v0.19)
 - [x] Act I details: [[Act I walkthrough]] steps 1–21 and [[Act I level map]] (§6.5)
 - [x] Floor plan of Act I
 - [x] Decide: visitor count (4) and max active actors (2 of 3 hired)
@@ -27,7 +27,7 @@ Tick items off as you go. Rules and details live in the GDD (`CLAUDE.md`); secti
 - [ ] Hierarchy: one root per area (the 16 areas, ServiceCorridors, [[GM room]])
 - [ ] Fix blockout gaps: bucket hole between the bathrooms, where Bars stops, the Tunnel east of Screw
 - [ ] Markers per area: ClueSpots, PuzzleSpot, CameraSpots, HidingSpots, CorridorEntrances
-- [ ] Prop markers: lever, vault, closet (top-left) and analog clock (north wall, between the closet and the Corridor door) in Starting room; bucket (First bathroom); tag bucket (Second bathroom); hospital table, wheelchair and desk (Infirmary); panel (Screw)
+- [ ] Prop markers: lever, vault, closet (top-left), analog clock (north wall, between the closet and the Corridor door), second closet (next to the lever), crate (left wall, near the vault) and pillar with the doll in Starting room; bucket (First bathroom); tag bucket (Second bathroom); hospital table, wheelchair and desk (Infirmary); panel (Screw)
 - [ ] Starting room: 4 clue spots for the paper pieces
 - [ ] Bake NavMesh; check rooms, corridors and the GM room are reachable
 
@@ -41,7 +41,8 @@ Tick items off as you go. Rules and details live in the GDD (`CLAUDE.md`); secti
 
 ## Week 5 – Stage system (§6.1)
 - [ ] Stage progress bar 0–100% with fill-speed indicator
-- [ ] Steps 1–2: 4 paper pieces in Starting room, the lever (3Z)
+- [ ] Step 1: automatic opening sequence (entry, countdown, strobe, closet exit), with a photosensitivity option
+- [ ] Step 2: 4 paper pieces in Starting room, the lever (3Z)
 - [ ] Stage complete → next stage unlocks, bar resets
 - [ ] Game timer 5–10 min, win/lose
 
@@ -69,11 +70,11 @@ Tick items off as you go. Rules and details live in the GDD (`CLAUDE.md`); secti
 - [ ] Make noises (including the actor bangs on the Starting room door, step 2)
 - [ ] Scripted staff door bangs (step 5, no actor)
 - [ ] Off-mesh links for closets and doors
-- [ ] Bucket handoff, step 3 ([[Story handoffs]])
+- [ ] Bucket handoff, step 3: GM button, weak scare if late, comes down by itself if the GM does nothing ([[Story handoffs]])
 - [ ] Scenario buttons: Send Clown lifecycle (waiting, basic scare with shoe steal, one-shot actions, idle timeout, exhaustion, re-send after full stamina)
 - [ ] Wheelchair push (any actor in the Infirmary)
 - [ ] GM alarm button (step 6)
-- [ ] GM light controls ([[Lights]]; panel or button, to be decided)
+- [ ] GM light controls ([[Lights]]; panel or button, to be decided), lights back on after 5 seconds
 - [ ] Constantin in steps 6–7 (padlock, waits in the dark zone)
 
 ## Week 10 – Stamina + GM room ([[GM room]], §6.4)

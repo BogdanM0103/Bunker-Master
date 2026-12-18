@@ -23,5 +23,6 @@ A shadowy figure with a hood and a white mask with no expression. He can push th
 - **The Widow** (step 11 in the old walkthrough).
 
 ## Open
-- Which character plays the unnamed beats: the step 1 actor, the bucket actor (step 3), the gate actor (steps 12–14), the barred-door actor (step 16), the Tunnel actor (steps 16–20), and the actors who place the evacuation order (after step 20).
+- The step 1 actor is not a fixed character: the GM picks any basic actor.
+- Which character plays the unnamed beats: the bucket actor (step 3), the gate actor (steps 12–14), the barred-door actor (step 16), the Tunnel actor (steps 16–20), and the actors who place the evacuation order (after step 20).
 - There are 4 named characters but only 3 hired actors in the MVP.

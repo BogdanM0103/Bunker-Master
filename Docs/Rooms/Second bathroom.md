@@ -33,8 +33,9 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 | Item        | Where in the room            | Step | Purpose                                                             |
 | ----------- | ---------------------------- | ---- | ------------------------------------------------------------------- |
 | Bucket hole | Top-left corner              | 3    | The bucket actor lowers the key into [[First bathroom]]             |
+| Second bucket | On the other end of the chain, at the bucket hole | 3 | Counterpart of the bucket in [[First bathroom]] |
 | Plastic tag | In a bucket, top-left corner | 7    | Traded for the Tunnel key at step 18                                |
-| Paper       | In the room                  | 7    | Holds the chest lock information; sends them back to First bathroom |
+| Paper       | In the room                  | 7    | Holds the chest lock information (placeholder: code 417, see [[Papers]]); sends them back to First bathroom |
 
 ## Actors and scares
 - **Hiding spots:** none known.
@@ -52,4 +53,4 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 - Anything too complex to build, and a simpler version:
 
 ## Open questions
--
+- Is the bucket that holds the plastic tag the Second bathroom end of the step 3 chain, or a separate bucket?
