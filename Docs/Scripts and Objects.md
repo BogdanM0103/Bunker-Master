@@ -214,7 +214,7 @@ Kinds:
 - `MainMenu`: menu UI.
 - `Act1_Shelter`:
   - `_Managers`: GameSession, StageController, CrewManager, VisitorCoordinator, ResultsTracker
-  - `Rooms/`: one root per area, each with a RoomController and markers (ClueSpots, PuzzleSpot, CameraSpots, HidingSpots, CorridorEntrances)
+  - `Level/`: one parent per room, each with `Geometry`, later a RoomController and markers (ClueSpots, PuzzleSpot, CameraSpots, HidingSpots, CorridorEntrances)
   - `ServiceCorridors`, `GMRoom`
   - `Cameras` (CCTV + overview)
   - `UI`

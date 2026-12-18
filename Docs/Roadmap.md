@@ -27,12 +27,12 @@ Every script and object to build, in build order: [[Scripts and Objects]].
 - [x] Blockout of rooms in ProBuilder
 - [x] Blockout pieces named by room (GDD §9.2)
 - [x] GM room floor and east wall
-- [ ] Hierarchy: one root per area (the 16 areas, ServiceCorridors, [[GM room]])
+- [x] Hierarchy: one root per area (the 16 areas, ServiceCorridors, [[GM room]]). Tunnel and ServiceCorridors are still empty
 - [ ] Fix blockout gaps: bucket hole between the bathrooms, where Bars stops, the Tunnel east of Screw
 - [ ] Markers per area: ClueSpots, PuzzleSpot, CameraSpots, HidingSpots, CorridorEntrances
 - [ ] Prop markers: lever, vault, closet (top-left), analog clock (north wall, between the closet and the Corridor door), second closet (next to the lever), crate (left wall, near the vault) and pillar with the doll in Starting room; bucket (First bathroom); tag bucket (Second bathroom); hospital table, wheelchair and desk (Infirmary); panel (Screw)
 - [ ] Starting room: 4 clue spots for the paper pieces
-- [ ] Bake NavMesh; check rooms, corridors and the GM room are reachable (baked; the routes between Welcome area, GM room, Corridor, Starting room, Unnamed room (north) and Infirmary work; the rest is not checked)
+- [x] Bake NavMesh; check rooms and the GM room are reachable (all except the Tunnel and the service corridors, which are not built yet)
 
 ## Week 4 – CCTV system (§6.6, §8.1)
 - [ ] CCTVCamera rendering to RenderTexture

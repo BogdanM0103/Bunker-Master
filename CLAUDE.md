@@ -593,7 +593,7 @@ Pattern: **`Type_Room_Detail`**. The type comes first, so a Hierarchy search for
 - Full room names in PascalCase: `StartingRoom`, `UnnamedRoomNorth`, `GMRoom`, `Level0`.
 - **Sides follow the level map, not Unity's axes.** The level is turned 90°: map north is +X, south is -X, west is +Z, east is -Z.
 - No spaces or brackets. Rename Unity's automatic "(1)" copies right away.
-- All level geometry stays under `Level`, which holds the NavMesh Surface.
+- **Hierarchy:** `Level` (holds the NavMesh Surface) → one parent per room (the 16 areas, `GMRoom`, `ServiceCorridors`) → `Geometry`. Add `Props`, `Lights` and `Markers` next to `Geometry` when a room needs them. A shared wall goes under the room in its name.
 
 ---
 
