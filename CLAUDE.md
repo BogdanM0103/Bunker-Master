@@ -2,7 +2,7 @@
 
 > Formerly ShelterTheGame. Course: **Advanced 3D Game Project**, UPT Game Development Master's.
 > Engine: **Unity (URP)** · Platform: **PC first, mobile later** · Genre: **Reverse-horror management**
-> Version 0.19 · 2026-12-18
+> Version 0.20 · 2026-12-18
 
 ---
 
@@ -17,6 +17,19 @@
   - one note per system: `Visitor fear meter`, `AI Visitors`, `Roles`, `Actor`, `Characters`, `Story handoffs`, `Lights`;
   - `Docs/Roadmap.md` for the week-by-week checklist.
   When a decision here changes, update the matching vault notes too.
+
+### 0.1 How Claude should work on this project
+
+The developer decides what the game is. Claude makes it work, proves it, and keeps it simple enough for the developer to explain to the professor.
+
+- **Design first.** Read the GDD and the room note before coding. If something is undecided, ask, or label it as an assumption.
+- **Build the smallest version that can be watched.** Capsules first, no systems for later steps.
+- **Plain code beats clever code.** Tunable numbers go in settings assets.
+- **"It compiles" is not "it works".** Run it in Play mode and look at the picture before reporting. Say what was not tested.
+- **The scene belongs to the developer.** Look before changing it, make small changes, and never overwrite unsaved work.
+- **Work on a branch, one step at a time.** Never implement in `main`. Commit and push only when asked.
+- **Keep the GDD, the vault and the game in agreement.**
+- **Protect the deadline.** Steps 1–7 playable comes before polish and extra ideas.
 
 ---
 
@@ -454,6 +467,7 @@ Assets/
       MainMenu.unity
       Act1_Shelter.unity  // the game level (all Act I rooms + GM room)
       Sandbox_AI.unity    // test scene for AI tuning
+      Sandbox_Step1.unity // test room for the step 1 opening (not a copy of the real room)
     ScriptableObjects/
       Actors/        // ActorDefinition (stats, costume)
       Actions/       // ScareAction assets (ClosetJump, Jumpscare, Grab, StealShoes, Throw, Noise)
@@ -472,10 +486,11 @@ Assets/
       Economy/       // Wallet, Reputation, Shop (later)
       Input/         // InputActions + SelectionController
       UI/            // HUD, ActorBar, CameraPanel, ResultsScreen, ShopUI
+      Editor/        // editor-only tools
+      Tests/         // EditMode tests for pure logic (see 9.1, rule 7)
     Settings/
       URP/           // PC_High, Mobile_Low
       Input/
-    Tests/           // EditMode tests for pure logic (see 9.1, rule 7)
   ThirdParty/
 ```
 
@@ -520,7 +535,7 @@ Diagrams: `Docs/Architecture.md`.
 - *Example:* `StealShoes` extends the grab behavior and adds a slow-down. Its asset sets stamina cost 30 and cooldown 20 s.
 
 **7. Pure logic kept testable.**
-- *What:* the fear model, `searchEfficiency`, stage bar fill, stamina drain and money/reputation math are plain C# functions with no MonoBehaviour. EditMode tests (Unity Test Framework) live in `_Project/Tests/`.
+- *What:* the fear model, `searchEfficiency`, stage bar fill, stamina drain and money/reputation math are plain C# functions with no MonoBehaviour. EditMode tests (Unity Test Framework) live in `_Project/Scripts/Tests/`.
 - *Why:* the numbers decide whether the game is fun. Tests catch a balancing change that breaks a rule in seconds, without playing a game.
 - *Example:* a test checks that `searchEfficiency(fear: 80)` returns 0.15 (§6.1) and that the bar never passes 100%.
 
@@ -560,6 +575,25 @@ The rules above follow the SOLID principles:
 - **D, Dependency inversion:** systems depend on events, SO definitions and interfaces, not on each other's concrete classes. References come in through `[SerializeField]`, not `Find` (rules 2, 3, 8).
 
 Pragmatic limit: apply SOLID where it pays off. A one-off script such as a flickering light doesn't need an interface or an event.
+
+### 9.2 Scene naming
+
+Pattern: **`Type_Room_Detail`**. The type comes first, so a Hierarchy search for `Wall_` or `DoorHole_` finds all of them.
+
+| What | Pattern | Example |
+|---|---|---|
+| Floor | `Floor_Room` | `Floor_StartingRoom` |
+| Wall | `Wall_Room_Side` | `Wall_StartingRoom_West` |
+| Several wall pieces on one side | `Wall0_`, `Wall1_` | `Wall0_StartingRoom_South` |
+| Wall piece with a door gap | `DoorHole_Room`, plus the side if the room has several | `DoorHole_StartingRoom_South` |
+| The door that moves | `Door_RoomA_RoomB` | `Door_StartingRoom_Corridor` |
+| Stairs | `Stairs_Room` | `Stairs_Gates` |
+| Prop, light, camera, marker | `Prop_`, `Light_`, `Cam_`, `Marker_` + room + name | `Marker_StartingRoom_ClosetFront` |
+
+- Full room names in PascalCase: `StartingRoom`, `UnnamedRoomNorth`, `GMRoom`, `Level0`.
+- **Sides follow the level map, not Unity's axes.** The level is turned 90°: map north is +X, south is -X, west is +Z, east is -Z.
+- No spaces or brackets. Rename Unity's automatic "(1)" copies right away.
+- **Hierarchy:** `Level` (holds the NavMesh Surface) → one parent per room (the 16 areas, `GMRoom`, `ServiceCorridors`) → `Geometry`. Add `Props`, `Lights` and `Markers` next to `Geometry` when a room needs them. A shared wall goes under the room in its name.
 
 ---
 
@@ -663,6 +697,10 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 - Analog clock (step 11): what does setting it unlock on the way to Gates?
 - Evacuation alarm (step 31): who sounds it, the GM (as at step 6) or a script?
 - Placing the evacuation order (after step 20): does it use an active actor slot?
+- Step 1, real room: the opening to Unnamed room (north) is in the middle of the bottom wall, where the visitors line up. Proposed: two visitors on each side.
+- Step 1, real room: the gap to Corridor is 3.5 m wide. Proposed: narrow it to about 1.5 m for a single door.
+- Step 1, real room: closet size. Proposed: about 1.5 × 1.5 m in the north-west corner.
+- Step 1: fear drain. At 1 per second the visitors are Calm again about 8 seconds after the scare. Proposed: 0.3 per second.
 - Step 4: is it its own stage, or part of step 3 (the bar completes when the door opens)?
 - Step 4: is unlocking the door instant, or slower when the visitors are scared?
 - Step 4: can the GM still order the door bang while they unlock the door, and what happens if they catch the actor in Corridor?
@@ -702,3 +740,4 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 | 0.17 | 2026-12-18 | Step 2 completed: fourth paper piece behind a doll tied to a pillar; second closet next to the lever, crate by the vault on the left wall; lever works at any time. A late bucket actor still lowers the bucket, with a weak scare or none. Lights the GM turns off come back on after 5 seconds. |
 | 0.18 | 2026-12-18 | Step 3 details: two buckets on one chain through the wall; the GM presses a button to lower it; the crash is the scare; it comes down by itself with no scare if the GM does nothing; one visitor takes the key. Doll pillar placed middle right in Starting room. |
 | 0.19 | 2026-12-18 | Consistency pass for steps 1–3 across the GDD and the vault. Open questions for step 4 logged. |
+| 0.20 | 2026-12-18 | Added §0.1 (how Claude should work) and §9.2 (scene naming). §9 matches the real test folder and lists `Sandbox_Step1`. Open questions for step 1 in the real room logged. |

@@ -1,13 +1,13 @@
 # Roadmap
 
-Part of [[Home]] · matches GDD v0.19 §10–§11
+Part of [[Home]] · matches GDD v0.20 §10–§11
 
 Tick items off as you go. Rules and details live in the GDD (`CLAUDE.md`); section numbers are in brackets.
 Every script and object to build, in build order: [[Scripts and Objects]].
 **Current position:** finishing Week 3 → next up Week 4 (CCTV).
 
 ## Week 1 – Pre-production
-- [x] GDD written (now v0.19)
+- [x] GDD written (now v0.20)
 - [x] Act I details: [[Act I walkthrough]] steps 1–21 and [[Act I level map]] (§6.5)
 - [x] Floor plan of Act I
 - [x] Decide: visitor count (4) and max active actors (2 of 3 hired)
@@ -25,12 +25,14 @@ Every script and object to build, in build order: [[Scripts and Objects]].
 
 ## Week 3 – Greybox level ([[Act I Overview]], [[Act I level map]])
 - [x] Blockout of rooms in ProBuilder
-- [ ] Hierarchy: one root per area (the 16 areas, ServiceCorridors, [[GM room]])
+- [x] Blockout pieces named by room (GDD §9.2)
+- [x] GM room floor and east wall
+- [x] Hierarchy: one root per area (the 16 areas, ServiceCorridors, [[GM room]]). Tunnel and ServiceCorridors are still empty
 - [ ] Fix blockout gaps: bucket hole between the bathrooms, where Bars stops, the Tunnel east of Screw
 - [ ] Markers per area: ClueSpots, PuzzleSpot, CameraSpots, HidingSpots, CorridorEntrances
 - [ ] Prop markers: lever, vault, closet (top-left), analog clock (north wall, between the closet and the Corridor door), second closet (next to the lever), crate (left wall, near the vault) and pillar with the doll in Starting room; bucket (First bathroom); tag bucket (Second bathroom); hospital table, wheelchair and desk (Infirmary); panel (Screw)
 - [ ] Starting room: 4 clue spots for the paper pieces
-- [ ] Bake NavMesh; check rooms, corridors and the GM room are reachable
+- [x] Bake NavMesh; check rooms and the GM room are reachable (all except the Tunnel and the service corridors, which are not built yet)
 
 ## Week 4 – CCTV system (§6.6, §8.1)
 - [ ] CCTVCamera rendering to RenderTexture
@@ -42,7 +44,7 @@ Every script and object to build, in build order: [[Scripts and Objects]].
 
 ## Week 5 – Stage system (§6.1)
 - [ ] Stage progress bar 0–100% with fill-speed indicator
-- [ ] Step 1: automatic opening sequence (entry, countdown, strobe, closet exit), with a photosensitivity option. Scripts written; scene setup and playtest left: [[Step 1 scene setup]]
+- [ ] Step 1: automatic opening sequence (entry, countdown, strobe, closet exit), with a photosensitivity option. Works in `Sandbox_Step1`; setup in `Act1_Shelter` left: [[Step 1 scene setup]]
 - [ ] Step 2: 4 paper pieces in Starting room, the lever (3Z)
 - [ ] Stage complete → next stage unlocks, bar resets
 - [ ] Game timer 5–10 min, win/lose

@@ -19,7 +19,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 - **Description:** where the visitors start, locked in. They come back here several times.
 - **Opens to:** [[Corridor]] (door locked from step 1 until the bucket key at step 4), [[Unnamed room (north)]] (open doorway, no door).
 - **Lighting:** lit for the entry, then dark, strobe and dark again during step 1. Lights on at step 26. See [[Lights]].
-- **Size / shape:** not measured yet.
+- **Size / shape:** about 12 m north to south and 8 m east to west in the blockout.
 - **Visitors allowed:** yes.
 
 ## Steps in this room
@@ -91,5 +91,6 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 - Anything too complex to build, and a simpler version:
 
 ## Open questions
+- Step 1 in the real room: line-up, door width, closet size (proposals in [[Step 1 scene setup]]).
 - GM lights: is there a cooldown before the GM can turn the same light off again?
 - What does setting the analog clock unlock on the way to [[Gates]]?
