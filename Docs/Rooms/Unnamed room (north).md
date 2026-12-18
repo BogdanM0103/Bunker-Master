@@ -17,7 +17,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 
 ## Basics
 - **Description:** an unnamed side room between [[Starting room]] and [[First bathroom]]. The visitors pass through it on the way to and from First bathroom.
-- **Opens to:** [[Starting room]], [[First bathroom]].
+- **Opens to:** [[Starting room]] (open doorway, no door), [[First bathroom]].
 - **Lighting:** not specified. Lights on at step 26.
 - **Size / shape:** not measured yet.
 - **Visitors allowed:** **transit only.** Visitors pass through it between [[Starting room]] and [[First bathroom]]. They never stay here or search for clues here, so it holds no clue items or puzzle spots.

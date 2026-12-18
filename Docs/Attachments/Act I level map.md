@@ -19,7 +19,7 @@ Heavy lines are walls, green bars are doorways, the hatched square in the middle
 
 Step 35 of 35
 
-1. Staff lead the blindfolded visitors through the staff door into Starting room.
+1. The blindfolded visitors walk in single file through the staff door into Starting room. A speaker counts down, an actor scares them under a strobe, then he leaves through the closet in the dark.
 2. Starting room to First bathroom.
 3. First bathroom to Starting room.
 4. Starting room to Corridor.
