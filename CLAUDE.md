@@ -487,6 +487,8 @@ Conventions: one MonoBehaviour per file, PascalCase, ScriptableObjects hold data
 
 These rules apply to every script in the project. Each one says what to do, why it matters here, and an example from this game.
 
+Diagrams: `Docs/Architecture.md`.
+
 **1. Data in ScriptableObjects, state in plain C#.**
 - *What:* definitions are assets that are only read at runtime: ActorDefinition, ScareAction, VisitorArchetype, StageDefinition, RoomDefinition, upgrades. Values that change during a game live in plain C# objects owned by a MonoBehaviour.
 - *Why:* balancing fear, stamina and fill rates (§13, the biggest risk) happens in the Inspector without code changes. Writing to an SO during play changes the asset itself in the editor, and the change stays after Play mode stops.

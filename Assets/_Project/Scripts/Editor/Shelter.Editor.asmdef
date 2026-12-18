@@ -1,0 +1,18 @@
+{
+    "name": "Shelter.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:56cea882f8ffa4d46a173de34fcc24c7"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [
+        "Editor"
+    ],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
