@@ -1,6 +1,6 @@
 # Act I walkthrough
 
-Dec 18, 2026 · @Bogdan Mitru · updated to GDD v0.19
+Dec 18, 2026 · @Bogdan Mitru · updated to GDD v0.20
 
 Part of [[Home]] · overview: [[Act I Overview]] · map: [[Act I level map]] ([[Act I level map.html|interactive]])
 

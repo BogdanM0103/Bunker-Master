@@ -19,7 +19,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 - **Description:** where the GM welcomes the visitors and explains the rules. The visitors are then led blindfolded through the staff door and [[Corridor]] into [[Starting room]].
 - **Opens to:** [[Corridor]] (staff door, closed during the game), [[End]], [[GM room]] (staff door, closed to visitors).
 - **Lighting:** not specified.
-- **Size / shape:** not measured yet.
+- **Size / shape:** about 4.5 m north to south and 17.5 m east to west in the blockout.
 - **Visitors allowed:** only before the game starts.
 
 ## Steps in this room

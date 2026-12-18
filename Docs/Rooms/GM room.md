@@ -22,7 +22,7 @@ Older notes call it the control room, the break room or the admin room; they all
 - **Opens to:** [[Welcome area]] only, through a staff door.
 - **Shares walls with:** [[Welcome area]], [[Corridor]], [[Infirmary]], [[Dark zone]], [[Gates]], [[Radio]] and [[Bars]].
 - **Lighting:** not specified.
-- **Size / shape:** square; not measured yet.
+- **Size / shape:** roughly square, about 11.5 m north to south and 9 m east to west in the blockout.
 - **Visitors allowed:** no, never.
 
 ## Steps in this room

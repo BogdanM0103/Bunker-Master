@@ -19,7 +19,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 - **Description:** a narrow passage north of the [[Infirmary]].
 - **Opens to:** [[Welcome area]] (staff door, closed during the game), [[Starting room]] (locked until step 4), [[Infirmary]] (the 3Z door, unlocked by the lever at step 2).
 - **Lighting:** not specified. Lights on at step 26.
-- **Size / shape:** not measured yet.
+- **Size / shape:** about 11.5 m north to south and 4 m east to west in the blockout.
 - **Visitors allowed:** yes.
 
 ## Steps in this room

@@ -23,7 +23,8 @@ Kinds:
 - [ ] StageDefinition (+ Step01–Step07 assets), StageChain, StageProgress, StageProgressBar, StageController
 - [x] LockedDoor
 - [ ] ClueItem, PuzzleSpot
-- [ ] DebugOverlay (fear slider in place of visitors)
+- [x] DebugOverlay (step 1 beat, countdown, fear)
+- [x] OpeningSequence, OpeningSettings, RoomLights, StrobePattern (step 1)
 
 ### 2. CCTV
 - [ ] CCTVCamera, CameraSwitcher
@@ -32,7 +33,8 @@ Kinds:
 - [ ] Placeholder HUD
 
 ### 3. Visitors v1
-- [ ] Visitor, CharacterMotor (done)
+- [x] CharacterMotor
+- [ ] Visitor
 - [ ] VisitorBrain: Search, Solve, MoveToStage
 - [ ] VisitorCoordinator, VisitorSpawner
 
@@ -217,6 +219,7 @@ Kinds:
   - `Cameras` (CCTV + overview)
   - `UI`
   - NavMeshSurface
+- `Sandbox_Step1`: a made-up room for watching and tuning step 1.
 - `Sandbox_AI`: one room, 4 visitors, 1 actor, the debug overlay.
 
 ## 11. Tests (`BunkerMaster.Tests`, EditMode)

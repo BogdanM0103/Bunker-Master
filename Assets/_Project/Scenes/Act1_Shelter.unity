@@ -10695,7 +10695,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 912323308}
+  m_Mesh: {fileID: 1889767493}
 --- !u!33 &404521086
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -38060,6 +38060,7 @@ Transform:
   - {fileID: 706740987}
   - {fileID: 337291680}
   - {fileID: 364578691}
+  - {fileID: 2100712960}
   - {fileID: 19615943}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -39982,7 +39983,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1354845433}
+  m_Mesh: {fileID: 367927343}
 --- !u!33 &1639057368
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -47330,12 +47331,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2100712954}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 18.000004, y: 0.6169996, z: -10.499999}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 34.884773, y: -1.2680001, z: 4.541691}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1567476948}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &2109066345
 Mesh:
@@ -48417,4 +48418,3 @@ SceneRoots:
   - {fileID: 410087041}
   - {fileID: 832575519}
   - {fileID: 1567476948}
-  - {fileID: 2100712960}
