@@ -1146,7 +1146,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84c762eda94d2b54783cf8e511caef97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: BunkerMaster.Runtime::BunkerMaster.Visitors.VisitorFearMeter
-  _drainPerSecond: 1
+  _drainPerSecond: 0.3
   _drainDelay: 3
 --- !u!4 &710415111
 Transform:

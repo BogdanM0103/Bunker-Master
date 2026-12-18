@@ -1,6 +1,6 @@
 # BunkerMaster – Home
 
-The map of this vault. The GDD (`CLAUDE.md`, v0.20) is the source of truth: if a note here conflicts with it, the GDD wins.
+The map of this vault. The GDD (`CLAUDE.md`, v0.22) is the source of truth: if a note here conflicts with it, the GDD wins.
 
 ## Pitch and concept
 - [[One Line Pitch]]
@@ -32,5 +32,5 @@ The map of this vault. The GDD (`CLAUDE.md`, v0.20) is the source of truth: if a
 - [[Roadmap]]: week-by-week checklist
 - [[Scripts and Objects]]: every script and object, in build order
 - [[Architecture]]: code architecture diagrams
-- [[Step 1 scene setup]]: how to wire step 1 in Unity
+- [[Step 1 scene setup]]: step 1 in Unity: status, where things are, and the setup checklist
 - [[proposal_thursday_late]]: archived proposal (applied, superseded)
