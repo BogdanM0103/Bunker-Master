@@ -2,7 +2,7 @@
 
 > Formerly ShelterTheGame. Course: **Advanced 3D Game Project**, UPT Game Development Master's.
 > Engine: **Unity (URP)** · Platform: **PC first, mobile later** · Genre: **Reverse-horror management**
-> Version 0.22 · 2026-12-18
+> Version 0.23 · 2026-12-19
 
 ---
 
@@ -28,6 +28,7 @@ The developer decides what the game is. Claude makes it work, proves it, and kee
 - **"It compiles" is not "it works".** Run it in Play mode and look at the picture before reporting. Say what was not tested.
 - **The scene belongs to the developer.** Look before changing it, make small changes, and never overwrite unsaved work.
 - **Work on a branch, one step at a time.** Never implement in `main`. Commit and push only when asked.
+- **Sandbox scene first, then the real level.** Build each step in its own scene (`Sandbox_StepN`), isolated from the rest of the game. Once it works there as intended, implement it in `Act1_Shelter` and test it again in Play mode.
 - **Keep the GDD, the vault and the game in agreement.**
 - **Protect the deadline.** Steps 1–7 playable comes before polish and extra ideas.
 
@@ -472,6 +473,7 @@ Assets/
       Act1_Shelter.unity  // the game level (all Act I rooms + GM room)
       Sandbox_AI.unity    // test scene for AI tuning
       Sandbox_Step1.unity // test room for the step 1 opening (not a copy of the real room)
+      Sandbox_StepN.unity // one per step, built and tested before the step goes into Act1_Shelter (§0.1)
     ScriptableObjects/
       Actors/        // ActorDefinition (stats, costume)
       Actions/       // ScareAction assets (ClosetJump, Jumpscare, Grab, StealShoes, Throw, Noise)
@@ -743,3 +745,4 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 | 0.20 | 2026-12-18 | Added §0.1 (how Claude should work) and §9.2 (scene naming). §9 matches the real test folder and lists `Sandbox_Step1`. Open questions for step 1 in the real room logged. |
 | 0.21 | 2026-12-18 | Step 1 in the real room decided: two visitors on each side of the opening, 1.5 m Corridor door, 1.5 × 1.5 m closet, fear drain 0.3 per second. §9.2 describes the room hierarchy. |
 | 0.22 | 2026-12-18 | Step 1 plays in the real Starting room with placeholder capsules. |
+| 0.23 | 2026-12-19 | Workflow rule: each step is first built in its own isolated sandbox scene, then implemented in `Act1_Shelter` once it works as intended (§0.1, §9). |

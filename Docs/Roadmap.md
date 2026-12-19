@@ -1,13 +1,14 @@
 # Roadmap
 
-Part of [[Home]] · matches GDD v0.22 §10–§11
+Part of [[Home]] · matches GDD v0.23 §10–§11
 
 Tick items off as you go. Rules and details live in the GDD (`CLAUDE.md`); section numbers are in brackets.
 Every script and object to build, in build order: [[Scripts and Objects]].
+**How each step gets built (§0.1):** first in its own isolated scene (`Sandbox_StepN`), then in `Act1_Shelter` once it works as intended. Tick a step off only when it works in `Act1_Shelter`.
 **Current position:** finishing Week 3 → next up Week 4 (CCTV).
 
 ## Week 1 – Pre-production
-- [x] GDD written (now v0.22)
+- [x] GDD written (now v0.23)
 - [x] Act I details: [[Act I walkthrough]] steps 1–21 and [[Act I level map]] (§6.5)
 - [x] Floor plan of Act I
 - [x] Decide: visitor count (4) and max active actors (2 of 3 hired)

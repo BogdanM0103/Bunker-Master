@@ -1,6 +1,6 @@
 # BunkerMaster – Home
 
-The map of this vault. The GDD (`CLAUDE.md`, v0.22) is the source of truth: if a note here conflicts with it, the GDD wins.
+The map of this vault. The GDD (`CLAUDE.md`, v0.23) is the source of truth: if a note here conflicts with it, the GDD wins.
 
 ## Pitch and concept
 - [[One Line Pitch]]

@@ -219,6 +219,7 @@ Kinds:
   - `Cameras` (CCTV + overview)
   - `UI`
   - NavMeshSurface
+- `Sandbox_StepN`: one isolated scene per step. Each step is built and tested here first, then implemented in `Act1_Shelter` once it works as intended (GDD §0.1).
 - `Sandbox_Step1`: a made-up room for watching and tuning step 1.
 - `Sandbox_AI`: one room, 4 visitors, 1 actor, the debug overlay.
 
