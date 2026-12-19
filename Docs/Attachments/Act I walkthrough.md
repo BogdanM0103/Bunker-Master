@@ -1,6 +1,6 @@
 # Act I walkthrough
 
-Dec 18, 2026 · @Bogdan Mitru · updated to GDD v0.23
+Dec 18, 2026 · @Bogdan Mitru · updated to GDD v0.24
 
 Part of [[Home]] · overview: [[Act I Overview]] · map: [[Act I level map]] ([[Act I level map.html|interactive]])
 
@@ -18,7 +18,7 @@ Act I takes the [[AI Visitors]] from a blindfolded entry into Starting room, thr
 ### Arrival and the first loop (steps 1 to 7, the MVP)
 
 1. **Welcome area to Starting room.** The blindfolded visitors walk in single file through the staff door and Corridor into Starting room and line up against the bottom wall. An actor walks in with them; they can't see him. He locks himself in with them, locks the door between Starting room and Corridor, and stands in front of the closet in the top-left corner. The lights go off and a speaker in the room counts down 5, 4, 3, 2, 1. At zero a strobe flickers for 3–4 seconds: the visitors untie their blindfolds and the actor runs at them. The lights go off again and he slips into the closet in the dark. The closet closes behind him and the lights come back on; visitors can't use it. The sequence is automatic; details are in [[Starting room]].
-2. **Starting room to First bathroom.** The visitors spread out and search alone for 4 paper pieces, hidden in the analog clock, a second closet, a crate, and behind a doll tied to a pillar. They put them together on the floor in the light. The paper tells them to pull the lever on the right wall of Starting room, near the bottom-right corner, which unlocks the door from Corridor to Infirmary (3Z), and then to go to First bathroom. Meanwhile the step 1 actor follows a hidden passage around Welcome area back to the GM room, then **bangs on the Starting room door** from the Corridor side; this must be an actor, and the GM can order it more than once for stamina. A second actor takes the long way (End, Radio, Bars, Level 0, Gates, Infirmary) to Second bathroom.
+2. **Starting room to First bathroom.** The visitors spread out and search alone for 4 paper pieces, hidden in the analog clock, a second closet, a piece of luggage, and behind a doll tied to a pillar. They put them together on the floor in the light. The paper tells them to pull the lever on the right wall of Starting room, near the bottom-right corner, which unlocks the door from Corridor to Infirmary (3Z), and then to go to First bathroom. Meanwhile the step 1 actor follows a hidden passage around Welcome area back to the GM room, then **bangs on the Starting room door** from the Corridor side; this must be an actor, and the GM can order it more than once for stamina. A second actor takes the long way (End, Radio, Bars, Level 0, Gates, Infirmary) to Second bathroom.
 3. **First bathroom to Starting room.** [[Story handoffs|Handoff]]: the GM presses a button and the bucket actor in Second bathroom lowers a bucket on a chain through the hole in the wall. It crashes down as if a ghost moved it, which usually scares the visitors as they enter First bathroom. If the GM does nothing, it comes down by itself with no scare. The bucket holds the key to the door between Starting room and Corridor. The bucket actor then goes to the dark zone.
 4. **Starting room to Corridor.** The visitors open that door with the bucket key. The bucket actor waits in the dark zone.
 5. **Corridor to Infirmary.** Scripted bangs on the staff door to Welcome area scare them (no actor). The lever from step 2 has unlocked 3Z, so they walk into the Infirmary. In the middle of the Infirmary, any actor who is already there can push a wheelchair at them. A clown can also be sent here (see [[Actor]]).
@@ -60,7 +60,7 @@ The route is set, but the actor beats are still to be written. These steps are o
 
 | Item | Where | Step | What it does |
 | --- | --- | --- | --- |
-| Paper pieces (4) | Starting room (analog clock, second closet, crate, behind the doll on the pillar) | 2 | Form the paper about the lever and First bathroom |
+| Paper pieces (4) | Starting room (analog clock, second closet, luggage, behind the doll on the pillar) | 2 | Form the paper about the lever and First bathroom |
 | Lever | Starting room (right wall, near the bottom-right corner) | 2 | Unlocks the 3Z door from Corridor to Infirmary |
 | Closet | Starting room (top-left) | 1–2 | Actor-only exit; visitors can't use it |
 | Bucket on a chain | Bathroom wall hole | 3 | Lowered by the bucket actor; holds the Corridor door key |

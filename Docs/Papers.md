@@ -9,7 +9,7 @@ Papers drive the puzzle chain of Act I: each one tells the [[AI Visitors]] what 
 | # | Paper | Found in | Step | How it is found | Roughly what it says | Leads to |
 |---|---|---|---|---|---|---|
 | 0 | Role papers (4) | Handed out off camera | Before the game | One per visitor | Each visitor's role (see [[Roles]]) | Prospector at step 17, Communications at step 21 |
-| 1 | Lever paper | [[Starting room]] | 2 | 4 pieces, hidden in the analog clock, the second closet, the crate, and behind the doll on the pillar | Pull the lever (right wall, near the bottom-right corner), then go to [[First bathroom]] | Opens the 3Z door; the bucket key at step 3 |
+| 1 | Lever paper | [[Starting room]] | 2 | 4 pieces, hidden in the analog clock, the second closet, the luggage, and behind the doll on the pillar | Pull the lever (right wall, near the bottom-right corner), then go to [[First bathroom]] | Opens the 3Z door; the bucket key at step 3 |
 | 2 | Meds paper | [[Infirmary]] | 6 | 4 pieces hidden in the room | Find the meds, put them on the hospital table, retreat to 3Z | The GM's alarm; retreat to [[Second bathroom]] |
 | 3 | Chest paper | [[Second bathroom]] | 7 | In the room | Holds the information for the chest lock; sends them back to [[First bathroom]] | The chest at step 10 (holds the vault key) |
 | 4 | Vault paper | [[Starting room]] (inside the vault) | 11 | Vault opened with the chest key | Move the arms of an **analog clock** to a specific hour to advance to [[Gates]]. That hour is also the **gate padlock code** | The padlock at [[Gates]] (step 14) |

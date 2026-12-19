@@ -7,7 +7,7 @@ lighting: changes (dark and strobe during step 1, lights on at step 26)
 mvp: true
 steps: [1, 2, 3, 4, 9, 10, 11, 12, 26]
 connects: ["[[Corridor]]", "[[Unnamed room (north)]]"]
-props: [paper pieces (4), lever, closet, second closet, crate, doll on a pillar, speaker, strobe light, analog clock, vault, vault paper, door to Corridor]
+props: [paper pieces (4), lever, closet, second closet, luggage, doll on a pillar, speaker, strobe light, analog clock, vault, vault paper, door to Corridor]
 characters: []
 status: basic
 ---
@@ -58,7 +58,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 
 ## Step 2 in detail
 - **Searching:** the visitors spread out and each searches alone.
-- **Paper pieces:** hidden inside the analog clock, inside a second closet (not the actor's closet), inside a crate, and behind a doll tied with a rope to a pillar (between the doll's back and the pillar).
+- **Paper pieces:** hidden inside the analog clock, inside a second closet (not the actor's closet), inside a piece of luggage, and behind a doll tied with a rope to a pillar (between the doll's back and the pillar).
 - **Assembling:** they put the pieces together on the floor, in a lit spot, so they can read the paper. If the GM turns the lights off, they stop reading until the lights are back (5 seconds at most, see [[Lights]]).
 - **Lever:** visible from the start, on the right wall near the bottom-right corner. Pulling it is **required**: the visitors can't finish the stage without it. It works at any time, so pulling it before reading the paper is fine.
 - **Door bang:** the GM orders it. It can be repeated, and each use costs stamina. It is the only scare available in Starting room during step 2.
@@ -67,11 +67,11 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Props and items
 | Item | Where in the room | Step | Purpose |
 |---|---|---|---|
-| Paper pieces (4) | Inside the analog clock, the second closet and the crate, and behind the doll on the pillar | 2 | Form the paper about the lever and [[First bathroom]] |
+| Paper pieces (4) | Inside the analog clock, the second closet and the luggage, and behind the doll on the pillar | 2 | Form the paper about the lever and [[First bathroom]] |
 | Lever | Right wall, near the bottom-right corner | 2 | Unlocks the 3Z door from [[Corridor]] to [[Infirmary]] |
 | Closet | Top-left corner | 1–2 | Actor-only exit. It opens before the actor goes in and closes after him. Visitors can't use it. |
-| Second closet | Right wall, next to the lever | 2 | Hides a paper piece. Visitors can open it; it is not the actor's closet |
-| Crate | Against the left wall, near the vault | 2 | Hides a paper piece |
+| Second closet | Right wall, in the middle (about 4 m wide and 0.5 m deep in the blockout) | 2 | Hides a paper piece. Visitors can open it; it is not the actor's closet |
+| Luggage | By the right wall, near the bottom-right corner | 2 | Hides a paper piece |
 | Doll on a pillar | Pillar in the middle right of the room | 2 | Tied to the pillar with a rope; a paper piece is hidden between its back and the pillar |
 | Analog clock | North wall, right of the closet, between the closet and the door to Corridor | 11–14 | Its arms are set to the hour from the vault paper; that hour is the gate padlock code |
 | Vault | Middle-left | 11 | Opened with the chest key; holds the vault paper ([[Papers]]) |
@@ -87,7 +87,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## GM controls
 - **Room controls and scenario buttons:** none yet.
 - **Lights:** any light can be switched by the GM (see [[Lights]]).
-- **CCTV cameras:** `Cam_StartingRoom_01`, high on the north wall at the east end, looking south-west.
+- **CCTV cameras:** `Cam_StartingRoom_01`, high on the west wall at the north end, next to the closet, looking south-east.
 
 ## Real venue notes (to fill in)
 - Typical real-life time spent here:

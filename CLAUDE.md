@@ -2,7 +2,7 @@
 
 > Formerly ShelterTheGame. Course: **Advanced 3D Game Project**, UPT Game Development Master's.
 > Engine: **Unity (URP)** · Platform: **PC first, mobile later** · Genre: **Reverse-horror management**
-> Version 0.23 · 2026-12-19
+> Version 0.24 · 2026-12-19
 
 ---
 
@@ -317,7 +317,7 @@ Full detail: `Docs/Attachments/Act I walkthrough.md`, `Docs/Attachments/Act I le
 **Step 2 in detail (paper pieces and lever).**
 
 - **Searching:** the visitors spread out and each searches alone.
-- **Paper pieces:** hidden inside the analog clock, inside a second closet (not the actor's closet), inside a crate, and behind a doll tied with a rope to a pillar (between the doll's back and the pillar).
+- **Paper pieces:** hidden inside the analog clock, inside a second closet (not the actor's closet), inside a piece of luggage, and behind a doll tied with a rope to a pillar (between the doll's back and the pillar).
 - **Assembling:** they put the pieces together on the floor, in a lit spot, so they can read the paper. If the GM turns the lights off, they stop reading until the lights are back (5 seconds at most, see §6.6).
 - **Lever:** visible from the start, on the right wall near the bottom-right corner. Pulling it is **required**: the visitors can't finish the stage without it. It works at any time, so pulling it before reading the paper is fine.
 - **Door bang:** the GM orders it. It can be repeated, and each use costs stamina. It is the only scare available in Starting room during step 2.
@@ -345,7 +345,7 @@ Full detail: `Docs/Attachments/Act I walkthrough.md`, `Docs/Attachments/Act I le
 
 | Item | Where | Step | What it does |
 |---|---|---|---|
-| Paper pieces (4) | Starting room (analog clock, second closet, crate, behind the doll on the pillar) | 2 | Form the paper about the lever and First bathroom |
+| Paper pieces (4) | Starting room (analog clock, second closet, luggage, behind the doll on the pillar) | 2 | Form the paper about the lever and First bathroom |
 | Lever | Starting room (right wall, near the bottom-right corner) | 2 | Unlocks the 3Z door from Corridor to Infirmary |
 | Closet | Starting room (top-left corner) | 1–2 | Opens before the actor goes in and closes after he leaves. Inaccessible to visitors. |
 | Bucket on a chain | Bathroom wall hole; hangs in First bathroom | 3 | Lowered by the bucket actor in Second bathroom; holds the Corridor door key |
@@ -746,3 +746,4 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 | 0.21 | 2026-12-18 | Step 1 in the real room decided: two visitors on each side of the opening, 1.5 m Corridor door, 1.5 × 1.5 m closet, fear drain 0.3 per second. §9.2 describes the room hierarchy. |
 | 0.22 | 2026-12-18 | Step 1 plays in the real Starting room with placeholder capsules. |
 | 0.23 | 2026-12-19 | Workflow rule: each step is first built in its own isolated sandbox scene, then implemented in `Act1_Shelter` once it works as intended (§0.1, §9). |
+| 0.24 | 2026-12-19 | Starting room blockout: analog clock, second closet, pillar with the doll, vault and luggage placed. The luggage, by the right wall near the bottom-right corner, replaces the crate as a paper hiding place. The CCTV camera moved to the north end of the west wall. |

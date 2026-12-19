@@ -63,7 +63,7 @@ The rest of this note is the checklist that was followed. It is useful as a patt
 - [x] `ScareSpot`: about 1 m in front of the middle of the line-up, facing the visitors.
 - [x] `GMRoomSpot`: in the GM room, on the NavMesh.
 
-- [x] Camera high on the north wall, looking south, so the closet, the line-up and the run are all in view.
+- [x] Camera high on the west wall at the north end, looking south-east, so the closet, the line-up and the run are all in view.
 
 ## 7. Speaker and managers
 - [x] `Speaker` near the closet, with an Audio Source (Play On Awake off). The clips can wait.
