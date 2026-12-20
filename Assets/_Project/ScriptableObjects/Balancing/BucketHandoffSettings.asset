@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64837840a7023f94e8dd514fdac9169a, type: 3}
+  m_Name: BucketHandoffSettings
+  m_EditorClassIdentifier: BunkerMaster.Runtime::BunkerMaster.Actions.BucketHandoffSettings
+  _fearOnTime: 20
+  _fearLate: 5
+  _fallbackSeconds: 30
+  _walkTimeout: 120

@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e7855b85c1fe584b9b4b6b060eb808b, type: 3}
+  m_Name: BucketStageSettings
+  m_EditorClassIdentifier: BunkerMaster.Runtime::BunkerMaster.Story.BucketStageSettings
+  _takeKeySeconds: 4
+  _takeKeyShare: 50
+  _bringBackShare: 50
+  _walkTimeout: 30

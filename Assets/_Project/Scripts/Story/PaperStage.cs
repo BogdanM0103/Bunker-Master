@@ -13,7 +13,7 @@ namespace BunkerMaster.Story
     /// Step 2: the visitors find the paper pieces, read the paper, pull the lever and leave for First bathroom.
     /// Starts on StageStarted(2) and ends by publishing StageStarted(3).
     /// </summary>
-    public class PaperStage : MonoBehaviour
+    public class PaperStage : MonoBehaviour, IVisitorStatuses
     {
         private const int Step = 2;
 

@@ -18,6 +18,20 @@ namespace BunkerMaster.Core
             _agent.isOnNavMesh && !_agent.pathPending
             && _agent.remainingDistance <= _agent.stoppingDistance + _arriveDistance;
 
+        public bool HasPath => _agent.hasPath && !_agent.pathPending;
+
+        /// <summary>Metres left to walk along the path.</summary>
+        public float DistanceLeft
+        {
+            get
+            {
+                Vector3[] corners = _agent.path.corners;
+                float distance = 0f;
+                for (int i = 1; i < corners.Length; i++) distance += Vector3.Distance(corners[i - 1], corners[i]);
+                return distance;
+            }
+        }
+
         private void Awake() => _agent = GetComponent<NavMeshAgent>();
 
         public void WalkTo(Vector3 destination) => MoveTo(destination, _walkSpeed);

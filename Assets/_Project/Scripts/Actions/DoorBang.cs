@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Linq;
 using BunkerMaster.Actors;
 using BunkerMaster.Core;
 using UnityEngine;
@@ -73,11 +72,7 @@ namespace BunkerMaster.Actions
             }
         }
 
-        // An actor in the hidden passage (step 1) is switched off, so he can't take orders yet.
-        private Actor FindFreeActor() =>
-            _actors.Where(actor => actor.isActiveAndEnabled && !actor.IsBusy && actor.Stamina.CanSpend(_settings.StaminaCost))
-                .OrderBy(actor => Vector3.Distance(actor.transform.position, _bangSpot.position))
-                .FirstOrDefault();
+        private Actor FindFreeActor() => ActorCrew.NearestFree(_actors, _bangSpot.position, _settings.StaminaCost);
 
         private void OnStageStarted(StageStarted stage) => _isStepActive = stage.Step == _step;
 

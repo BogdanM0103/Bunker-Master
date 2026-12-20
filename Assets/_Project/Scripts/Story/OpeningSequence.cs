@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using BunkerMaster.Actors;
 using BunkerMaster.Core;
 using BunkerMaster.Rooms;
 using UnityEngine;
@@ -53,6 +54,7 @@ namespace BunkerMaster.Story
 
         private IEnumerator Run()
         {
+            SetActorBusy(true);
             yield return Enter();
             yield return LineUp();
             yield return CountDown();
@@ -161,7 +163,14 @@ namespace BunkerMaster.Story
             _actor.transform.position = _gmRoomSpot.position;
             _actor.gameObject.SetActive(true);
             _actor.Teleport(_gmRoomSpot.position);
+            SetActorBusy(false);
             Log($"{_actor.name} is back in the GM room");
+        }
+
+        // So the GM can't send him away in the middle of step 1. In Sandbox_Step1 he isn't part of a crew.
+        private void SetActorBusy(bool busy)
+        {
+            if (_actor.TryGetComponent(out Actor member)) member.IsBusy = busy;
         }
 
         // An opened door takes a moment to reappear in the NavMesh. Paths planned sooner stop at the doorway.

@@ -9,9 +9,24 @@ namespace BunkerMaster.Actors
     {
         [SerializeField, Min(1f)] private float _maxStamina = 100f;
 
+        private bool _isBusy;
+
         public CharacterMotor Motor { get; private set; }
         public StaminaModel Stamina { get; private set; }
-        public bool IsBusy { get; set; }
+
+        /// <summary>Where the GM sent him to wait, or null. He can be there already or still on his way.</summary>
+        public ActorPost Post { get; set; }
+
+        /// <summary>True while he carries out an order. A new order ends his waiting.</summary>
+        public bool IsBusy
+        {
+            get => _isBusy;
+            set
+            {
+                _isBusy = value;
+                if (value) Post = null;
+            }
+        }
 
         private void Awake()
         {
