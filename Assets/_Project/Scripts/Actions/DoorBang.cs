@@ -73,8 +73,9 @@ namespace BunkerMaster.Actions
             }
         }
 
+        // An actor in the hidden passage (step 1) is switched off, so he can't take orders yet.
         private Actor FindFreeActor() =>
-            _actors.Where(actor => !actor.IsBusy && actor.Stamina.CanSpend(_settings.StaminaCost))
+            _actors.Where(actor => actor.isActiveAndEnabled && !actor.IsBusy && actor.Stamina.CanSpend(_settings.StaminaCost))
                 .OrderBy(actor => Vector3.Distance(actor.transform.position, _bangSpot.position))
                 .FirstOrDefault();
 

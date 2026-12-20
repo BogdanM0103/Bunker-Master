@@ -119,6 +119,98 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &26619639
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 26619642}
+  - component: {fileID: 26619641}
+  - component: {fileID: 26619640}
+  m_Layer: 0
+  m_Name: Cam_StartingRoom_01
+  m_TagString: MainCamera
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!81 &26619640
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26619639}
+  m_Enabled: 1
+--- !u!20 &26619641
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26619639}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0.02, g: 0.02, b: 0.03, a: 1}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.05
+  far clip plane: 1000
+  field of view: 68
+  orthographic: 0
+  orthographic size: 5
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!4 &26619642
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26619639}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.036293663, y: 0.9585959, z: -0.14275004, w: -0.24371943}
+  m_LocalPosition: {x: 8.1, y: 2.965, z: 9.85}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &40012648
 GameObject:
   m_ObjectHideFlags: 0
@@ -236,7 +328,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: BunkerMaster.Runtime::BunkerMaster.Rooms.Lever
   _pullSpot: {fileID: 1902516973}
   _handle: {fileID: 478995816}
-  _pulledRotation: {x: 60, y: 0, z: 0}
+  _pivot: {fileID: 478995816}
+  _pulledAngle: 60
 --- !u!1 &77413106
 GameObject:
   m_ObjectHideFlags: 0
@@ -322,6 +415,7 @@ MonoBehaviour:
   _paperStage: {fileID: 160883706}
   _doorBang: {fileID: 160883705}
   _session: {fileID: 160883707}
+  _labelCamera: {fileID: 0}
   _fearMeter: {fileID: 160883708}
   _visible: 1
 --- !u!114 &160883704
@@ -1485,12 +1579,12 @@ GameObject:
   - component: {fileID: 684536945}
   - component: {fileID: 684536944}
   m_Layer: 0
-  m_Name: Main Camera
-  m_TagString: MainCamera
+  m_Name: Cam_Overhead
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!81 &684536944
 AudioListener:
   m_ObjectHideFlags: 0
@@ -5377,3 +5471,4 @@ SceneRoots:
   - {fileID: 643638837}
   - {fileID: 684536946}
   - {fileID: 160883709}
+  - {fileID: 26619642}

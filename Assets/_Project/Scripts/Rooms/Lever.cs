@@ -6,8 +6,9 @@ namespace BunkerMaster.Rooms
     public class Lever : MonoBehaviour
     {
         [SerializeField, Tooltip("Where a visitor stands to pull it")] private Transform _pullSpot;
-        [SerializeField, Tooltip("The part that turns, with its pivot at the wall")] private Transform _handle;
-        [SerializeField, Tooltip("How the handle turns when pulled, in degrees")] private Vector3 _pulledRotation = new(60f, 0f, 0f);
+        [SerializeField, Tooltip("The part that turns")] private Transform _handle;
+        [SerializeField, Tooltip("The point at the wall it turns around. Its red arrow is the axis")] private Transform _pivot;
+        [SerializeField, Tooltip("How far the handle turns when pulled, in degrees")] private float _pulledAngle = 60f;
 
         public Transform PullSpot => _pullSpot;
         public bool IsPulled { get; private set; }
@@ -16,7 +17,7 @@ namespace BunkerMaster.Rooms
         {
             if (IsPulled) return;
             IsPulled = true;
-            _handle.localRotation *= Quaternion.Euler(_pulledRotation);
+            _handle.RotateAround(_pivot.position, _pivot.right, _pulledAngle);
         }
     }
 }
