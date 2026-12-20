@@ -36,6 +36,7 @@ The automatic opening: the blindfolded visitors are led in, a speaker counts dow
 
 ## GM controls
 - The GM picks the actor: any basic actor, not a fixed character. Everything else is automatic.
+- Send the **second actor** to the [[Dark zone]] to wait, ready for the bucket at [[Step 03]] (see [[Actor#Sending actors ahead]]).
 
 ## Lights and sound
 - **Entry and line-up:** on.

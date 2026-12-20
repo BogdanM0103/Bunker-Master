@@ -39,7 +39,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 
 ## Actors and scares
 - **Hiding spots:** none known.
-- **Actor beats here:** the bucket actor arrives at step 2 (the long way: End, Radio, Bars, Level 0, Gates, Infirmary) and lowers the bucket at step 3 ([[Story handoffs]]).
+- **Actor beats here:** the bucket actor arrives at step 2 (for now the short way: Welcome area, Corridor, Infirmary) and lowers the bucket at step 3 ([[Story handoffs]]).
 - **Actor routes through here:** after step 3 the bucket actor leaves through [[Unnamed room (south)]] and the [[Infirmary]] to the [[Dark zone]].
 
 ## GM controls

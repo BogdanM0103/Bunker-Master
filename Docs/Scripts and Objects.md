@@ -23,6 +23,7 @@ Kinds:
 - [x] StageProgress
 - [x] PaperSearch, PaperSearchSettings (any room with paper pieces), StageWork
 - [x] PaperStage, PaperStageSettings (step 2, in `Sandbox_Step2` and `Act1_Shelter`)
+- [x] BucketStage, BucketStageSettings, BucketChain, KeyItem (step 3, in `Sandbox_Step3` and `Act1_Shelter`)
 - [ ] StageDefinition (+ Step01–Step07 assets), StageChain, StageProgressBar, StageController
 - [x] LockedDoor
 - [x] ClueItem, Lever
@@ -31,7 +32,8 @@ Kinds:
 - [x] OpeningSequence, OpeningSettings, RoomLights, StrobePattern (step 1)
 
 ### 2. CCTV
-- [ ] CCTVCamera, CameraSwitcher
+- [x] CameraSwitcher (shows one camera at a time; no RenderTextures yet)
+- [ ] CCTVCamera
 - [ ] CCTVEffect (renderer feature + shader)
 - [ ] OverviewCamera (Cinemachine)
 - [ ] Placeholder HUD
@@ -53,7 +55,9 @@ Kinds:
 - [ ] ActorController
 - [ ] SelectionController, ActorCommand
 - [ ] ClosetJump, Jumpscare
-- [ ] HandoffRequest (step 3 bucket)
+- [x] BucketHandoff, BucketHandoffSettings, ActorCrew (step 3 bucket, in `Sandbox_Step3` and `Act1_Shelter`)
+- [x] ActorDispatch, ActorPost (sending actors ahead, in `Act1_Shelter`)
+- [ ] HandoffRequest (shared version, for steps 16 and 18)
 
 ### 6. More actions + stamina
 - [x] DoorBang, DoorBangSettings (step 2)
@@ -106,6 +110,7 @@ Kinds:
 | `Lever` | MB | The step 2 lever; pulling it once is final. Turns the lever prop around a pivot marker at the wall |
 | `PuzzleSpot` | MB, `IInteractable` | Hospital table, ☆ chest, ☆ vault |
 | `KeyItem` | MB | Corridor door key (from the bucket) |
+| `BucketChain` | MB | The two buckets on one chain: one goes down, the other goes up |
 | `LockedDoor` | MB | Opens on a given stage or key. Toggles its NavMeshObstacle. |
 | `RoomDefinition` | SO | Room name, camera spots, hiding spots, corridor entrances |
 | `RoomController` | MB | One per room. Holds its spots and tells whether a visitor is inside. |
@@ -126,6 +131,9 @@ Kinds:
 | `PaperStageSettings` | SO | Step 2 work times and bar shares |
 | `PaperSearch` | MB | How visitors search a room for paper pieces: random wandering, fear lowers the chance of going to a hiding place. Reused at step 6 |
 | `PaperSearchSettings` | SO | Chance when calm, search time, wander distance, look time |
+| `BucketStage` | MB | Step 3, the visitors: wait for the bucket, take the key, bring it to the Corridor door |
+| `BucketStageSettings` | SO | Step 3 work time and bar shares |
+| `IVisitorStatuses` | interface | A step that can tell the overlay what each visitor is doing |
 | `StageWork` | static C# | Works on one task of the bar; fear makes it slower |
 | `StepStarter` | MB | Sandbox scenes only: starts one step directly, with some fear left over |
 | `RoomLights` | MB | One room's lights: on, off, strobe, cut by the GM for 5 seconds |
@@ -156,6 +164,11 @@ Kinds:
 | `ActorDefinition` | SO | Name, max stamina, recovery, speed, costume |
 | `ActorState` | C# | Current stamina, cooldowns, on shift or on break |
 | `Actor` | MB, `IStaminaUser` | Owns its ActorState and NavMeshAgent |
+| `ActorCrew` | static C# | Picks the nearest free actor for an order |
+| `ActorDispatch` | MB | The GM sends actors to wait in the Dark zone or the Infirmary. They stay free for other orders |
+| `ActorPost` | MB | A room where actors can wait: its name, from which step, and one spot per actor |
+| `BucketHandoff` | MB | Step 3, the actor: sent by the GM, lowers the bucket on order, then goes to the dark zone. Drops the bucket by itself if nobody does |
+| `BucketHandoffSettings` | SO | Crash fear on time and late, time until it drops by itself |
 | `ActorController` | MB | StateMachine with states `IdleState`, `MovingState`, `HidingState`, `PerformingState`, `ExhaustedState`, `OnBreakState` |
 | `ActorCommand`, `HandoffCommand` | C# | One GM order |
 | `CrewManager` | MB | Hired crew, active cap (2 → 3 → 4), who is in the bunker and who is on break |
@@ -235,6 +248,7 @@ Kinds:
 - `Sandbox_StepN`: one isolated scene per step. Each step is built and tested here first, then implemented in `Act1_Shelter` once it works as intended (GDD §0.1).
 - `Sandbox_Step1`: a made-up room for watching and tuning step 1.
 - `Sandbox_Step2`: a simple Starting room, Corridor and First bathroom for watching and tuning step 2. Seen through `Cam_StartingRoom_01`, in the same place as in `Act1_Shelter`; `Cam_Overhead` (switched off) shows the whole scene from above. Temporary keys: B bangs on the door, L cuts the lights.
+- `Sandbox_Step3`: the rooms from Starting room to the dark zone, for watching and tuning step 3. Cameras: First bathroom, overhead, Starting room. Temporary keys: N sends the bucket actor, K lowers the bucket, C changes the camera, L cuts the lights.
 - `Sandbox_AI`: one room, 4 visitors, 1 actor, the debug overlay.
 
 ## 11. Tests (`BunkerMaster.Tests`, EditMode)

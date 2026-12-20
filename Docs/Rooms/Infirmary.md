@@ -48,6 +48,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Actors and scares
 - **Hiding spots:** the [[Dark zone]] next door. Actors wait there to pounce.
 - **Actor beats here:** the wheelchair push (step 5); "Send Clown" (either clown, see [[Characters]]); other actors coming from the [[GM room]] at step 5; Constantin's jump-out (step 8).
+- **Waiting here:** from step 2 the GM can send an actor here to wait ([[Actor#Sending actors ahead]]).
 - **Actor routes through here:** the bucket actor (steps 2–3); the Tunnel actor (step 16); the Tunnel actor going home (step 20).
 
 ## GM controls

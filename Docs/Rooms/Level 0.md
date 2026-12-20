@@ -43,7 +43,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Actors and scares
 - **Hiding spots:** a waiting spot behind the gate.
 - **Actor beats here:** at step 12 an actor arrives the back way ([[End]], [[Radio]], [[Bars]]) and waits through step 13. At step 14 he **bangs on the gate** (this must be an actor), then circles back the long way (Bars, Radio, End, [[Welcome area]], [[Corridor]]) to the [[Dark zone]].
-- **Actor routes through here:** the bucket actor (step 2), the Tunnel actor (steps 16 and 20).
+- **Actor routes through here:** the Tunnel actor (steps 16 and 20).
 
 ## GM controls
 - **Room controls and scenario buttons:** none yet.

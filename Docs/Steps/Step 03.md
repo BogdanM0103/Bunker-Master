@@ -9,7 +9,7 @@ mvp: true
 actors: [bucket actor]
 papers: []
 handoff: true
-status: designed
+status: built
 ---
 # Step 3: First bathroom → Starting room
 
@@ -33,6 +33,7 @@ A bucket crashes down through the hole in the wall. It holds the key to the door
 - No other scares in First bathroom during this step for now.
 
 ## GM controls
+- Send an actor ahead to the [[Dark zone]] (from the start of the game) or the [[Infirmary]] (after step 1), then on to the bucket (from step 2).
 - Press the button that lowers the bucket, once the actor is in Second bathroom.
 - **If the GM does nothing:** the bucket comes down by itself, with no scare.
 
@@ -54,11 +55,24 @@ A bucket crashes down through the hole in the wall. It holds the key to the door
 ## Numbers
 | What | Value | Where to change it |
 |---|---|---|
-| Bucket comes down by itself | after about 30 s | not built yet |
+| Bucket comes down by itself | after 30 s | `BucketHandoffSettings` |
+| Crash, actor on time | +20 fear (assumption) | `BucketHandoffSettings` |
+| Crash, actor late | +5 fear (assumption) | `BucketHandoffSettings` |
+| Taking the key | 4 s when calm | `BucketStageSettings` |
+| Progress bar | half for taking the key, half for the way back (assumption) | `BucketStageSettings` |
+| Walk to the bucket | about 32 s from the GM room, 14 s from the Dark zone, 8 s from the Infirmary | walk speed on the Actor prefab |
+| How far the bucket falls | 0.9 m in 0.4 s | `BucketChain` |
 
 ## In Unity
-- Not built yet.
+- **Scenes:** `Sandbox_Step3` and `Act1_Shelter`, with capsules.
+- **In `Act1_Shelter`:** the buckets stay where they were placed, as they hang after the crash. The game raises the key bucket when it starts. `Actor_02` waits in the GM room.
+- **Scripts:** `BucketStage` (visitors), `BucketHandoff` (actor and GM orders), `BucketChain`, `KeyItem`, `ActorDispatch` and `ActorPost` (sending actors ahead), `ActorCrew`, `CameraSwitcher`.
+- **Sandbox start:** it waits 15 seconds as the end of step 2 (countdown in the overlay), so the GM can send the actor early. Then the visitors walk in. The actors start in the Infirmary, closer than in the real game.
+- **Temporary keys:** D sends an actor to the Dark zone, I to the Infirmary (both only in `Act1_Shelter`), N sends the bucket actor, K lowers the bucket, C changes the camera, L cuts the lights, F1 shows or hides the overlay.
+- **Left:** the crash sound, models, and the real buttons.
 
 ## Open questions
-- Which character is the bucket actor? See [[Characters]].
-- How much fear does the bucket scare add, on time and late?
+- Which character is the bucket actor? See [[Characters]]. Built as any free actor (assumption).
+- How much fear does the bucket scare add, on time and late? Built as 20 and 5 (assumption).
+- Does lowering the bucket cost stamina? Built as free (assumption).
+- Which way should he walk in the end? For now the short way through [[Corridor]]. The real route is the long way (End, Radio, Bars, Level 0, Gates, Infirmary).

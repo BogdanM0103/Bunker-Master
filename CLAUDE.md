@@ -2,7 +2,7 @@
 
 > Formerly ShelterTheGame. Course: **Advanced 3D Game Project**, UPT Game Development Master's.
 > Engine: **Unity (URP)** · Platform: **PC first, mobile later** · Genre: **Reverse-horror management**
-> Version 0.29 · 2026-12-20
+> Version 0.31 · 2026-12-20
 
 ---
 
@@ -199,6 +199,13 @@ Each action has a **stamina cost**, a **cooldown**, and works best under certain
 - **Two clowns**, one demonic and one blind in one eye. Either clown can be sent to the Infirmary.
 - **Hooded figure**, a shadowy figure with a hood and a white mask with no expression. Appearances beyond the wheelchair push are not decided.
 
+**Sending actors ahead.** The game runs faster than the real escape room, so the GM can send actors ahead to wait near their next beat. Otherwise the bucket actor would almost always be late.
+- **Dark zone:** from the start of the game, so also during step 1.
+- **Infirmary:** at any time after step 1.
+- An actor who is waiting, or still walking there, can take any other order. From either place he can go on to the bucket (step 3).
+- The step 1 actor can't be sent until he is back in the GM room, so during step 1 it is the second actor who goes.
+- This is the rule for now. It can change once the pace of the game is tuned.
+
 **Scenario actions.** Some actions are offered only in a specific room or stage. Their buttons are defined as data on the room or stage definition, and they appear only while that scenario is active. The clown in the Infirmary is the first example.
 
 **Clown lifecycle** (in the MVP; either clown, see Named characters):
@@ -279,7 +286,7 @@ Full detail: `Docs/Attachments/Act I walkthrough.md`, `Docs/Attachments/Act I le
 | Step | Move | What happens | Actor beat |
 |---|---|---|---|
 | 1 | Welcome area → Starting room | The blindfolded visitors walk in single file through the staff door and Corridor into Starting room and line up against the bottom wall. | An actor walks in with them, locks himself in and locks the door between Starting room and Corridor. After a speaker countdown he scares them under a strobe, then slips into the **closet in the top-left corner of Starting room** in the dark and goes back to the GM room. See "Step 1 in detail" below. |
-| 2 | Starting room → First bathroom | Find 4 paper pieces that form one paper. It tells them to pull a lever on the right wall of Starting room, near the bottom-right corner, which unlocks the door from Corridor to Infirmary (3Z), and then to go to First bathroom. | The step 1 actor follows a hidden passage around Welcome area and re-enters the GM room through the staff door. On the GM's order, any free actor goes to the Corridor side of the Starting room door and **bangs on it**. This bang must be done by an actor. A second actor takes the long way from the GM room (End, Radio, Bars, Level 0, Gates, Infirmary, unnamed room south) to Second bathroom, ready for step 3. |
+| 2 | Starting room → First bathroom | Find 4 paper pieces that form one paper. It tells them to pull a lever on the right wall of Starting room, near the bottom-right corner, which unlocks the door from Corridor to Infirmary (3Z), and then to go to First bathroom. | The step 1 actor follows a hidden passage around Welcome area and re-enters the GM room through the staff door. On the GM's order, any free actor goes to the Corridor side of the Starting room door and **bangs on it**. This bang must be done by an actor. A second actor goes from the GM room to Second bathroom, ready for step 3, for now by the short way (Welcome area, Corridor, Infirmary, unnamed room south). The GM can send him ahead to wait (see "Sending actors ahead", §6.3). |
 | 3 | First bathroom → Starting room | The bucket holds the key to the door between Starting room and Corridor. | **Handoff:** when the GM presses the button, the bucket actor in Second bathroom lowers a bucket through the hole in the wall, which usually scares the visitors as they enter First bathroom. Once it is down, he goes back through the unnamed room and Infirmary to the **dark zone**. |
 | 4 | Starting room → Corridor | Open that door with the bucket key. | The bucket actor waits in the dark zone. |
 | 5 | Corridor → Infirmary | The lever pulled at step 2 has unlocked 3Z, so they can walk into Infirmary. | Scripted bangs on the staff door to Welcome area scare them (no actor). When they reach the middle of Infirmary, **any actor who is in the Infirmary when they arrive can push a wheelchair** at them. Other actors come to Infirmary from the GM room, either the back way or through Welcome area and Corridor. Actors in the dark zone can also move into the unnamed room south, watch from there and jump at visitors at will. |
@@ -334,7 +341,7 @@ Full detail: `Docs/Attachments/Act I walkthrough.md`, `Docs/Attachments/Act I le
 - **Lever:** visible from the start, on the right wall near the bottom-right corner. Pulling it is **required**: the visitors can't finish the stage without it. After they read the paper, the visitor nearest the lever pulls it. *Later:* pulling it early, before reading the paper.
 - **End of the step:** the bar is complete once the paper is read and the lever is pulled. Step 3 starts when the first visitor enters First bathroom.
 - **Door bang:** the GM orders it, and any free actor can do it, not only the step 1 actor. It can be repeated, and each use costs stamina. It is the only scare available in Starting room during step 2.
-- **Bucket actor:** the GM sends him to Second bathroom during this step. He is late if he reaches the bucket after the visitors have arrived in First bathroom. He still lowers it, so they get the key, but the scare is weak or fails completely.
+- **Bucket actor:** the GM sends him to Second bathroom during this step, from the GM room or from where he was sent ahead to wait (§6.3). He is late if he reaches the bucket after the visitors have arrived in First bathroom. He still lowers it, so they get the key, but the scare is weak or fails completely.
 
 **Step 3 in detail (bucket handoff).**
 
@@ -487,6 +494,7 @@ Assets/
       Sandbox_AI.unity    // test scene for AI tuning
       Sandbox_Step1.unity // test room for the step 1 opening (not a copy of the real room)
       Sandbox_Step2.unity // test room for step 2 (paper pieces, lever, door bang)
+      Sandbox_Step3.unity // test rooms for step 3 (bucket handoff)
       Sandbox_StepN.unity // one per step, built and tested before the step goes into Act1_Shelter (§0.1)
     ScriptableObjects/
       Actors/        // ActorDefinition (stats, costume)
@@ -766,3 +774,5 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 | 0.27 | 2026-12-20 | New rule wherever visitors search for papers (§6.2): they wander in random directions, and the more scared they are, the lower the chance that they go straight to a hiding place and find the piece. Replaces the fixed random hiding place per visitor from 0.26. |
 | 0.28 | 2026-12-20 | Step 2 plays in the real Starting room, right after step 1, with placeholder capsules. Existing rooms and props were not changed. |
 | 0.29 | 2026-12-20 | Vault: every step from 1 to 35 has its own note in `Docs/Steps/`, all in the same format. The step 1–3 details moved there from the room notes. No design changes. |
+| 0.30 | 2026-12-20 | Step 3 plays in `Sandbox_Step3` with placeholder capsules. The fear numbers, the choice of actor and the bar shares are assumptions, listed in `Docs/Steps/Step 03.md`. |
+| 0.31 | 2026-12-20 | Actors can be sent ahead to wait: to the Dark zone from the start of the game, to the Infirmary at any time after step 1 (§6.3). For now the bucket actor takes the short way through Corridor. Step 3 plays in `Act1_Shelter`, right after step 2, with a second actor in the GM room. |

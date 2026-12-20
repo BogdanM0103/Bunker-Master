@@ -7,6 +7,18 @@ Actors are staff in exaggerated monster costumes. The GM sends them into the bun
 ## Orders
 The GM selects an actor, chooses an action and taps a target. The actor pathfinds there through the rooms and hidden service corridors.
 
+## Sending actors ahead
+The game runs faster than the real escape room, so the GM can send actors ahead to wait.
+
+| Where | From | Walk from the GM room | Walk on to the bucket |
+|---|---|---|---|
+| [[Dark zone]] | the start of the game, also during [[Step 01]] | about 23 s | about 14 s |
+| [[Infirmary]] | any time after step 1 | about 24 s | about 8 s |
+
+- An actor who is waiting, or still on his way, can take any other order.
+- An actor who hasn't been sent anywhere goes first.
+- The step 1 actor can't be sent until he is back in the [[GM room]].
+
 ## Actions
 | Action | Effect on the [[Visitor fear meter]] |
 |---|---|

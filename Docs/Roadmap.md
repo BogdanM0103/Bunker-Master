@@ -69,13 +69,14 @@ Every script and object to build, in build order: [[Scripts and Objects]].
 - [ ] Full game of steps 1–7 with 1 actor and 2 actions, placeholder art
 
 ## Week 9 – Actor actions ([[Actor]], [[Characters]], §6.3)
+- [x] Sending actors ahead to the Dark zone and the Infirmary ([[Actor#Sending actors ahead]])
 - [ ] Closet jump-out
 - [ ] Jumpscare approach
 - [ ] Grab & abduct
 - [ ] Make noises (including the actor bangs on the Starting room door, step 2)
 - [ ] Scripted staff door bangs (step 5, no actor)
 - [ ] Off-mesh links for closets and doors
-- [ ] Bucket handoff, step 3: GM button, weak scare if late, comes down by itself if the GM does nothing ([[Story handoffs]])
+- [x] Bucket handoff, step 3: GM button, weak scare if late, comes down by itself if the GM does nothing ([[Story handoffs]])
 - [ ] Scenario buttons: Send Clown lifecycle (waiting, basic scare with shoe steal, one-shot actions, idle timeout, exhaustion, re-send after full stamina)
 - [ ] Wheelchair push (any actor in the Infirmary)
 - [ ] GM alarm button (step 6)

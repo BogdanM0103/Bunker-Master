@@ -30,10 +30,11 @@ The visitors search Starting room for 4 paper pieces, read the paper they form, 
 ## Actors and scares
 - **Door bang:** any free actor bangs on the door from the [[Corridor]] side. It must be an actor. It can be repeated, and each order costs stamina. It is the only scare available in Starting room during this step.
 - **Step 1 actor:** he is in the hidden passage at first, so he can only take orders once he is back in the GM room.
-- **Bucket actor:** the GM sends him the long way (End, Radio, Bars, Level 0, Gates, Infirmary, Unnamed room (south)) to [[Second bathroom]], ready for [[Step 03]].
+- **Bucket actor:** the GM sends him to [[Second bathroom]], ready for [[Step 03]]. For now he takes the short way: [[Welcome area]], [[Corridor]], [[Infirmary]], [[Unnamed room (south)]].
 
 ## GM controls
 - Order the door bang.
+- Send an actor ahead to wait in the [[Dark zone]] or the [[Infirmary]] (see [[Actor#Sending actors ahead]]).
 - Send the bucket actor to Second bathroom.
 - Cut the lights: the visitors stop reading until they are back.
 
@@ -68,7 +69,7 @@ The visitors search Starting room for 4 paper pieces, read the paper they form, 
 - **Scripts:** `PaperStage`, `PaperSearch`, `StageProgress`, `ClueItem`, `Lever`, `DoorBang`, `Actor`, `GameSession`.
 - **Doorway:** one shared NavMesh. The doorway has its own area, `StartingRoomExit`, which the visitors skip until the last piece is found.
 - **Temporary keys:** B bangs on the door, L cuts the lights, F1 shows or hides the overlay.
-- **Left:** sounds, models, the real HUD and buttons, the 3Z door, the bucket actor, and stamina recovery.
+- **Left:** sounds, models, the real HUD and buttons, the 3Z door, and stamina recovery.
 
 ## Open questions
 - GM lights: is there a cooldown before the GM can turn the same light off again?

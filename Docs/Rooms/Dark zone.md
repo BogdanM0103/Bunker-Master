@@ -38,6 +38,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Actors and scares
 - **Hiding spots:** the whole zone. Actors wait here to pounce on visitors in the [[Infirmary]].
 - **Actor beats here:**
+  - From step 1: the GM can send an actor here to wait ([[Actor#Sending actors ahead]]).
   - Steps 3–5: the bucket actor waits here. Actors can also move into [[Unnamed room (south)]] to watch and jump.
   - Steps 6–7: [[Characters#Constantin\|Constantin]] waits here with his shovel.
   - Step 8: Constantin jumps out.
