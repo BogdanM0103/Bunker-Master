@@ -25,11 +25,11 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Steps in this room
 | Step | Move | What happens here |
 |---|---|---|
-| 21 | [[Bars]] → Radio | The Radio paper says everyone returns to the [[Infirmary]] except the Communications visitor (see [[Roles]]). |
-| 22 | Radio → [[Bars]] | The split: the main visitors leave. The Communications visitor stays here alone. |
-| 27 | Radio → [[Bars]] | The Communications visitor is chased out. |
-| 34 | [[Bars]] → Radio | Evacuation, guided by light. |
-| 35 | Radio → [[End]] | Evacuation: the exit. |
+| [[Step 21\|21]] | [[Bars]] → Radio | The Radio paper says everyone returns to the [[Infirmary]] except the Communications visitor (see [[Roles]]). |
+| [[Step 22\|22]] | Radio → [[Bars]] | The split: the main visitors leave. The Communications visitor stays here alone. |
+| [[Step 27\|27]] | Radio → [[Bars]] | The Communications visitor is chased out. |
+| [[Step 34\|34]] | [[Bars]] → Radio | Evacuation, guided by light. |
+| [[Step 35\|35]] | Radio → [[End]] | Evacuation: the exit. |
 
 ## Props and items
 | Item | Where in the room | Step | Purpose |

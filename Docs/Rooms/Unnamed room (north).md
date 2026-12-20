@@ -25,11 +25,11 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Steps in this room
 | Step | Move | What happens here |
 |---|---|---|
-| 2 | [[Starting room]] → [[First bathroom]] | Passed through, but only after all 4 paper pieces are found in Starting room. Until then the visitors can't enter. |
-| 3 | [[First bathroom]] → [[Starting room]] | Passed through with the bucket key. |
-| 10 | [[Starting room]] → [[First bathroom]] | Passed through while [[Characters#Constantin\|Constantin]] chases them. |
-| 11 | [[First bathroom]] → [[Starting room]] | Passed through with the chest key. |
-| 26 | — | Lights on: the visitors move freely through the west block. |
+| [[Step 02\|2]] | [[Starting room]] → [[First bathroom]] | Passed through, but only after all 4 paper pieces are found in Starting room. Until then the visitors can't enter. |
+| [[Step 03\|3]] | [[First bathroom]] → [[Starting room]] | Passed through with the bucket key. |
+| [[Step 10\|10]] | [[Starting room]] → [[First bathroom]] | Passed through while [[Characters#Constantin\|Constantin]] chases them. |
+| [[Step 11\|11]] | [[First bathroom]] → [[Starting room]] | Passed through with the chest key. |
+| [[Step 26\|26]] | — | Lights on: the visitors move freely through the west block. |
 
 ## Props and items
 | Item | Where in the room | Step | Purpose |

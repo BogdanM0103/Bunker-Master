@@ -1,6 +1,6 @@
 # Step 1 scene setup
 
-Part of [[Home]] · design: [[Starting room]] (Step 1 in detail) · code: `Assets/_Project/Scripts/Story/OpeningSequence.cs`
+Part of [[Home]] · design: [[Step 01]] · code: `Assets/_Project/Scripts/Story/OpeningSequence.cs`
 
 Everything below goes in `Act1_Shelter`. Positions are as seen on the level map, north up. In Unity, **map north is +X, south is -X, west is +Z and east is -Z**. Names follow GDD §9.2.
 

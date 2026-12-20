@@ -22,7 +22,7 @@ Kinds:
 - [x] GameSettings, GameTimer, GameSession (timer only; win and lose come later)
 - [x] StageProgress
 - [x] PaperSearch, PaperSearchSettings (any room with paper pieces), StageWork
-- [x] PaperStage, PaperStageSettings (step 2, so far only in `Sandbox_Step2`)
+- [x] PaperStage, PaperStageSettings (step 2, in `Sandbox_Step2` and `Act1_Shelter`)
 - [ ] StageDefinition (+ Step01–Step07 assets), StageChain, StageProgressBar, StageController
 - [x] LockedDoor
 - [x] ClueItem, Lever
@@ -103,7 +103,7 @@ Kinds:
 | `StageController` | MB | Runs the StageChain each frame and publishes stage events |
 | `StageProgressBar` | MB | The active stage's bar value and fill rate, using StageProgress math; the HUD reads it |
 | `ClueItem` | MB, `IInteractable` | Paper pieces, plastic tag |
-| `Lever` | MB | The step 2 lever; pulling it once is final |
+| `Lever` | MB | The step 2 lever; pulling it once is final. Turns the lever prop around a pivot marker at the wall |
 | `PuzzleSpot` | MB, `IInteractable` | Hospital table, ☆ chest, ☆ vault |
 | `KeyItem` | MB | Corridor door key (from the bucket) |
 | `LockedDoor` | MB | Opens on a given stage or key. Toggles its NavMeshObstacle. |
@@ -234,7 +234,7 @@ Kinds:
   - NavMeshSurface
 - `Sandbox_StepN`: one isolated scene per step. Each step is built and tested here first, then implemented in `Act1_Shelter` once it works as intended (GDD §0.1).
 - `Sandbox_Step1`: a made-up room for watching and tuning step 1.
-- `Sandbox_Step2`: a simple Starting room, Corridor and First bathroom for watching and tuning step 2. Temporary keys: B bangs on the door, L cuts the lights.
+- `Sandbox_Step2`: a simple Starting room, Corridor and First bathroom for watching and tuning step 2. Seen through `Cam_StartingRoom_01`, in the same place as in `Act1_Shelter`; `Cam_Overhead` (switched off) shows the whole scene from above. Temporary keys: B bangs on the door, L cuts the lights.
 - `Sandbox_AI`: one room, 4 visitors, 1 actor, the debug overlay.
 
 ## 11. Tests (`BunkerMaster.Tests`, EditMode)

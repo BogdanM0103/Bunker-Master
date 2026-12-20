@@ -25,9 +25,9 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Steps in this room
 | Step | Move | What happens here |
 |---|---|---|
-| 6 | [[Infirmary]] → Second bathroom | After the GM's alarm, the visitors retreat here. |
-| 7 | Second bathroom → [[Infirmary]] | They find the plastic tag and a paper that sends them back to [[First bathroom]]. Light guides them back to the Infirmary. |
-| 26 | — | Lights on: the visitors move freely through the west block. |
+| [[Step 06\|6]] | [[Infirmary]] → Second bathroom | After the GM's alarm, the visitors retreat here. |
+| [[Step 07\|7]] | Second bathroom → [[Infirmary]] | They find the plastic tag and a paper that sends them back to [[First bathroom]]. Light guides them back to the Infirmary. |
+| [[Step 26\|26]] | — | Lights on: the visitors move freely through the west block. |
 
 ## Props and items
 | Item        | Where in the room            | Step | Purpose                                                             |

@@ -25,10 +25,10 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Steps in this room
 | Step | Move | What happens here |
 |---|---|---|
-| 17 | [[Bars]] → Screw | As the barred-door paper told them ([[Papers]]), they mount the screwing device on the panel. The tunnel lights come on only if the Prospector goes into the Tunnel first (see [[Roles]]). |
-| 18 | Screw → [[Tunnel]] | They crawl in. |
-| 19 | [[Tunnel]] → Screw | They crawl back out. The Tunnel actor grabs the last visitor's leg and drags them back. |
-| 20 | Screw → [[Bars]] | They go back to the barred door. |
+| [[Step 17\|17]] | [[Bars]] → Screw | As the barred-door paper told them ([[Papers]]), they mount the screwing device on the panel. The tunnel lights come on only if the Prospector goes into the Tunnel first (see [[Roles]]). |
+| [[Step 18\|18]] | Screw → [[Tunnel]] | They crawl in. |
+| [[Step 19\|19]] | [[Tunnel]] → Screw | They crawl back out. The Tunnel actor grabs the last visitor's leg and drags them back. |
+| [[Step 20\|20]] | Screw → [[Bars]] | They go back to the barred door. |
 
 ## Props and items
 | Item | Where in the room | Step | Purpose |

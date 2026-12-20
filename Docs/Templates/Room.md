@@ -13,7 +13,7 @@ status: todo     # todo / basic / complete
 ---
 # Room name
 
-Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthrough]]
+Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Steps Overview]]
 
 ## Basics
 - **Description:**
@@ -25,6 +25,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Steps in this room
 | Step | Move | What happens here |
 |---|---|---|
+| [[Step 00\|0]] | [[Room]] → Room name | Short; the details go in the step note |
 
 ## Props and items
 | Item | Where in the room | Step | Purpose |

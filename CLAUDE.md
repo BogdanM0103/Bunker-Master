@@ -2,7 +2,7 @@
 
 > Formerly ShelterTheGame. Course: **Advanced 3D Game Project**, UPT Game Development Master's.
 > Engine: **Unity (URP)** · Platform: **PC first, mobile later** · Genre: **Reverse-horror management**
-> Version 0.27 · 2026-12-20
+> Version 0.29 · 2026-12-20
 
 ---
 
@@ -13,6 +13,7 @@
 - **Act I details for steps 1–21** (route, actor beats and names) are in `Docs/Attachments/Act I level map.html` and `Docs/Attachments/Act I walkthrough.md`; section 6.5 summarizes them. **Steps 22–35** have a route and light cues in the level map, but no actor beats yet.
 - Supporting notes live in the Obsidian vault in `Docs/`. If they conflict with this file, this file wins. Start at `Docs/Home.md`, which maps the vault:
   - one note per room in `Docs/Rooms/`, all in the same format (`Docs/Templates/Room.md`), with frontmatter that can be queried;
+  - one note per step in `Docs/Steps/`, all in the same format (`Docs/Templates/Step.md`), listed with their status in `Docs/Steps/Steps Overview.md`;
   - `Docs/Papers.md` for the clue chain;
   - one note per system: `Visitor fear meter`, `AI Visitors`, `Roles`, `Actor`, `Characters`, `Story handoffs`, `Lights`;
   - `Docs/Roadmap.md` for the week-by-week checklist.
@@ -22,7 +23,7 @@
 
 The developer decides what the game is. Claude makes it work, proves it, and keeps it simple enough for the developer to explain to the professor.
 
-- **Design first.** Read the GDD and the room note before coding. If something is undecided, ask, or label it as an assumption.
+- **Design first.** Read the GDD, the step note and the room note before coding. If something is undecided, ask, or label it as an assumption.
 - **Build the smallest version that can be watched.** Capsules first, no systems for later steps.
 - **Plain code beats clever code.** Tunable numbers go in settings assets.
 - **"It compiles" is not "it works".** Run it in Play mode and look at the picture before reporting. Say what was not tested.
@@ -247,7 +248,7 @@ Some stages can only be completed when the GM **dispatches an actor** to hand so
 
 ### 6.5 Rooms and puzzles (Act I)
 
-Full detail: `Docs/Attachments/Act I walkthrough.md`, `Docs/Attachments/Act I level map.md` (interactive: `Act I level map.html`), `Docs/Papers.md`, and one note per room in `Docs/Rooms/`.
+Full detail: `Docs/Attachments/Act I walkthrough.md`, `Docs/Attachments/Act I level map.md` (interactive: `Act I level map.html`), `Docs/Papers.md`, one note per room in `Docs/Rooms/`, and one note per step in `Docs/Steps/`.
 
 **What connects to what:**
 
@@ -278,7 +279,7 @@ Full detail: `Docs/Attachments/Act I walkthrough.md`, `Docs/Attachments/Act I le
 | Step | Move | What happens | Actor beat |
 |---|---|---|---|
 | 1 | Welcome area → Starting room | The blindfolded visitors walk in single file through the staff door and Corridor into Starting room and line up against the bottom wall. | An actor walks in with them, locks himself in and locks the door between Starting room and Corridor. After a speaker countdown he scares them under a strobe, then slips into the **closet in the top-left corner of Starting room** in the dark and goes back to the GM room. See "Step 1 in detail" below. |
-| 2 | Starting room → First bathroom | Find 4 paper pieces that form one paper. It tells them to pull a lever on the right wall of Starting room, near the bottom-right corner, which unlocks the door from Corridor to Infirmary (3Z), and then to go to First bathroom. | The step 1 actor follows a hidden passage around Welcome area, re-enters the GM room through the staff door. On the GM's order, any free actor goes to the Corridor side of the Starting room door and **bangs on it**. This bang must be done by an actor. A second actor takes the long way from the GM room (End, Radio, Bars, Level 0, Gates, Infirmary, unnamed room south) to Second bathroom, ready for step 3. |
+| 2 | Starting room → First bathroom | Find 4 paper pieces that form one paper. It tells them to pull a lever on the right wall of Starting room, near the bottom-right corner, which unlocks the door from Corridor to Infirmary (3Z), and then to go to First bathroom. | The step 1 actor follows a hidden passage around Welcome area and re-enters the GM room through the staff door. On the GM's order, any free actor goes to the Corridor side of the Starting room door and **bangs on it**. This bang must be done by an actor. A second actor takes the long way from the GM room (End, Radio, Bars, Level 0, Gates, Infirmary, unnamed room south) to Second bathroom, ready for step 3. |
 | 3 | First bathroom → Starting room | The bucket holds the key to the door between Starting room and Corridor. | **Handoff:** when the GM presses the button, the bucket actor in Second bathroom lowers a bucket through the hole in the wall, which usually scares the visitors as they enter First bathroom. Once it is down, he goes back through the unnamed room and Infirmary to the **dark zone**. |
 | 4 | Starting room → Corridor | Open that door with the bucket key. | The bucket actor waits in the dark zone. |
 | 5 | Corridor → Infirmary | The lever pulled at step 2 has unlocked 3Z, so they can walk into Infirmary. | Scripted bangs on the staff door to Welcome area scare them (no actor). When they reach the middle of Infirmary, **any actor who is in the Infirmary when they arrive can push a wheelchair** at them. Other actors come to Infirmary from the GM room, either the back way or through Welcome area and Corridor. Actors in the dark zone can also move into the unnamed room south, watch from there and jump at visitors at will. |
@@ -763,3 +764,5 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 | 0.25 | 2026-12-20 | Step 2: the visitors can only move around in Starting room until all 4 paper pieces are found. Built with a NavMesh area on the doorway, on the one shared NavMesh. |
 | 0.26 | 2026-12-20 | Step 2 decisions: the bar fills from real tasks (15% per piece, 20% reading, 20% lever); it completes after the paper is read and the lever is pulled, and step 3 starts when the first visitor enters First bathroom; random hiding place per visitor; the visitor nearest the lever pulls it; any free actor can bang on the door; about 60–90 seconds when calm. `Sandbox_Step2` added. |
 | 0.27 | 2026-12-20 | New rule wherever visitors search for papers (§6.2): they wander in random directions, and the more scared they are, the lower the chance that they go straight to a hiding place and find the piece. Replaces the fixed random hiding place per visitor from 0.26. |
+| 0.28 | 2026-12-20 | Step 2 plays in the real Starting room, right after step 1, with placeholder capsules. Existing rooms and props were not changed. |
+| 0.29 | 2026-12-20 | Vault: every step from 1 to 35 has its own note in `Docs/Steps/`, all in the same format. The step 1–3 details moved there from the room notes. No design changes. |

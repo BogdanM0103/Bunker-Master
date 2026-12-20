@@ -25,20 +25,11 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Steps in this room
 | Step | Move | What happens here |
 |---|---|---|
-| 2 | [[Starting room]] → First bathroom | They arrive, sent by the first paper. |
-| 3 | First bathroom → [[Starting room]] | [[Story handoffs\|Handoff]]: the bucket is lowered through the hole, usually scaring them as they enter. It holds the key to the Corridor door. |
-| 10 | [[Starting room]] → First bathroom | [[Characters#Constantin\|Constantin]] chases them in. They break the chest lock using the step 7 paper. He returns with an ice axe and swings; the GM cuts the lights so he seems to vanish. |
-| 11 | First bathroom → [[Starting room]] | They leave with the vault key from the chest. |
-| 26 | — | Lights on: the visitors move freely through the west block. |
-
-## Step 3 in detail
-- **The buckets:** one chain hangs through the hole in the wall, with a bucket on each end: one in First bathroom, one in Second bathroom.
-- **Lowering it:** once the bucket actor is in Second bathroom, the GM presses a button and he lowers the bucket with the key.
-- **The scare:** the bucket comes crashing down on its chain as if a ghost moved it. The visitors never see the actor.
-- **Fallback:** if the GM does not send an actor or never presses the button, the bucket comes down by itself after about 30 seconds (tunable), with no scare.
-- **The key:** one visitor takes it from the bucket and they go back to the door in Starting room.
-- **Progress bar:** it fills when the key is taken and brought back to the door.
-- **Other scares:** none in First bathroom during this step for now.
+| [[Step 02\|2]] | [[Starting room]] → First bathroom | They arrive, sent by the first paper. |
+| [[Step 03\|3]] | First bathroom → [[Starting room]] | [[Story handoffs\|Handoff]]: the bucket is lowered through the hole, usually scaring them as they enter. It holds the key to the Corridor door. Details: [[Step 03]]. |
+| [[Step 10\|10]] | [[Starting room]] → First bathroom | [[Characters#Constantin\|Constantin]] chases them in. They break the chest lock using the step 7 paper. He returns with an ice axe and swings; the GM cuts the lights so he seems to vanish. |
+| [[Step 11\|11]] | First bathroom → [[Starting room]] | They leave with the vault key from the chest. |
+| [[Step 26\|26]] | — | Lights on: the visitors move freely through the west block. |
 
 ## Props and items
 | Item | Where in the room | Step | Purpose |

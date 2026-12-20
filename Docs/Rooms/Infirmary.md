@@ -25,16 +25,16 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Steps in this room
 | Step | Move | What happens here |
 |---|---|---|
-| 5 | [[Corridor]] → Infirmary | They enter through 3Z. Any actor who is here when they arrive can push the wheelchair at them. A clown can be sent here. |
-| 6 | Infirmary → [[Second bathroom]] | 4 paper pieces (searched for as in [[AI Visitors#Searching for papers]]) → meds on the hospital table → retreat to 3Z → **the GM sounds the alarm** → they retreat to Second bathroom. |
-| 7 | [[Second bathroom]] → Infirmary | Guided back by light. |
-| 8 | Infirmary → [[Corridor]] | [[Characters#Constantin\|Constantin]] jumps out of the dark zone and chases them. |
-| 13 | [[Corridor]] → Infirmary | On the way to Gates. |
-| 14 | Infirmary → [[Gates]] | Through the dark zone. |
-| 25 | [[Gates]] → Infirmary | The main visitors return after the split. |
-| 26 | — | Lights on: free movement through the west block. |
-| 30 | [[Gates]] → Infirmary | The Communications visitor, chased, rejoins the others. |
-| 31 | Infirmary → [[Gates]] | The evacuation order, a paper ([[Papers]]): they will hear an evacuation alarm and must head to [[End]] through Gates. Light guides everyone out. |
+| [[Step 05\|5]] | [[Corridor]] → Infirmary | They enter through 3Z. Any actor who is here when they arrive can push the wheelchair at them. A clown can be sent here. |
+| [[Step 06\|6]] | Infirmary → [[Second bathroom]] | 4 paper pieces (searched for as in [[AI Visitors#Searching for papers]]) → meds on the hospital table → retreat to 3Z → **the GM sounds the alarm** → they retreat to Second bathroom. |
+| [[Step 07\|7]] | [[Second bathroom]] → Infirmary | Guided back by light. |
+| [[Step 08\|8]] | Infirmary → [[Corridor]] | [[Characters#Constantin\|Constantin]] jumps out of the dark zone and chases them. |
+| [[Step 13\|13]] | [[Corridor]] → Infirmary | On the way to Gates. |
+| [[Step 14\|14]] | Infirmary → [[Gates]] | Through the dark zone. |
+| [[Step 25\|25]] | [[Gates]] → Infirmary | The main visitors return after the split. |
+| [[Step 26\|26]] | — | Lights on: free movement through the west block. |
+| [[Step 30\|30]] | [[Gates]] → Infirmary | The Communications visitor, chased, rejoins the others. |
+| [[Step 31\|31]] | Infirmary → [[Gates]] | The evacuation order, a paper ([[Papers]]): they will hear an evacuation alarm and must head to [[End]] through Gates. Light guides everyone out. |
 
 ## Props and items
 | Item | Where in the room | Step | Purpose |

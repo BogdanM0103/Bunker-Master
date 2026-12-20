@@ -1,6 +1,6 @@
 # BunkerMaster – Home
 
-The map of this vault. The GDD (`CLAUDE.md`, v0.27) is the source of truth: if a note here conflicts with it, the GDD wins.
+The map of this vault. The GDD (`CLAUDE.md`, v0.29) is the source of truth: if a note here conflicts with it, the GDD wins.
 
 ## Pitch and concept
 - [[One Line Pitch]]
@@ -19,7 +19,8 @@ The map of this vault. The GDD (`CLAUDE.md`, v0.27) is the source of truth: if a
 
 ## Act I – Adăpostul
 - [[Act I Overview]]: areas, flow and room controls
-- [[Act I walkthrough]]: every step from 1 to 35
+- [[Steps Overview]]: all 35 steps, one note each, same format, with their status
+- [[Act I walkthrough]]: the whole act as one story
 - [[Act I level map]]: connections and route (interactive version: [[Act I level map.html]])
 - **Rooms** (one note each, same format):
   - North: [[Welcome area]], [[End]]

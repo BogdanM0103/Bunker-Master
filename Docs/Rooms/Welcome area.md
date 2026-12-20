@@ -25,7 +25,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Steps in this room
 | Step | Move | What happens here |
 |---|---|---|
-| 1 | Welcome area → [[Starting room]] | The blindfolded visitors walk in single file through the staff door. An actor walks with them; they can't see him. |
+| [[Step 01\|1]] | Welcome area → [[Starting room]] | The blindfolded visitors walk in single file through the staff door. An actor walks with them; they can't see him. |
 
 ## Props and items
 | Item | Where in the room | Step | Purpose |

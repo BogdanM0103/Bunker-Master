@@ -25,16 +25,16 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Steps in this room
 | Step | Move | What happens here |
 |---|---|---|
-| 16 | [[Level 0]] → Bars | [[Story handoffs\|Handoff]]: at the barred door, an actor on the Radio side pounces at the bars and passes them a paper through a hole. It says to mount the screwing device on the panel in [[Screw]] so the tunnel light turns on, and that the Prospector goes into the [[Tunnel]] first (see [[Papers]]). |
-| 17 | Bars → [[Screw]] | They go down to Screw. |
-| 20 | [[Screw]] → Bars | The Tunnel key opens the barred door. The Tunnel actor zombie-walks toward them while they work the lock. |
-| 21 | Bars → [[Radio]] | Through the barred door. |
-| 22 | [[Radio]] → Bars | The split: the main visitors leave Radio. |
-| 23 | Bars → [[Level 0]] | The main visitors go on. |
-| 27 | [[Radio]] → Bars | The Communications visitor is chased out of Radio. |
-| 28 | Bars → [[Level 0]] | The chase continues. |
-| 33 | [[Level 0]] → Bars | Evacuation, guided by light. |
-| 34 | Bars → [[Radio]] | Evacuation, guided by light. |
+| [[Step 16\|16]] | [[Level 0]] → Bars | [[Story handoffs\|Handoff]]: at the barred door, an actor on the Radio side pounces at the bars and passes them a paper through a hole. It says to mount the screwing device on the panel in [[Screw]] so the tunnel light turns on, and that the Prospector goes into the [[Tunnel]] first (see [[Papers]]). |
+| [[Step 17\|17]] | Bars → [[Screw]] | They go down to Screw. |
+| [[Step 20\|20]] | [[Screw]] → Bars | The Tunnel key opens the barred door. The Tunnel actor zombie-walks toward them while they work the lock. |
+| [[Step 21\|21]] | Bars → [[Radio]] | Through the barred door. |
+| [[Step 22\|22]] | [[Radio]] → Bars | The split: the main visitors leave Radio. |
+| [[Step 23\|23]] | Bars → [[Level 0]] | The main visitors go on. |
+| [[Step 27\|27]] | [[Radio]] → Bars | The Communications visitor is chased out of Radio. |
+| [[Step 28\|28]] | Bars → [[Level 0]] | The chase continues. |
+| [[Step 33\|33]] | [[Level 0]] → Bars | Evacuation, guided by light. |
+| [[Step 34\|34]] | Bars → [[Radio]] | Evacuation, guided by light. |
 
 ## Props and items
 | Item | Where in the room | Step | Purpose |

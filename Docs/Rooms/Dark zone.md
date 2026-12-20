@@ -25,10 +25,10 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Steps in this room
 | Step | Move | What happens here |
 |---|---|---|
-| 14 | [[Infirmary]] → [[Gates]] | Passed through. Actors terrorize the visitors at Gates from here. |
-| 25 | [[Gates]] → [[Infirmary]] | The main visitors pass through after the split. |
-| 30 | [[Gates]] → [[Infirmary]] | The Communications visitor is chased through. |
-| 31 | [[Infirmary]] → [[Gates]] | The evacuation passes through. |
+| [[Step 14\|14]] | [[Infirmary]] → [[Gates]] | Passed through. Actors terrorize the visitors at Gates from here. |
+| [[Step 25\|25]] | [[Gates]] → [[Infirmary]] | The main visitors pass through after the split. |
+| [[Step 30\|30]] | [[Gates]] → [[Infirmary]] | The Communications visitor is chased through. |
+| [[Step 31\|31]] | [[Infirmary]] → [[Gates]] | The evacuation passes through. |
 
 ## Props and items
 | Item | Where in the room | Step | Purpose |

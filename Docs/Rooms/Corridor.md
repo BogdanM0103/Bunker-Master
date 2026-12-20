@@ -25,14 +25,14 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Steps in this room
 | Step | Move | What happens here |
 |---|---|---|
-| 1 | [[Welcome area]] → [[Starting room]] | The blindfolded visitors are led through. |
-| 4 | [[Starting room]] → Corridor | They come out with the bucket key. |
-| 5 | Corridor → [[Infirmary]] | Scripted bangs on the staff door to Welcome area (no actor). They go through 3Z, which the lever unlocked at step 2. |
-| 8 | [[Infirmary]] → Corridor | [[Characters#Constantin\|Constantin]] chases them in. |
-| 9 | Corridor → [[Starting room]] | The chase continues. |
-| 12 | [[Starting room]] → Corridor | On the way to Gates. |
-| 13 | Corridor → [[Infirmary]] | On the way to Gates. |
-| 26 | — | Lights on: the visitors move freely through the west block. |
+| [[Step 01\|1]] | [[Welcome area]] → [[Starting room]] | The blindfolded visitors are led through. |
+| [[Step 04\|4]] | [[Starting room]] → Corridor | They come out with the bucket key. |
+| [[Step 05\|5]] | Corridor → [[Infirmary]] | Scripted bangs on the staff door to Welcome area (no actor). They go through 3Z, which the lever unlocked at step 2. |
+| [[Step 08\|8]] | [[Infirmary]] → Corridor | [[Characters#Constantin\|Constantin]] chases them in. |
+| [[Step 09\|9]] | Corridor → [[Starting room]] | The chase continues. |
+| [[Step 12\|12]] | [[Starting room]] → Corridor | On the way to Gates. |
+| [[Step 13\|13]] | Corridor → [[Infirmary]] | On the way to Gates. |
+| [[Step 26\|26]] | — | Lights on: the visitors move freely through the west block. |
 
 ## Props and items
 | Item | Where in the room | Step | Purpose |
@@ -57,8 +57,4 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 - Anything too complex to build, and a simpler version:
 
 ## Open questions
-- Step 4: is it its own stage, or part of step 3 (the bar completes when the door opens)?
-- Step 4: is unlocking the door instant, or slower when the visitors are scared?
-- Step 4: can the GM still order the door bang while they unlock the door, and what happens if they catch the actor in Corridor?
-- Step 4: do the visitors leave together, and does the door stay open afterwards?
-- Step 4: is Corridor lit or dark when they walk in?
+- Step 4 has several open questions: see [[Step 04]].

@@ -25,49 +25,22 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Steps in this room
 | Step | Move | What happens here |
 |---|---|---|
-| 1 | [[Welcome area]] → Starting room | The automatic opening sequence: blindfolded entry, speaker countdown, strobe scare, exit through the closet. See below. |
-| 2 | Starting room → [[First bathroom]] | The visitors find the 4 paper pieces and pull the lever, which unlocks 3Z. Any free actor bangs on this room's door from the Corridor side (this must be an actor). |
-| 3 | [[First bathroom]] → Starting room | They return with the bucket key. |
-| 4 | Starting room → [[Corridor]] | They open the door to Corridor with the key. |
-| 9 | [[Corridor]] → Starting room | [[Characters#Constantin\|Constantin]] chases them in. Hidden actors lie in wait. |
-| 10 | Starting room → [[First bathroom]] | The chase continues. The hidden actors go back to the [[GM room]]. |
-| 11 | [[First bathroom]] → Starting room | The chest key opens the vault. The vault paper says to move the arms of an analog clock to a specific hour to advance to [[Gates]]; that hour is the gate padlock code (see [[Papers]]). No actor is defined. |
-| 12 | Starting room → [[Corridor]] | They leave for Gates. |
-| 26 | — | Lights on: the visitors move freely through the west block. |
+| [[Step 01\|1]] | [[Welcome area]] → Starting room | The automatic opening sequence: blindfolded entry, speaker countdown, strobe scare, exit through the closet. |
+| [[Step 02\|2]] | Starting room → [[First bathroom]] | The visitors find the 4 paper pieces and pull the lever, which unlocks 3Z. Any free actor bangs on this room's door from the Corridor side (this must be an actor). |
+| [[Step 03\|3]] | [[First bathroom]] → Starting room | They return with the bucket key. |
+| [[Step 04\|4]] | Starting room → [[Corridor]] | They open the door to Corridor with the key. |
+| [[Step 09\|9]] | [[Corridor]] → Starting room | [[Characters#Constantin\|Constantin]] chases them in. Hidden actors lie in wait. |
+| [[Step 10\|10]] | Starting room → [[First bathroom]] | The chase continues. The hidden actors go back to the [[GM room]]. |
+| [[Step 11\|11]] | [[First bathroom]] → Starting room | The chest key opens the vault. The vault paper says to move the arms of an analog clock to a specific hour to advance to [[Gates]]; that hour is the gate padlock code (see [[Papers]]). No actor is defined. |
+| [[Step 12\|12]] | Starting room → [[Corridor]] | They leave for Gates. |
+| [[Step 26\|26]] | — | Lights on: the visitors move freely through the west block. |
 
-## Step 1 in detail
-| Beat | Visitors | Actor | Lights |
-|---|---|---|---|
-| 1. Entry | Walk in blindfolded, in single file, through the door from Corridor | Walks in with them, then locks himself in and locks that door | On |
-| 2. Line-up | Stop at the bottom of the room, lined up against the wall | Goes to stand in front of the closet (top-left corner) | On |
-| 3. Countdown | Wait, still blindfolded | Waits in front of the closet | Off. A speaker in the room announces the start of the round: 5, 4, 3, 2, 1 |
-| 4. Zero | Untie their blindfolds and see him in flashes | Runs at them and scares them | Strobe for 3–4 seconds |
-| 5. Exit | Left in the dark | Sneaks into the closet, which closes behind him, and leaves through the hidden passage | Off, then back on automatically once he is in the closet |
-
-- The whole sequence is **automatic**. The game timer and the progress bar start with step 2.
-- **The GM picks the actor.** It can be any basic actor, not a fixed character. He uses one of the 2 active slots until he is back in the GM room.
-- The scare **raises the [[Visitor fear meter]]** but costs the actor **no stamina**.
-- The visitors already have their **role papers ([[Roles]])**: they get them off camera, before the game starts.
-- The strobe needs a photosensitivity warning and an option to replace it with a softer effect.
-- The **speaker** is near the closet. The **strobe** is in the middle of the ceiling.
-- **Line-up:** the opening to Unnamed room (north) is in the middle of the bottom wall, so two visitors stand on each side of it.
+## Room facts for the steps
+What happens in each step is in its own note: [[Step 01]] and [[Step 02]] hold the details that used to be here.
+- **Line-up (step 1):** the opening to Unnamed room (north) is in the middle of the bottom wall, so two visitors stand on each side of it.
 - **Corridor door:** a single door, about 1.5 m wide.
 - **Closet:** about 1.5 × 1.5 m, in the north-west corner.
-- **Fear drain:** 0.3 per second (tunable), so the scare still slows the start of step 2.
-- The way to Unnamed room (north) is an **open doorway with no door**, so it is never closed. The visitors still can't leave through it until they have found all 4 paper pieces (step 2).
-
-## Step 2 in detail
-- **Searching:** the visitors spread out and each searches alone, wandering in random directions until they go for a hiding place (see [[AI Visitors#Searching for papers]]).
-- **Progress bar:** it fills from what the visitors really do: 15% per paper piece (four pieces), 20% for reading the paper, 20% for the lever. It fills gradually while they work, and fear slows it.
-- **Length:** about 60–90 seconds if the visitors stay calm (tunable in `PaperStageSettings`).
-- **Staying in the room:** until all 4 paper pieces are found, the visitors can only move around in Starting room. The doorway to Unnamed room (north) has no door, so the limit is in their navigation; actors are not affected. Once the last piece is found the way is open, but they still read the paper and pull the lever before they go.
-- **How it is built:** one shared NavMesh, no separate one for this step. The doorway gets its own NavMesh area, `StartingRoomExit` (a NavMesh Modifier Volume), which the visitors' NavMeshAgents leave out of their Area Mask until the last piece is found.
-- **Paper pieces:** hidden inside the analog clock, inside a second closet (not the actor's closet), inside a piece of luggage, and behind a doll tied with a rope to a pillar (between the doll's back and the pillar).
-- **Assembling:** they put the pieces together on the floor, in a lit spot, so they can read the paper. If the GM turns the lights off, they stop reading until the lights are back (5 seconds at most, see [[Lights]]).
-- **Lever:** visible from the start, on the right wall near the bottom-right corner. Pulling it is **required**: the visitors can't finish the stage without it. After they read the paper, the visitor nearest the lever pulls it. *Later:* pulling it early, before reading the paper.
-- **End of the step:** the bar is complete once the paper is read and the lever is pulled. Step 3 starts when the first visitor enters First bathroom.
-- **Door bang:** the GM orders it, and any free actor can do it, not only the step 1 actor. It can be repeated, and each use costs stamina. It is the only scare available in Starting room during step 2.
-- **Bucket actor:** the GM sends him to Second bathroom during this step. He is late if he reaches the bucket after the visitors have arrived in First bathroom. He still lowers it, so they get the key, but the scare is weak or fails completely.
+- **Doorway to Unnamed room (north):** open, with no door. The visitors can't use it until all 4 paper pieces are found at step 2.
 
 ## Props and items
 | Item | Where in the room | Step | Purpose |

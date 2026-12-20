@@ -25,14 +25,14 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Steps in this room
 | Step | Move | What happens here |
 |---|---|---|
-| 15 | [[Gates]] → Level 0 | They find the screwing device. |
-| 16 | Level 0 → [[Bars]] | They move on to the barred door. |
-| 23 | [[Bars]] → Level 0 | The main visitors return after the split. |
-| 24 | Level 0 → [[Gates]] | The main visitors go on. |
-| 28 | [[Bars]] → Level 0 | The Communications visitor is chased through. |
-| 29 | Level 0 → [[Gates]] | The chase continues. |
-| 32 | [[Gates]] → Level 0 | Evacuation, guided by light. |
-| 33 | Level 0 → [[Bars]] | Evacuation, guided by light. |
+| [[Step 15\|15]] | [[Gates]] → Level 0 | They find the screwing device. |
+| [[Step 16\|16]] | Level 0 → [[Bars]] | They move on to the barred door. |
+| [[Step 23\|23]] | [[Bars]] → Level 0 | The main visitors return after the split. |
+| [[Step 24\|24]] | Level 0 → [[Gates]] | The main visitors go on. |
+| [[Step 28\|28]] | [[Bars]] → Level 0 | The Communications visitor is chased through. |
+| [[Step 29\|29]] | Level 0 → [[Gates]] | The chase continues. |
+| [[Step 32\|32]] | [[Gates]] → Level 0 | Evacuation, guided by light. |
+| [[Step 33\|33]] | Level 0 → [[Bars]] | Evacuation, guided by light. |
 
 ## Props and items
 | Item | Where in the room | Step | Purpose |

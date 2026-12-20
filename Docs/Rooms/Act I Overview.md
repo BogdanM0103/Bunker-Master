@@ -1,6 +1,6 @@
 # Act I – Adăpostul (Overview)
 
-Part of [[Home]] · GDD §4, §6.5 · step by step: [[Act I walkthrough]] · map: [[Act I level map]] ([[Act I level map.html|interactive]])
+Part of [[Home]] · GDD §4, §6.5 · step by step: [[Steps Overview]] · map: [[Act I level map]] ([[Act I level map.html|interactive]])
 
 Act I is **not a straight line of rooms**. It is 16 areas, plus the [[GM room]], that the [[AI Visitors]] cross back and forth, driven by a chain of 35 puzzle **stages** (steps).
 

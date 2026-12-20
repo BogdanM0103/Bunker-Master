@@ -25,8 +25,8 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Steps in this room
 | Step | Move | What happens here |
 |---|---|---|
-| 18 | [[Screw]] → Tunnel | They crawl almost to the end. [[Story handoffs\|Handoff]]: the Tunnel actor trades them a key for the plastic tag from [[Second bathroom]]. |
-| 19 | Tunnel → [[Screw]] | They crawl back out. The Tunnel actor grabs the last visitor's leg and drags them back. |
+| [[Step 18\|18]] | [[Screw]] → Tunnel | They crawl almost to the end. [[Story handoffs\|Handoff]]: the Tunnel actor trades them a key for the plastic tag from [[Second bathroom]]. |
+| [[Step 19\|19]] | Tunnel → [[Screw]] | They crawl back out. The Tunnel actor grabs the last visitor's leg and drags them back. |
 
 ## Props and items
 | Item | Where in the room | Step | Purpose |

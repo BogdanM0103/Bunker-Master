@@ -1,14 +1,14 @@
 # Roadmap
 
-Part of [[Home]] · matches GDD v0.27 §10–§11
+Part of [[Home]] · matches GDD v0.29 §10–§11
 
 Tick items off as you go. Rules and details live in the GDD (`CLAUDE.md`); section numbers are in brackets.
 Every script and object to build, in build order: [[Scripts and Objects]].
-**How each step gets built (§0.1):** first in its own isolated scene (`Sandbox_StepN`), then in `Act1_Shelter` once it works as intended. Tick a step off only when it works in `Act1_Shelter`.
+**How each step gets built (§0.1):** first in its own isolated scene (`Sandbox_StepN`), then in `Act1_Shelter` once it works as intended. Tick a step off only when it works in `Act1_Shelter`, and set the status in its step note ([[Steps Overview]]).
 **Current position:** finishing Week 3 → next up Week 4 (CCTV).
 
 ## Week 1 – Pre-production
-- [x] GDD written (now v0.27)
+- [x] GDD written (now v0.29)
 - [x] Act I details: [[Act I walkthrough]] steps 1–21 and [[Act I level map]] (§6.5)
 - [x] Floor plan of Act I
 - [x] Decide: visitor count (4) and max active actors (2 of 3 hired)
@@ -32,7 +32,7 @@ Every script and object to build, in build order: [[Scripts and Objects]].
 - [ ] Fix blockout gaps: bucket hole between the bathrooms, where Bars stops, the Tunnel east of Screw
 - [ ] Markers per area: ClueSpots, PuzzleSpot, CameraSpots, HidingSpots, CorridorEntrances
 - [ ] Prop markers: lever, vault, closet (top-left), analog clock (north wall, between the closet and the Corridor door), second closet (right wall), luggage (right wall, near the bottom-right corner) and pillar with the doll in Starting room; bucket (First bathroom); tag bucket (Second bathroom); hospital table, wheelchair and desk (Infirmary); panel (Screw)
-- [ ] Starting room: 4 clue spots for the paper pieces
+- [x] Starting room: 4 clue spots for the paper pieces
 - [x] Bake NavMesh; check rooms and the GM room are reachable (all except the Tunnel and the service corridors, which are not built yet)
 
 ## Week 4 – CCTV system (§6.6, §8.1)
@@ -46,8 +46,8 @@ Every script and object to build, in build order: [[Scripts and Objects]].
 ## Week 5 – Stage system (§6.1)
 - [ ] Stage progress bar 0–100% with fill-speed indicator
 - [x] Step 1: automatic opening sequence, playing in `Act1_Shelter` with capsules. Voice clips, models and the hidden passage come later: [[Step 1 scene setup]]
-- [ ] Step 2: 4 paper pieces in Starting room, the lever (3Z)
-- [ ] Step 2: visitors can't leave Starting room until all 4 pieces are found (`StartingRoomExit` NavMesh area on the doorway)
+- [x] Step 2: 4 paper pieces in Starting room and the lever, playing in `Act1_Shelter` with capsules. The 3Z door itself comes with step 5
+- [x] Step 2: visitors can't leave Starting room until all 4 pieces are found (`StartingRoomExit` NavMesh area on the doorway)
 - [ ] Stage complete → next stage unlocks, bar resets
 - [ ] Game timer 5–10 min, win/lose
 

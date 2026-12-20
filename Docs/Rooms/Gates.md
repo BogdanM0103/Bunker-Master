@@ -25,14 +25,14 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Steps in this room
 | Step | Move | What happens here |
 |---|---|---|
-| 14 | [[Infirmary]] → Gates | They use the clock hour from the vault paper as the padlock code (see [[Papers]]). The actor in Level 0 bangs on the gate (this must be an actor). Actors from the dark zone terrorize them. |
-| 15 | Gates → [[Level 0]] | They open the padlock with the code. |
-| 24 | [[Level 0]] → Gates | The main visitors return after the split. |
-| 25 | Gates → [[Infirmary]] | Through the dark zone. |
-| 29 | [[Level 0]] → Gates | The Communications visitor is chased through. |
-| 30 | Gates → [[Infirmary]] | The chase continues. |
-| 31 | [[Infirmary]] → Gates | Evacuation, guided by light. |
-| 32 | Gates → [[Level 0]] | Evacuation, guided by light. |
+| [[Step 14\|14]] | [[Infirmary]] → Gates | They use the clock hour from the vault paper as the padlock code (see [[Papers]]). The actor in Level 0 bangs on the gate (this must be an actor). Actors from the dark zone terrorize them. |
+| [[Step 15\|15]] | Gates → [[Level 0]] | They open the padlock with the code. |
+| [[Step 24\|24]] | [[Level 0]] → Gates | The main visitors return after the split. |
+| [[Step 25\|25]] | Gates → [[Infirmary]] | Through the dark zone. |
+| [[Step 29\|29]] | [[Level 0]] → Gates | The Communications visitor is chased through. |
+| [[Step 30\|30]] | Gates → [[Infirmary]] | The chase continues. |
+| [[Step 31\|31]] | [[Infirmary]] → Gates | Evacuation, guided by light. |
+| [[Step 32\|32]] | Gates → [[Level 0]] | Evacuation, guided by light. |
 
 ## Props and items
 | Item | Where in the room | Step | Purpose |

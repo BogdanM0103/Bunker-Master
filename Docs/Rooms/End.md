@@ -25,7 +25,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Steps in this room
 | Step | Move | What happens here |
 |---|---|---|
-| 35 | [[Radio]] → End | Evacuation, guided by light: the visitors escape. |
+| [[Step 35\|35]] | [[Radio]] → End | Evacuation, guided by light: the visitors escape. |
 
 ## Props and items
 | Item | Where in the room | Step | Purpose |
