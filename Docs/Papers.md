@@ -2,7 +2,7 @@
 
 Part of [[Home]] · GDD §6.5 (key items) · related: [[Act I walkthrough]], [[Story handoffs]], [[Roles]]
 
-Papers drive the puzzle chain of Act I: each one tells the [[AI Visitors]] what to do next. Several rooms hide 4 paper pieces that form one whole paper.
+Papers drive the puzzle chain of Act I: each one tells the [[AI Visitors]] what to do next. Several rooms hide 4 paper pieces that form one whole paper. How the visitors look for them: [[AI Visitors#Searching for papers]].
 
 ## The clue chain
 

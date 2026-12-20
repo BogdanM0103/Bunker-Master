@@ -2,7 +2,7 @@
 
 > Formerly ShelterTheGame. Course: **Advanced 3D Game Project**, UPT Game Development Master's.
 > Engine: **Unity (URP)** · Platform: **PC first, mobile later** · Genre: **Reverse-horror management**
-> Version 0.24 · 2026-12-19
+> Version 0.27 · 2026-12-20
 
 ---
 
@@ -167,6 +167,13 @@ The combined progress of the visitors is the sum of each visitor's search skill,
 
 **AI behaviors:** Explore/Search, Pick up clue, Solve (at a puzzle spot), React to scare (scream, flinch, run), Regroup, Hide, Freeze, Move to next stage location, Follow light (guided by light, see 6.8). In the transit-only areas (the two unnamed rooms and the Dark zone, §6.5) visitors only move through; they never search, solve or stop there.
 
+**Searching for papers.** They use this wherever they look for paper pieces (steps 2 and 6).
+- Each visitor wanders around the room on their own, always in a new random direction, with a short look around after each walk.
+- At every stop there is a chance that they go **straight to a hiding place** nobody has taken yet, search it and find the piece. Otherwise they wander on.
+- **The more scared they are, the lower that chance.** It is a calm chance of 40% times the search efficiency (§6.1): calm 40%, nervous 28%, scared 16%, terrified 6%. Fear also makes the search itself slower.
+- Wandering adds nothing to the progress bar; only searching a hiding place does.
+- They stay in the room while they search. The values are in `PaperSearchSettings`.
+
 ### 6.3 Actors (your crew)
 
 Actors are staff dressed up as monsters. You select an actor, choose an action, and tap a target (visitor, spot, or object). Actors move with NavMesh pathfinding through hidden service corridors and the rooms.
@@ -271,11 +278,11 @@ Full detail: `Docs/Attachments/Act I walkthrough.md`, `Docs/Attachments/Act I le
 | Step | Move | What happens | Actor beat |
 |---|---|---|---|
 | 1 | Welcome area → Starting room | The blindfolded visitors walk in single file through the staff door and Corridor into Starting room and line up against the bottom wall. | An actor walks in with them, locks himself in and locks the door between Starting room and Corridor. After a speaker countdown he scares them under a strobe, then slips into the **closet in the top-left corner of Starting room** in the dark and goes back to the GM room. See "Step 1 in detail" below. |
-| 2 | Starting room → First bathroom | Find 4 paper pieces that form one paper. It tells them to pull a lever on the right wall of Starting room, near the bottom-right corner, which unlocks the door from Corridor to Infirmary (3Z), and then to go to First bathroom. | The step 1 actor follows a hidden passage around Welcome area, re-enters the GM room through the staff door, then comes back to the Corridor side of the Starting room door and **bangs on it**. This bang must be done by an actor. A second actor takes the long way from the GM room (End, Radio, Bars, Level 0, Gates, Infirmary, unnamed room south) to Second bathroom, ready for step 3. |
+| 2 | Starting room → First bathroom | Find 4 paper pieces that form one paper. It tells them to pull a lever on the right wall of Starting room, near the bottom-right corner, which unlocks the door from Corridor to Infirmary (3Z), and then to go to First bathroom. | The step 1 actor follows a hidden passage around Welcome area, re-enters the GM room through the staff door. On the GM's order, any free actor goes to the Corridor side of the Starting room door and **bangs on it**. This bang must be done by an actor. A second actor takes the long way from the GM room (End, Radio, Bars, Level 0, Gates, Infirmary, unnamed room south) to Second bathroom, ready for step 3. |
 | 3 | First bathroom → Starting room | The bucket holds the key to the door between Starting room and Corridor. | **Handoff:** when the GM presses the button, the bucket actor in Second bathroom lowers a bucket through the hole in the wall, which usually scares the visitors as they enter First bathroom. Once it is down, he goes back through the unnamed room and Infirmary to the **dark zone**. |
 | 4 | Starting room → Corridor | Open that door with the bucket key. | The bucket actor waits in the dark zone. |
 | 5 | Corridor → Infirmary | The lever pulled at step 2 has unlocked 3Z, so they can walk into Infirmary. | Scripted bangs on the staff door to Welcome area scare them (no actor). When they reach the middle of Infirmary, **any actor who is in the Infirmary when they arrive can push a wheelchair** at them. Other actors come to Infirmary from the GM room, either the back way or through Welcome area and Corridor. Actors in the dark zone can also move into the unnamed room south, watch from there and jump at visitors at will. |
-| 6 | Infirmary → Second bathroom (through the unnamed room) | Another 4 paper pieces form a paper: find meds in Infirmary, place them on the hospital table (center-left) and retreat to 3Z. Then **the GM sounds an alarm** and they can retreat to Second bathroom. | **Constantin**, the zombie general with a shovel, walks from the GM room through Welcome area and Corridor to the dark zone and waits. If he has time, he first **closes the padlock** on the gate to Level 0. Other actors leave the GM room with him once the visitors reach Second bathroom and hide in Starting room. |
+| 6 | Infirmary → Second bathroom (through the unnamed room) | Another 4 paper pieces, searched for as in §6.2, form a paper: find meds in Infirmary, place them on the hospital table (center-left) and retreat to 3Z. Then **the GM sounds an alarm** and they can retreat to Second bathroom. | **Constantin**, the zombie general with a shovel, walks from the GM room through Welcome area and Corridor to the dark zone and waits. If he has time, he first **closes the padlock** on the gate to Level 0. Other actors leave the GM room with him once the visitors reach Second bathroom and hide in Starting room. |
 | 7 | Second bathroom → Infirmary (through the unnamed room) | Find a plastic tag in a bucket (top-left corner) and a paper that sends them back to First bathroom. Light guides them back to Infirmary. | Constantin waits in the dark zone. The other actors hide in Starting room. |
 | 8 | Infirmary → Corridor | | Constantin jumps out of the dark zone with his shovel. The visitors run to Corridor and he chases them. |
 | 9 | Corridor → Starting room | | Constantin chases them into Starting room, where the hidden actors lie in wait. |
@@ -312,15 +319,20 @@ Full detail: `Docs/Attachments/Act I walkthrough.md`, `Docs/Attachments/Act I le
 - **Corridor door:** a single door, about 1.5 m wide.
 - **Closet:** about 1.5 × 1.5 m, in the north-west corner.
 - **Fear drain:** 0.3 per second (tunable), so the scare still slows the start of step 2.
-- The way to Unnamed room (north) is an **open doorway with no door**, so it is never closed. The visitors stay in Starting room until step 2 starts.
+- The way to Unnamed room (north) is an **open doorway with no door**, so it is never closed. The visitors still can't leave through it until they have found all 4 paper pieces (step 2).
 
 **Step 2 in detail (paper pieces and lever).**
 
-- **Searching:** the visitors spread out and each searches alone.
+- **Searching:** the visitors spread out and each searches alone, wandering in random directions until they go for a hiding place (see "Searching for papers", §6.2).
+- **Progress bar:** it fills from what the visitors really do: 15% per paper piece (four pieces), 20% for reading the paper, 20% for the lever. It fills gradually while they work, and fear slows it.
+- **Length:** about 60–90 seconds if the visitors stay calm (tunable in `PaperStageSettings`).
+- **Staying in the room:** until all 4 paper pieces are found, the visitors can only move around in Starting room. The doorway to Unnamed room (north) has no door, so the limit is in their navigation; actors are not affected. Once the last piece is found the way is open, but they still read the paper and pull the lever before they go.
+- **How it is built:** one shared NavMesh, no separate one for this step. The doorway gets its own NavMesh area, `StartingRoomExit` (a NavMesh Modifier Volume), which the visitors' NavMeshAgents leave out of their Area Mask until the last piece is found.
 - **Paper pieces:** hidden inside the analog clock, inside a second closet (not the actor's closet), inside a piece of luggage, and behind a doll tied with a rope to a pillar (between the doll's back and the pillar).
 - **Assembling:** they put the pieces together on the floor, in a lit spot, so they can read the paper. If the GM turns the lights off, they stop reading until the lights are back (5 seconds at most, see §6.6).
-- **Lever:** visible from the start, on the right wall near the bottom-right corner. Pulling it is **required**: the visitors can't finish the stage without it. It works at any time, so pulling it before reading the paper is fine.
-- **Door bang:** the GM orders it. It can be repeated, and each use costs stamina. It is the only scare available in Starting room during step 2.
+- **Lever:** visible from the start, on the right wall near the bottom-right corner. Pulling it is **required**: the visitors can't finish the stage without it. After they read the paper, the visitor nearest the lever pulls it. *Later:* pulling it early, before reading the paper.
+- **End of the step:** the bar is complete once the paper is read and the lever is pulled. Step 3 starts when the first visitor enters First bathroom.
+- **Door bang:** the GM orders it, and any free actor can do it, not only the step 1 actor. It can be repeated, and each use costs stamina. It is the only scare available in Starting room during step 2.
 - **Bucket actor:** the GM sends him to Second bathroom during this step. He is late if he reaches the bucket after the visitors have arrived in First bathroom. He still lowers it, so they get the key, but the scare is weak or fails completely.
 
 **Step 3 in detail (bucket handoff).**
@@ -473,6 +485,7 @@ Assets/
       Act1_Shelter.unity  // the game level (all Act I rooms + GM room)
       Sandbox_AI.unity    // test scene for AI tuning
       Sandbox_Step1.unity // test room for the step 1 opening (not a copy of the real room)
+      Sandbox_Step2.unity // test room for step 2 (paper pieces, lever, door bang)
       Sandbox_StepN.unity // one per step, built and tested before the step goes into Act1_Shelter (§0.1)
     ScriptableObjects/
       Actors/        // ActorDefinition (stats, costume)
@@ -747,3 +760,6 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 | 0.22 | 2026-12-18 | Step 1 plays in the real Starting room with placeholder capsules. |
 | 0.23 | 2026-12-19 | Workflow rule: each step is first built in its own isolated sandbox scene, then implemented in `Act1_Shelter` once it works as intended (§0.1, §9). |
 | 0.24 | 2026-12-19 | Starting room blockout: analog clock, second closet, pillar with the doll, vault and luggage placed. The luggage, by the right wall near the bottom-right corner, replaces the crate as a paper hiding place. The CCTV camera moved to the north end of the west wall. |
+| 0.25 | 2026-12-20 | Step 2: the visitors can only move around in Starting room until all 4 paper pieces are found. Built with a NavMesh area on the doorway, on the one shared NavMesh. |
+| 0.26 | 2026-12-20 | Step 2 decisions: the bar fills from real tasks (15% per piece, 20% reading, 20% lever); it completes after the paper is read and the lever is pulled, and step 3 starts when the first visitor enters First bathroom; random hiding place per visitor; the visitor nearest the lever pulls it; any free actor can bang on the door; about 60–90 seconds when calm. `Sandbox_Step2` added. |
+| 0.27 | 2026-12-20 | New rule wherever visitors search for papers (§6.2): they wander in random directions, and the more scared they are, the lower the chance that they go straight to a hiding place and find the piece. Replaces the fixed random hiding place per visitor from 0.26. |

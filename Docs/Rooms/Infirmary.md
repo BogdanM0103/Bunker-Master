@@ -26,7 +26,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 | Step | Move | What happens here |
 |---|---|---|
 | 5 | [[Corridor]] → Infirmary | They enter through 3Z. Any actor who is here when they arrive can push the wheelchair at them. A clown can be sent here. |
-| 6 | Infirmary → [[Second bathroom]] | 4 paper pieces → meds on the hospital table → retreat to 3Z → **the GM sounds the alarm** → they retreat to Second bathroom. |
+| 6 | Infirmary → [[Second bathroom]] | 4 paper pieces (searched for as in [[AI Visitors#Searching for papers]]) → meds on the hospital table → retreat to 3Z → **the GM sounds the alarm** → they retreat to Second bathroom. |
 | 7 | [[Second bathroom]] → Infirmary | Guided back by light. |
 | 8 | Infirmary → [[Corridor]] | [[Characters#Constantin\|Constantin]] jumps out of the dark zone and chases them. |
 | 13 | [[Corridor]] → Infirmary | On the way to Gates. |

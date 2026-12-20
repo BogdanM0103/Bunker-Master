@@ -34,5 +34,8 @@ namespace BunkerMaster.Visitors
                 default: return 0.15f;
             }
         }
+
+        /// <summary>Chance that a visitor goes straight to a hiding place instead of wandering on.</summary>
+        public static float ClueChance(float fear, float calmChance) => calmChance * SearchEfficiency(fear);
     }
 }

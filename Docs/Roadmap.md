@@ -1,6 +1,6 @@
 # Roadmap
 
-Part of [[Home]] · matches GDD v0.24 §10–§11
+Part of [[Home]] · matches GDD v0.27 §10–§11
 
 Tick items off as you go. Rules and details live in the GDD (`CLAUDE.md`); section numbers are in brackets.
 Every script and object to build, in build order: [[Scripts and Objects]].
@@ -8,7 +8,7 @@ Every script and object to build, in build order: [[Scripts and Objects]].
 **Current position:** finishing Week 3 → next up Week 4 (CCTV).
 
 ## Week 1 – Pre-production
-- [x] GDD written (now v0.24)
+- [x] GDD written (now v0.27)
 - [x] Act I details: [[Act I walkthrough]] steps 1–21 and [[Act I level map]] (§6.5)
 - [x] Floor plan of Act I
 - [x] Decide: visitor count (4) and max active actors (2 of 3 hired)
@@ -47,11 +47,12 @@ Every script and object to build, in build order: [[Scripts and Objects]].
 - [ ] Stage progress bar 0–100% with fill-speed indicator
 - [x] Step 1: automatic opening sequence, playing in `Act1_Shelter` with capsules. Voice clips, models and the hidden passage come later: [[Step 1 scene setup]]
 - [ ] Step 2: 4 paper pieces in Starting room, the lever (3Z)
+- [ ] Step 2: visitors can't leave Starting room until all 4 pieces are found (`StartingRoomExit` NavMesh area on the doorway)
 - [ ] Stage complete → next stage unlocks, bar resets
 - [ ] Game timer 5–10 min, win/lose
 
 ## Week 6 – Visitor AI v1 ([[AI Visitors]], §6.2)
-- [ ] Search behavior
+- [ ] Search behavior (random wandering; fear lowers the chance of going to a hiding place)
 - [ ] Pick up clues
 - [ ] Move between rooms
 - [ ] Role papers ([[Roles]])

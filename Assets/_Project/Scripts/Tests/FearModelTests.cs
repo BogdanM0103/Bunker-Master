@@ -13,6 +13,13 @@ namespace BunkerMaster.Tests
         public void SearchEfficiency_MatchesTheGdd(float fear, float expected) =>
             Assert.AreEqual(expected, FearModel.SearchEfficiency(fear));
 
+        [TestCase(0f, 0.4f)]
+        [TestCase(30f, 0.28f)]
+        [TestCase(60f, 0.16f)]
+        [TestCase(80f, 0.06f)]
+        public void ClueChance_DropsWithFear(float fear, float expected) =>
+            Assert.AreEqual(expected, FearModel.ClueChance(fear, 0.4f), 0.0001f);
+
         [TestCase(24.9f, FearState.Calm)]
         [TestCase(25f, FearState.Nervous)]
         [TestCase(50f, FearState.Scared)]

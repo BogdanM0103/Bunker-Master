@@ -18,12 +18,16 @@ Kinds:
 ## Build order (tick as you go, one feature branch each)
 
 ### 1. Core + stage loop
-- [x] EventBus, IGameEvent, event structs (so far: ScareEvent, StageStarted, CountdownTicked)
-- [ ] GameSettings, GameTimer, GameSession
-- [ ] StageDefinition (+ Step01–Step07 assets), StageChain, StageProgress, StageProgressBar, StageController
+- [x] EventBus, IGameEvent, event structs (so far: ScareEvent, StageStarted, StageCompleted, ClueFound, CountdownTicked)
+- [x] GameSettings, GameTimer, GameSession (timer only; win and lose come later)
+- [x] StageProgress
+- [x] PaperSearch, PaperSearchSettings (any room with paper pieces), StageWork
+- [x] PaperStage, PaperStageSettings (step 2, so far only in `Sandbox_Step2`)
+- [ ] StageDefinition (+ Step01–Step07 assets), StageChain, StageProgressBar, StageController
 - [x] LockedDoor
-- [ ] ClueItem, PuzzleSpot
-- [x] DebugOverlay (step 1 beat, countdown, fear)
+- [x] ClueItem, Lever
+- [ ] PuzzleSpot
+- [x] DebugOverlay (step 1 beat, countdown, fear; step 2 bar, timer, stamina, visitor status)
 - [x] OpeningSequence, OpeningSettings, RoomLights, StrobePattern (step 1)
 
 ### 2. CCTV
@@ -42,15 +46,17 @@ Kinds:
 - [ ] Perception (sight + hearing)
 - [x] FearModel and VisitorFearMeter (one shared meter; every scare counts until Perception exists)
 - [ ] React, Regroup, Hide, Freeze
-- [ ] Fear → fill rate
+- [x] Fear → fill rate (step 2)
 
 ### 5. Actors + input → ⭐ playable prototype (steps 1–7)
-- [ ] Actor, ActorController
+- [x] Actor, StaminaModel (spending only; recovery comes with the GM room)
+- [ ] ActorController
 - [ ] SelectionController, ActorCommand
 - [ ] ClosetJump, Jumpscare
 - [ ] HandoffRequest (step 3 bucket)
 
 ### 6. More actions + stamina
+- [x] DoorBang, DoorBangSettings (step 2)
 - [ ] GrabAbduct, MakeNoise
 - [ ] CrewManager, GMRoom, GMRoomBehavior, IdleActivity
 
@@ -93,11 +99,12 @@ Kinds:
 | `GameSession` | MB | Starts and ends the game, decides win or lose |
 | `StageDefinition` | SO | Step, name, room, base rate, clues needed, puzzle, handoff yes/no |
 | `StageChain` | C# | Active stage, progress 0–1, clue count, waiting for a handoff |
-| `StageProgress` | C# | Fill math: `baseRate × searchEfficiency × skill` |
+| `StageProgress` | C# | One stage's bar, made of tasks that are each worth a share. Tested. |
 | `StageController` | MB | Runs the StageChain each frame and publishes stage events |
 | `StageProgressBar` | MB | The active stage's bar value and fill rate, using StageProgress math; the HUD reads it |
 | `ClueItem` | MB, `IInteractable` | Paper pieces, plastic tag |
-| `PuzzleSpot` | MB, `IInteractable` | Lever, hospital table, ☆ chest, ☆ vault |
+| `Lever` | MB | The step 2 lever; pulling it once is final |
+| `PuzzleSpot` | MB, `IInteractable` | Hospital table, ☆ chest, ☆ vault |
 | `KeyItem` | MB | Corridor door key (from the bucket) |
 | `LockedDoor` | MB | Opens on a given stage or key. Toggles its NavMeshObstacle. |
 | `RoomDefinition` | SO | Room name, camera spots, hiding spots, corridor entrances |
@@ -115,7 +122,13 @@ Kinds:
 | `LightCues` | MB | Per-stage light script: lights off at step 1, the light path back to Infirmary at step 7 |
 | `OpeningSequence` | MB | Step 1, start to finish. Setup: [[Step 1 scene setup]] |
 | `OpeningSettings` | SO | Step 1 timing, scare strength, reduced flashing |
-| `RoomLights` | MB | One room's lights: on, off, strobe |
+| `PaperStage` | MB | Step 2, start to finish: search, read, lever, leave |
+| `PaperStageSettings` | SO | Step 2 work times and bar shares |
+| `PaperSearch` | MB | How visitors search a room for paper pieces: random wandering, fear lowers the chance of going to a hiding place. Reused at step 6 |
+| `PaperSearchSettings` | SO | Chance when calm, search time, wander distance, look time |
+| `StageWork` | static C# | Works on one task of the bar; fear makes it slower |
+| `StepStarter` | MB | Sandbox scenes only: starts one step directly, with some fear left over |
+| `RoomLights` | MB | One room's lights: on, off, strobe, cut by the GM for 5 seconds |
 | `FlickerLight` | MB | Ambient flicker. A one-off script, no event needed. |
 | `AlarmSiren` | MB | Step 6 alarm: sound + red light |
 
@@ -221,6 +234,7 @@ Kinds:
   - NavMeshSurface
 - `Sandbox_StepN`: one isolated scene per step. Each step is built and tested here first, then implemented in `Act1_Shelter` once it works as intended (GDD §0.1).
 - `Sandbox_Step1`: a made-up room for watching and tuning step 1.
+- `Sandbox_Step2`: a simple Starting room, Corridor and First bathroom for watching and tuning step 2. Temporary keys: B bangs on the door, L cuts the lights.
 - `Sandbox_AI`: one room, 4 visitors, 1 actor, the debug overlay.
 
 ## 11. Tests (`BunkerMaster.Tests`, EditMode)

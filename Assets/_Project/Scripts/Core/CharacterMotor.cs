@@ -34,6 +34,41 @@ namespace BunkerMaster.Core
         public void Face(Quaternion rotation) =>
             transform.rotation = Quaternion.Euler(0f, rotation.eulerAngles.y, 0f);
 
+        /// <summary>Opens or closes a named NavMesh area for this character only.</summary>
+        public void SetAreaAllowed(string areaName, bool allowed)
+        {
+            int area = NavMesh.GetAreaFromName(areaName);
+            if (area < 0)
+            {
+                Debug.LogWarning($"There is no NavMesh area called {areaName}. Check Window > AI > Navigation.", this);
+                return;
+            }
+
+            if (allowed) _agent.areaMask |= 1 << area;
+            else _agent.areaMask &= ~(1 << area);
+        }
+
+        /// <summary>
+        /// A spot in a random direction that can be reached in a straight line.
+        /// Stops at walls, props and any area closed to this character.
+        /// </summary>
+        public Vector3 RandomPointAround(float minDistance, float maxDistance)
+        {
+            const int tries = 10;
+            Vector3 start = transform.position;
+            Vector3 point = start;
+
+            for (int i = 0; i < tries; i++)
+            {
+                Vector3 direction = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f) * Vector3.forward;
+                Vector3 target = start + direction * Random.Range(minDistance, maxDistance);
+                point = NavMesh.Raycast(start, target, out NavMeshHit hit, _agent.areaMask) ? hit.position : target;
+                if (Vector3.Distance(start, point) >= minDistance) break;
+            }
+
+            return point;
+        }
+
         private void MoveTo(Vector3 destination, float speed)
         {
             if (!_agent.isOnNavMesh)

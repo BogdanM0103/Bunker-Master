@@ -170,23 +170,8 @@ namespace BunkerMaster.Story
             yield return new WaitForSeconds(0.2f);
         }
 
-        private IEnumerator WaitForArrival(CharacterMotor character, Transform spot)
-        {
-            float deadline = Time.time + _settings.WalkTimeout;
-            yield return null;
-            while (!character.HasArrived && Time.time < deadline) yield return null;
-
-            // HasArrived is also true at the end of a blocked path, so check the real distance.
-            Vector3 offset = character.transform.position - spot.position;
-            offset.y = 0f;
-            if (offset.magnitude > 1f)
-            {
-                Debug.LogWarning($"{character.name} could not reach {spot.name}, so it was moved there. Check the NavMesh.", spot);
-                character.Teleport(spot.position);
-            }
-
-            character.Face(spot.rotation);
-        }
+        private IEnumerator WaitForArrival(CharacterMotor character, Transform spot) =>
+            CharacterWalk.WaitForArrival(character, spot, _settings.WalkTimeout);
 
         private void Log(string message)
         {

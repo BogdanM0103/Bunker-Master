@@ -26,7 +26,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 | Step | Move | What happens here |
 |---|---|---|
 | 1 | [[Welcome area]] → Starting room | The automatic opening sequence: blindfolded entry, speaker countdown, strobe scare, exit through the closet. See below. |
-| 2 | Starting room → [[First bathroom]] | The visitors find the 4 paper pieces and pull the lever, which unlocks 3Z. An actor bangs on this room's door from the Corridor side (this must be an actor). |
+| 2 | Starting room → [[First bathroom]] | The visitors find the 4 paper pieces and pull the lever, which unlocks 3Z. Any free actor bangs on this room's door from the Corridor side (this must be an actor). |
 | 3 | [[First bathroom]] → Starting room | They return with the bucket key. |
 | 4 | Starting room → [[Corridor]] | They open the door to Corridor with the key. |
 | 9 | [[Corridor]] → Starting room | [[Characters#Constantin\|Constantin]] chases them in. Hidden actors lie in wait. |
@@ -54,14 +54,19 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 - **Corridor door:** a single door, about 1.5 m wide.
 - **Closet:** about 1.5 × 1.5 m, in the north-west corner.
 - **Fear drain:** 0.3 per second (tunable), so the scare still slows the start of step 2.
-- The way to Unnamed room (north) is an **open doorway with no door**, so it is never closed. The visitors stay in Starting room until step 2 starts.
+- The way to Unnamed room (north) is an **open doorway with no door**, so it is never closed. The visitors still can't leave through it until they have found all 4 paper pieces (step 2).
 
 ## Step 2 in detail
-- **Searching:** the visitors spread out and each searches alone.
+- **Searching:** the visitors spread out and each searches alone, wandering in random directions until they go for a hiding place (see [[AI Visitors#Searching for papers]]).
+- **Progress bar:** it fills from what the visitors really do: 15% per paper piece (four pieces), 20% for reading the paper, 20% for the lever. It fills gradually while they work, and fear slows it.
+- **Length:** about 60–90 seconds if the visitors stay calm (tunable in `PaperStageSettings`).
+- **Staying in the room:** until all 4 paper pieces are found, the visitors can only move around in Starting room. The doorway to Unnamed room (north) has no door, so the limit is in their navigation; actors are not affected. Once the last piece is found the way is open, but they still read the paper and pull the lever before they go.
+- **How it is built:** one shared NavMesh, no separate one for this step. The doorway gets its own NavMesh area, `StartingRoomExit` (a NavMesh Modifier Volume), which the visitors' NavMeshAgents leave out of their Area Mask until the last piece is found.
 - **Paper pieces:** hidden inside the analog clock, inside a second closet (not the actor's closet), inside a piece of luggage, and behind a doll tied with a rope to a pillar (between the doll's back and the pillar).
 - **Assembling:** they put the pieces together on the floor, in a lit spot, so they can read the paper. If the GM turns the lights off, they stop reading until the lights are back (5 seconds at most, see [[Lights]]).
-- **Lever:** visible from the start, on the right wall near the bottom-right corner. Pulling it is **required**: the visitors can't finish the stage without it. It works at any time, so pulling it before reading the paper is fine.
-- **Door bang:** the GM orders it. It can be repeated, and each use costs stamina. It is the only scare available in Starting room during step 2.
+- **Lever:** visible from the start, on the right wall near the bottom-right corner. Pulling it is **required**: the visitors can't finish the stage without it. After they read the paper, the visitor nearest the lever pulls it. *Later:* pulling it early, before reading the paper.
+- **End of the step:** the bar is complete once the paper is read and the lever is pulled. Step 3 starts when the first visitor enters First bathroom.
+- **Door bang:** the GM orders it, and any free actor can do it, not only the step 1 actor. It can be repeated, and each use costs stamina. It is the only scare available in Starting room during step 2.
 - **Bucket actor:** the GM sends him to Second bathroom during this step. He is late if he reaches the bucket after the visitors have arrived in First bathroom. He still lowers it, so they get the key, but the scare is weak or fails completely.
 
 ## Props and items
