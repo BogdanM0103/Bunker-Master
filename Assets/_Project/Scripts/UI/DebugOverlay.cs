@@ -16,6 +16,7 @@ namespace BunkerMaster.UI
         [SerializeField] private OpeningSequence _opening;
         [SerializeField] private PaperStage _paperStage;
         [SerializeField] private BucketStage _bucketStage;
+        [SerializeField] private MoveOnStage _moveStage;
         [SerializeField] private DoorBang _doorBang;
         [SerializeField] private BucketHandoff _bucket;
         [SerializeField] private ActorDispatch _dispatch;
@@ -69,6 +70,7 @@ namespace BunkerMaster.UI
 
             if (_step == 2 && _paperStage != null) DrawVisitorStatuses(_paperStage);
             else if (_step == 3 && _bucketStage != null) DrawVisitorStatuses(_bucketStage);
+            else if (_moveStage != null && _step == _moveStage.Step) DrawVisitorStatuses(_moveStage);
         }
 
         private void DrawCurrentStep()
@@ -78,6 +80,7 @@ namespace BunkerMaster.UI
             else if (_step == 1 && _opening != null) GUILayout.Label($"Step 1: {_opening.Beat}");
             else if (_step == 2 && _paperStage != null) DrawPaperStage();
             else if (_step == 3 && _bucketStage != null) DrawBucketStage();
+            else if (_moveStage != null && _step == _moveStage.Step) GUILayout.Label($"Step {_step}: {_moveStage.Description}");
             else GUILayout.Label($"Step {_step}: not in this scene yet");
         }
 
@@ -129,7 +132,7 @@ namespace BunkerMaster.UI
                 GUILayout.Label($"K: lower the bucket{NotNow(_bucket.CanLower)}");
             }
 
-            GUILayout.Label(_cameras != null ? "L: cut the lights · C: next camera" : "L: cut the lights");
+            GUILayout.Label(_cameras != null ? "L: cut the lights on screen · C: next camera" : "L: cut the lights");
         }
 
         private static string NotNow(bool isPossible) => isPossible ? "" : " (not now)";

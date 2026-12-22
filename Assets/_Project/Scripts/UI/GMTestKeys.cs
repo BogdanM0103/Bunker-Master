@@ -9,7 +9,7 @@ namespace BunkerMaster.UI
     /// <summary>
     /// Temporary GM controls until the real buttons exist. B: bang on the door. N: send the bucket actor.
     /// K: lower the bucket.
-    /// D: send an actor to the Dark zone. I: send an actor to the Infirmary. L: cut the lights. C: next camera.
+    /// D: send an actor to the Dark zone. I: send an actor to the Infirmary. L: cut the lights of the room on screen. C: next camera.
     /// </summary>
     public class GMTestKeys : MonoBehaviour
     {
@@ -17,8 +17,9 @@ namespace BunkerMaster.UI
         [SerializeField] private DoorBang _doorBang;
         [SerializeField] private BucketHandoff _bucket;
         [SerializeField] private ActorDispatch _dispatch;
-        [SerializeField] private RoomLights _lights;
+        [SerializeField, Tooltip("The lights L cuts when there is no CameraSwitcher, or no lights for the camera on screen")] private RoomLights _lights;
         [SerializeField] private CameraSwitcher _cameras;
+        [SerializeField, Tooltip("The lights of the room each camera shows, in the same order as the cameras")] private RoomLights[] _lightsByCamera;
 
         private void Update()
         {
@@ -30,8 +31,16 @@ namespace BunkerMaster.UI
             if (_bucket != null && keys.kKey.wasPressedThisFrame) _bucket.Lower();
             if (_dispatch != null && keys.dKey.wasPressedThisFrame) _dispatch.Send(_dispatch.DarkZone);
             if (_dispatch != null && keys.iKey.wasPressedThisFrame) _dispatch.Send(_dispatch.Infirmary);
-            if (_lights != null && keys.lKey.wasPressedThisFrame) _lights.Cut();
+            if (keys.lKey.wasPressedThisFrame) CutLightsOnScreen();
             if (_cameras != null && keys.cKey.wasPressedThisFrame) _cameras.ShowNext();
+        }
+
+        /// <summary>Cuts the lights of the room on the camera the GM is watching. They come back on by themselves.</summary>
+        public void CutLightsOnScreen()
+        {
+            RoomLights onScreen = _cameras != null && _cameras.Index < _lightsByCamera.Length ? _lightsByCamera[_cameras.Index] : null;
+            RoomLights target = onScreen != null ? onScreen : _lights;
+            if (target != null) target.Cut();
         }
     }
 }

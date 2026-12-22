@@ -58,13 +58,13 @@ The automatic opening: the blindfolded visitors are led in, a speaker counts dow
 - **Leads to:** [[Step 02]], which starts by itself.
 
 ## Numbers
-| What | Value | Where to change it |
-|---|---|---|
-| Countdown | from 5, one number per second | `OpeningSettings` |
-| Strobe | 3.5 s, Reduce Flashing on | `OpeningSettings` |
-| Fear from the scare | 30 | `OpeningSettings` |
-| Time in the hidden passage | 12 s | `OpeningSettings` |
-| Fear drain | 0.3 per second, after a 3 s delay | `VisitorFearMeter` on `_Managers` |
+| What                       | Value                                                                                               | Where to change it                |
+| -------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------- |
+| Countdown                  | from 5, one number per second                                                                       | `OpeningSettings`                 |
+| Strobe                     | 4 s, white, hard on/off 2 times a second (Reduce Flashing off; ticking it gives slow fades instead) | `OpeningSettings`                 |
+| Fear from the scare        | 30                                                                                                  | `OpeningSettings`                 |
+| Time in the hidden passage | 12 s                                                                                                | `OpeningSettings`                 |
+| Fear drain                 | 0.3 per second, after a 3 s delay                                                                   | `VisitorFearMeter` on `_Managers` |
 
 ## In Unity
 - **Scenes:** `Sandbox_Step1` and `Act1_Shelter`, with capsules.

@@ -37,5 +37,12 @@ namespace BunkerMaster.Visitors
 
         /// <summary>Chance that a visitor goes straight to a hiding place instead of wandering on.</summary>
         public static float ClueChance(float fear, float calmChance) => calmChance * SearchEfficiency(fear);
+
+        /// <summary>
+        /// Chance per second that a visitor fumbles and drops what they are working with,
+        /// such as a key: 0 when calm, the given chance when terrified.
+        /// </summary>
+        public static float FumbleChance(float fear, float terrifiedChance) =>
+            terrifiedChance * (1f - SearchEfficiency(fear)) / (1f - SearchEfficiency(Max));
     }
 }

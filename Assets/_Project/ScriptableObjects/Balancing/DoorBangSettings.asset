@@ -18,3 +18,5 @@ MonoBehaviour:
   _knockInterval: 0.35
   _shake: 0.05
   _walkTimeout: 30
+  _caughtFear: 5
+  _caughtDistance: 2.5

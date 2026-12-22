@@ -6,6 +6,7 @@ namespace BunkerMaster.Story
         WaitingForBucket,
         TakingKey,
         Returning,
+        Unlocking,
         Finished
     }
 }

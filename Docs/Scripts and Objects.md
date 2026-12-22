@@ -24,6 +24,7 @@ Kinds:
 - [x] PaperSearch, PaperSearchSettings (any room with paper pieces), StageWork
 - [x] PaperStage, PaperStageSettings (step 2, in `Sandbox_Step2` and `Act1_Shelter`)
 - [x] BucketStage, BucketStageSettings, BucketChain, KeyItem (step 3, in `Sandbox_Step3` and `Act1_Shelter`)
+- [x] MoveOnStage (step 4, in `Sandbox_Step4` and `Act1_Shelter`)
 - [ ] StageDefinition (+ Step01–Step07 assets), StageChain, StageProgressBar, StageController
 - [x] LockedDoor
 - [x] ClueItem, Lever
@@ -131,12 +132,13 @@ Kinds:
 | `PaperStageSettings` | SO | Step 2 work times and bar shares |
 | `PaperSearch` | MB | How visitors search a room for paper pieces: random wandering, fear lowers the chance of going to a hiding place. Reused at step 6 |
 | `PaperSearchSettings` | SO | Chance when calm, search time, wander distance, look time |
-| `BucketStage` | MB | Step 3, the visitors: wait for the bucket, take the key, bring it to the Corridor door |
+| `BucketStage` | MB | Step 3, the visitors: wait for the bucket, take the key, bring it to the Corridor door, unlock it (scared visitors can drop the key) |
+| `MoveOnStage` | MB | A step where the visitors only walk somewhere, such as step 4 |
 | `BucketStageSettings` | SO | Step 3 work time and bar shares |
 | `IVisitorStatuses` | interface | A step that can tell the overlay what each visitor is doing |
 | `StageWork` | static C# | Works on one task of the bar; fear makes it slower |
 | `StepStarter` | MB | Sandbox scenes only: starts one step directly, with some fear left over |
-| `RoomLights` | MB | One room's lights: on, off, strobe, cut by the GM for 5 seconds |
+| `RoomLights` | MB | One room's lights: on, off, strobe, cut by the GM for 5 seconds. In `Act1_Shelter`: Starting room, First bathroom and Corridor |
 | `FlickerLight` | MB | Ambient flicker. A one-off script, no event needed. |
 | `AlarmSiren` | MB | Step 6 alarm: sound + red light |
 
@@ -249,6 +251,7 @@ Kinds:
 - `Sandbox_Step1`: a made-up room for watching and tuning step 1.
 - `Sandbox_Step2`: a simple Starting room, Corridor and First bathroom for watching and tuning step 2. Seen through `Cam_StartingRoom_01`, in the same place as in `Act1_Shelter`; `Cam_Overhead` (switched off) shows the whole scene from above. Temporary keys: B bangs on the door, L cuts the lights.
 - `Sandbox_Step3`: the rooms from Starting room to the dark zone, for watching and tuning step 3. Cameras: First bathroom, overhead, Starting room. Temporary keys: N sends the bucket actor, K lowers the bucket, C changes the camera, L cuts the lights.
+- `Sandbox_Step4`: the same rooms plus Corridor, for the unlocking and step 4. Cameras: Starting room, Corridor, First bathroom, overhead. The same keys, and B bangs on the door.
 - `Sandbox_AI`: one room, 4 visitors, 1 actor, the debug overlay.
 
 ## 11. Tests (`BunkerMaster.Tests`, EditMode)

@@ -2,7 +2,7 @@
 
 > Formerly ShelterTheGame. Course: **Advanced 3D Game Project**, UPT Game Development Master's.
 > Engine: **Unity (URP)** · Platform: **PC first, mobile later** · Genre: **Reverse-horror management**
-> Version 0.31 · 2026-12-20
+> Version 0.33 · 2026-12-22
 
 ---
 
@@ -288,7 +288,7 @@ Full detail: `Docs/Attachments/Act I walkthrough.md`, `Docs/Attachments/Act I le
 | 1 | Welcome area → Starting room | The blindfolded visitors walk in single file through the staff door and Corridor into Starting room and line up against the bottom wall. | An actor walks in with them, locks himself in and locks the door between Starting room and Corridor. After a speaker countdown he scares them under a strobe, then slips into the **closet in the top-left corner of Starting room** in the dark and goes back to the GM room. See "Step 1 in detail" below. |
 | 2 | Starting room → First bathroom | Find 4 paper pieces that form one paper. It tells them to pull a lever on the right wall of Starting room, near the bottom-right corner, which unlocks the door from Corridor to Infirmary (3Z), and then to go to First bathroom. | The step 1 actor follows a hidden passage around Welcome area and re-enters the GM room through the staff door. On the GM's order, any free actor goes to the Corridor side of the Starting room door and **bangs on it**. This bang must be done by an actor. A second actor goes from the GM room to Second bathroom, ready for step 3, for now by the short way (Welcome area, Corridor, Infirmary, unnamed room south). The GM can send him ahead to wait (see "Sending actors ahead", §6.3). |
 | 3 | First bathroom → Starting room | The bucket holds the key to the door between Starting room and Corridor. | **Handoff:** when the GM presses the button, the bucket actor in Second bathroom lowers a bucket through the hole in the wall, which usually scares the visitors as they enter First bathroom. Once it is down, he goes back through the unnamed room and Infirmary to the **dark zone**. |
-| 4 | Starting room → Corridor | Open that door with the bucket key. | The bucket actor waits in the dark zone. |
+| 4 | Starting room → Corridor | The door is unlocked with the bucket key at the end of step 3 and stays open. The visitors walk together through the lit Corridor to the 3Z door. No progress bar of its own. | The bucket actor waits in the dark zone. An actor still at the door when it opens is caught: a small scare, and he goes back to the GM room. |
 | 5 | Corridor → Infirmary | The lever pulled at step 2 has unlocked 3Z, so they can walk into Infirmary. | Scripted bangs on the staff door to Welcome area scare them (no actor). When they reach the middle of Infirmary, **any actor who is in the Infirmary when they arrive can push a wheelchair** at them. Other actors come to Infirmary from the GM room, either the back way or through Welcome area and Corridor. Actors in the dark zone can also move into the unnamed room south, watch from there and jump at visitors at will. |
 | 6 | Infirmary → Second bathroom (through the unnamed room) | Another 4 paper pieces, searched for as in §6.2, form a paper: find meds in Infirmary, place them on the hospital table (center-left) and retreat to 3Z. Then **the GM sounds an alarm** and they can retreat to Second bathroom. | **Constantin**, the zombie general with a shovel, walks from the GM room through Welcome area and Corridor to the dark zone and waits. If he has time, he first **closes the padlock** on the gate to Level 0. Other actors leave the GM room with him once the visitors reach Second bathroom and hide in Starting room. |
 | 7 | Second bathroom → Infirmary (through the unnamed room) | Find a plastic tag in a bucket (top-left corner) and a paper that sends them back to First bathroom. Light guides them back to Infirmary. | Constantin waits in the dark zone. The other actors hide in Starting room. |
@@ -340,7 +340,7 @@ Full detail: `Docs/Attachments/Act I walkthrough.md`, `Docs/Attachments/Act I le
 - **Assembling:** they put the pieces together on the floor, in a lit spot, so they can read the paper. If the GM turns the lights off, they stop reading until the lights are back (5 seconds at most, see §6.6).
 - **Lever:** visible from the start, on the right wall near the bottom-right corner. Pulling it is **required**: the visitors can't finish the stage without it. After they read the paper, the visitor nearest the lever pulls it. *Later:* pulling it early, before reading the paper.
 - **End of the step:** the bar is complete once the paper is read and the lever is pulled. Step 3 starts when the first visitor enters First bathroom.
-- **Door bang:** the GM orders it, and any free actor can do it, not only the step 1 actor. It can be repeated, and each use costs stamina. It is the only scare available in Starting room during step 2.
+- **Door bang:** the GM orders it, and any free actor can do it, not only the step 1 actor. It can be repeated, and each use costs stamina. It is the only scare available in Starting room during step 2. It can still be ordered during step 3, until the Corridor door is unlocked.
 - **Bucket actor:** the GM sends him to Second bathroom during this step, from the GM room or from where he was sent ahead to wait (§6.3). He is late if he reaches the bucket after the visitors have arrived in First bathroom. He still lowers it, so they get the key, but the scare is weak or fails completely.
 
 **Step 3 in detail (bucket handoff).**
@@ -350,7 +350,8 @@ Full detail: `Docs/Attachments/Act I walkthrough.md`, `Docs/Attachments/Act I le
 - **The scare:** the bucket comes crashing down on its chain as if a ghost moved it. The visitors never see the actor.
 - **Fallback:** if the GM does not send an actor or never presses the button, the bucket comes down by itself after about 30 seconds (tunable), with no scare.
 - **The key:** one visitor takes it from the bucket and they go back to the door in Starting room.
-- **Progress bar:** it fills when the key is taken and brought back to the door.
+- **Unlocking:** the visitor with the key unlocks the door (about 4 seconds when calm). The more scared they are, the slower it goes and the more often they drop the key; calm visitors never drop it. It pauses while the GM has the Starting room lights cut.
+- **Progress bar:** it fills when the key is taken, brought back to the door and used to unlock it. The step ends when the door opens.
 - **Other scares:** none in First bathroom during this step for now.
 
 **Door beats.** The bangs on the staff door to Welcome area (step 5) play by themselves; they need no actor and use no active slot. The bangs on the Starting room door (step 2) and on the gate to Level 0 (step 14) **must be done by an actor**.
@@ -495,6 +496,7 @@ Assets/
       Sandbox_Step1.unity // test room for the step 1 opening (not a copy of the real room)
       Sandbox_Step2.unity // test room for step 2 (paper pieces, lever, door bang)
       Sandbox_Step3.unity // test rooms for step 3 (bucket handoff)
+      Sandbox_Step4.unity // the step 3 rooms plus Corridor, for the unlocking and step 4
       Sandbox_StepN.unity // one per step, built and tested before the step goes into Act1_Shelter (§0.1)
     ScriptableObjects/
       Actors/        // ActorDefinition (stats, costume)
@@ -725,11 +727,6 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 - Analog clock (step 11): what does setting it unlock on the way to Gates?
 - Evacuation alarm (step 31): who sounds it, the GM (as at step 6) or a script?
 - Placing the evacuation order (after step 20): does it use an active actor slot?
-- Step 4: is it its own stage, or part of step 3 (the bar completes when the door opens)?
-- Step 4: is unlocking the door instant, or slower when the visitors are scared?
-- Step 4: can the GM still order the door bang while they unlock the door, and what happens if they catch the actor in Corridor?
-- Step 4: do the visitors leave together, and does the door stay open afterwards?
-- Step 4: is Corridor lit or dark when they walk in?
 - GM lights: is there a cooldown before the GM can turn the same light off again?
 - Step 7: is the bucket that holds the plastic tag the Second bathroom end of the step 3 chain, or a separate bucket?
 - Step 10: does the 5-second light limit also apply to the light cut that lets Constantin slip away?
@@ -776,3 +773,5 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 | 0.29 | 2026-12-20 | Vault: every step from 1 to 35 has its own note in `Docs/Steps/`, all in the same format. The step 1–3 details moved there from the room notes. No design changes. |
 | 0.30 | 2026-12-20 | Step 3 plays in `Sandbox_Step3` with placeholder capsules. The fear numbers, the choice of actor and the bar shares are assumptions, listed in `Docs/Steps/Step 03.md`. |
 | 0.31 | 2026-12-20 | Actors can be sent ahead to wait: to the Dark zone from the start of the game, to the Infirmary at any time after step 1 (§6.3). For now the bucket actor takes the short way through Corridor. Step 3 plays in `Act1_Shelter`, right after step 2, with a second actor in the GM room. |
+| 0.32 | 2026-12-20 | First bathroom gets a ceiling light in the corner next to its CCTV camera. The GM can cut it like any other light (§6.6). |
+| 0.33 | 2026-12-22 | Step 4 decided and built: it is only the walk to the 3Z door, with no bar of its own. Unlocking the door is the end of step 3, and scared visitors can drop the key. The door stays open, and an actor caught at it gives a small scare. Corridor gets a CCTV camera, and the GM can cut its light. |

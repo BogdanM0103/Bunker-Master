@@ -18,7 +18,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Basics
 - **Description:** a bathroom with no walk-through door to [[Second bathroom]]. A hole in the shared wall lets two buckets on a chain pass items across.
 - **Opens to:** [[Unnamed room (north)]]; [[Second bathroom]] only through the bucket hole, which visitors can't walk through.
-- **Lighting:** the GM cuts the lights here at step 10. Lights on at step 26.
+- **Lighting:** one ceiling light in the corner next to the CCTV camera (`Light_FirstBathroom`). The GM can cut it at any time; it comes back on after 5 seconds. The GM cuts the lights here at step 10. Lights on at step 26.
 - **Size / shape:** not measured yet.
 - **Visitors allowed:** yes.
 
@@ -46,7 +46,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## GM controls
 - **Room controls and scenario buttons:** the bucket handoff (step 3).
 - **Lights:** the light cut at step 10 (see [[Lights]]).
-- **CCTV cameras:** not placed yet.
+- **CCTV cameras:** `Cam_FirstBathroom`, in the corner next to the ceiling light.
 
 ## Real venue notes (to fill in)
 - Typical real-life time spent here:

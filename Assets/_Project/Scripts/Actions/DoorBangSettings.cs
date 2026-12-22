@@ -13,6 +13,12 @@ namespace BunkerMaster.Actions
         [SerializeField, Min(0f), Tooltip("How far the door jumps with each knock, in metres")] private float _shake = 0.05f;
         [SerializeField, Min(1f), Tooltip("If the actor takes longer than this to reach the door, move him there")] private float _walkTimeout = 30f;
 
+        [Header("Caught at the door")]
+        [SerializeField, Range(0f, 100f), Tooltip("Fear points when the visitors open the door and find an actor there")] private float _caughtFear = 5f;
+        [SerializeField, Min(0f), Tooltip("How close to the door counts as being caught, in metres")] private float _caughtDistance = 2.5f;
+
+        public float CaughtFear => _caughtFear;
+        public float CaughtDistance => _caughtDistance;
         public float Fear => _fear;
         public float StaminaCost => _staminaCost;
         public int Knocks => _knocks;

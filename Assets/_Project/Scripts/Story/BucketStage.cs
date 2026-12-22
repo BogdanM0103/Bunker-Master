@@ -10,7 +10,8 @@ using UnityEngine;
 namespace BunkerMaster.Story
 {
     /// <summary>
-    /// Step 3, the visitors' side: they wait for the bucket, one takes the key, and they bring it to the Corridor door.
+    /// Step 3, the visitors' side: they wait for the bucket, one takes the key, they bring it to the Corridor door and unlock it.
+    /// Scared visitors can fumble and drop the key. The door stays open, and step 4 is the walk through it.
     /// Starts on StageStarted(3) and ends by publishing StageStarted(4). The actor's side is BucketHandoff.
     /// </summary>
     public class BucketStage : MonoBehaviour, IVisitorStatuses
@@ -18,6 +19,7 @@ namespace BunkerMaster.Story
         private const int Step = 3;
         private const int TakeKeyTask = 0;
         private const int BringBackTask = 1;
+        private const int UnlockTask = 2;
 
         [SerializeField] private BucketStageSettings _settings;
         [SerializeField] private VisitorFearMeter _fearMeter;
@@ -27,6 +29,8 @@ namespace BunkerMaster.Story
         [SerializeField] private CharacterMotor[] _visitors;
         [SerializeField] private BucketChain _bucket;
         [SerializeField] private KeyItem _key;
+        [SerializeField, Tooltip("The door to Corridor, unlocked and opened at the end")] private LockedDoor _corridorDoor;
+        [SerializeField, Tooltip("Starting room lights. Unlocking pauses while the GM has cut them")] private RoomLights _doorRoomLights;
 
         [Header("Markers (the blue arrow is where the character faces)")]
         [SerializeField, Tooltip("In First bathroom, one per visitor")] private Transform[] _bathroomSpots;
@@ -55,15 +59,16 @@ namespace BunkerMaster.Story
         private IEnumerator Run()
         {
             _statuses = new string[_visitors.Length];
-            _progress = new StageProgress(_settings.TakeKeyShare, _settings.BringBackShare);
+            _progress = new StageProgress(_settings.TakeKeyShare, _settings.BringBackShare, _settings.UnlockShare);
 
             yield return WaitForBucket();
             yield return TakeKey();
             yield return BringKeyBack();
+            yield return Unlock();
 
             Beat = BucketStageBeat.Finished;
             SetAllStatuses("");
-            Log("The key is at the Corridor door: step 3 is complete");
+            Log("The Corridor door is open: step 3 is complete");
             EventBus.Publish(new StageCompleted(Step));
             EventBus.Publish(new StageStarted(Step + 1));
         }
@@ -114,6 +119,43 @@ namespace BunkerMaster.Story
             yield return Walk(carrier, _doorSpots[0]);
             StopCoroutine(progress);
             _progress.Work(BringBackTask, 1f);
+        }
+
+        private IEnumerator Unlock()
+        {
+            Beat = BucketStageBeat.Unlocking;
+            SetAllStatuses("Wait");
+            CharacterMotor carrier = _key.Carrier;
+            int index = Array.IndexOf(_visitors, carrier);
+            Log($"{carrier.name} unlocks the Corridor door");
+
+            while (!_progress.IsDone(UnlockTask))
+            {
+                bool canSee = _doorRoomLights == null || _doorRoomLights.IsOn;
+                _statuses[index] = canSee ? "Unlock" : "Unlock (dark)";
+                if (canSee)
+                {
+                    float fear = _fearMeter.Value;
+                    _progress.Work(UnlockTask, Time.deltaTime * FearModel.SearchEfficiency(fear) / _settings.UnlockSeconds);
+                    float fumble = FearModel.FumbleChance(fear, _settings.FumbleChanceWhenTerrified) * Time.deltaTime;
+                    if (!_progress.IsDone(UnlockTask) && UnityEngine.Random.value < fumble) yield return FumbleKey(carrier, index);
+                }
+
+                yield return null;
+            }
+
+            if (_corridorDoor == null) yield break;
+            _corridorDoor.Unlock();
+            _corridorDoor.TryOpen();
+        }
+
+        private IEnumerator FumbleKey(CharacterMotor carrier, int index)
+        {
+            Log($"{carrier.name} fumbles and drops the key");
+            _key.Drop(carrier.transform.position + carrier.transform.forward * 0.35f);
+            _statuses[index] = "Dropped key";
+            yield return new WaitForSeconds(_settings.PickUpSeconds / FearModel.SearchEfficiency(_fearMeter.Value));
+            _key.GiveTo(carrier);
         }
 
         /// <summary>Fills the bar by how much of the way back is done.</summary>
