@@ -10,6 +10,7 @@ namespace BunkerMaster.Cameras
         private int _index;
 
         public Camera Current => _cameras[_index];
+        public int Index => _index;
 
         private void Awake() => Show(0);
 

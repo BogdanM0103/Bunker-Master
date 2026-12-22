@@ -20,6 +20,13 @@ namespace BunkerMaster.Tests
         public void ClueChance_DropsWithFear(float fear, float expected) =>
             Assert.AreEqual(expected, FearModel.ClueChance(fear, 0.4f), 0.0001f);
 
+        [TestCase(0f, 0f)]
+        [TestCase(30f, 0.0706f)]
+        [TestCase(60f, 0.1412f)]
+        [TestCase(80f, 0.2f)]
+        public void FumbleChance_IsZeroWhenCalmAndGrowsWithFear(float fear, float expected) =>
+            Assert.AreEqual(expected, FearModel.FumbleChance(fear, 0.2f), 0.001f);
+
         [TestCase(24.9f, FearState.Calm)]
         [TestCase(25f, FearState.Nervous)]
         [TestCase(50f, FearState.Scared)]

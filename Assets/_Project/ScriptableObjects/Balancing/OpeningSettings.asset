@@ -17,9 +17,9 @@ MonoBehaviour:
   _countdownFrom: 5
   _countdownInterval: 1
   _strobeDuration: 3.5
-  _flashesPerSecond: 8
+  _flashesPerSecond: 2
   _scareStrength: 30
-  _reduceFlashing: 1
+  _reduceFlashing: 0
   _softFadesPerSecond: 1
   _passageDuration: 12
   _walkTimeout: 20

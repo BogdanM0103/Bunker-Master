@@ -26,7 +26,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 | Step | Move | What happens here |
 |---|---|---|
 | [[Step 01\|1]] | [[Welcome area]] → [[Starting room]] | The blindfolded visitors are led through. |
-| [[Step 04\|4]] | [[Starting room]] → Corridor | They come out with the bucket key. |
+| [[Step 04\|4]] | [[Starting room]] → Corridor | They come out through the unlocked door and walk to the 3Z door. |
 | [[Step 05\|5]] | Corridor → [[Infirmary]] | Scripted bangs on the staff door to Welcome area (no actor). They go through 3Z, which the lever unlocked at step 2. |
 | [[Step 08\|8]] | [[Infirmary]] → Corridor | [[Characters#Constantin\|Constantin]] chases them in. |
 | [[Step 09\|9]] | Corridor → [[Starting room]] | The chase continues. |
@@ -38,7 +38,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 | Item | Where in the room | Step | Purpose |
 |---|---|---|---|
 | Staff door to Welcome area | North | 1, 5 | Used at step 1, then closed. Scripted bangs at step 5. |
-| Door to Starting room | West | 1–4 | Locked; the actor bangs on it from this side at step 2; opened with the bucket key at step 4 |
+| Door to Starting room | West | 1–4 | Locked; the actor bangs on it from this side at step 2; unlocked with the bucket key at the end of step 3, then stays open |
 | 3Z door | To the Infirmary | 2, 5, 6 | Unlocked by the lever at step 2; visitors "retreat to 3Z" at step 6 |
 
 ## Actors and scares
@@ -48,8 +48,8 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 
 ## GM controls
 - **Room controls and scenario buttons:** none yet.
-- **Lights:** any light can be switched by the GM (see [[Lights]]).
-- **CCTV cameras:** not placed yet.
+- **Lights:** `Light_Corridor_01`. The GM can cut it (see [[Lights]]).
+- **CCTV cameras:** `Cam_Corridor`, in the north-east corner.
 
 ## Real venue notes (to fill in)
 - Typical real-life time spent here:
@@ -57,4 +57,4 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 - Anything too complex to build, and a simpler version:
 
 ## Open questions
-- Step 4 has several open questions: see [[Step 04]].
+- None for now.

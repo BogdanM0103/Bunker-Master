@@ -5,6 +5,10 @@ Part of [[Home]] · GDD §6.6, §6.8 · related: [[Visitor fear meter]], [[Chara
 ## GM light controls
 The GM can turn **any light** in the bunker on or off at any time, from an in-game light panel or a button. The exact UI is not decided. Lights are not a room control, so they are always available.
 
+**Built so far** (`Act1_Shelter`): Starting room, First bathroom and Corridor each have their own lights (`RoomLights`). Until the light panel exists, the temporary key **L** cuts the lights of the room on the camera the GM is watching, for 5 seconds.
+
+**Look:** the room lights are weak, warm orange spot lights (about 2700 K) on the ceiling, pointing down. They light pools on the floor and leave the corners dark. The step 1 strobe stays white.
+
 A light the GM turns off comes back on by itself after **5 seconds** (tunable) if the GM has not turned it on already. While the lights are off, the visitors can't read a paper (step 2).
 
 ## Scripted light cues

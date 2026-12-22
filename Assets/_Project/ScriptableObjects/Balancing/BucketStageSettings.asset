@@ -13,6 +13,10 @@ MonoBehaviour:
   m_Name: BucketStageSettings
   m_EditorClassIdentifier: BunkerMaster.Runtime::BunkerMaster.Story.BucketStageSettings
   _takeKeySeconds: 4
-  _takeKeyShare: 50
-  _bringBackShare: 50
+  _unlockSeconds: 4
+  _fumbleChanceWhenTerrified: 0.2
+  _pickUpSeconds: 1.5
+  _takeKeyShare: 40
+  _bringBackShare: 30
+  _unlockShare: 30
   _walkTimeout: 30
