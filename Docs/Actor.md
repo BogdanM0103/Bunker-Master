@@ -40,7 +40,7 @@ The game runs faster than the real escape room, so the GM can send actors ahead 
 
 ## Scenario actions (Infirmary)
 - **Send Clown:** either of the two clowns (see [[Characters]]) walks to the Infirmary and waits in the dark until ordered. Orders: a repeatable basic scare (weighted pick of jump scare, shoe steal, or trip and fall) and one-shot buttons. If he waits too long with no orders, he walks back. If the visitors finish before he arrives, he turns back without acting.
-- **Wheelchair push (one-shot):** any actor who is in the Infirmary when the visitors arrive can push it (step 5).
+- **Wheelchair push (one-shot):** any actor already waiting in the [[Dark zone]] can push it into the Infirmary at the visitors (step 5).
 
 ## Stamina and rotation
 - Every action drains stamina, and bigger actions cost more. A tired actor is slower and scares less.

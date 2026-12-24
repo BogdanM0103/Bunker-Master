@@ -31,7 +31,7 @@ Every script and object to build, in build order: [[Scripts and Objects]].
 - [x] Hierarchy: one root per area (the 16 areas, ServiceCorridors, [[GM room]]). Tunnel and ServiceCorridors are still empty
 - [ ] Fix blockout gaps: bucket hole between the bathrooms, where Bars stops, the Tunnel east of Screw
 - [ ] Markers per area: ClueSpots, PuzzleSpot, CameraSpots, HidingSpots, CorridorEntrances
-- [ ] Prop markers: lever, vault, closet (top-left), analog clock (north wall, between the closet and the Corridor door), second closet (right wall), luggage (right wall, near the bottom-right corner) and pillar with the doll in Starting room; bucket (First bathroom); tag bucket (Second bathroom); hospital table, wheelchair and desk (Infirmary); panel (Screw)
+- [ ] Prop markers: lever, vault, closet (top-left), analog clock (north wall, between the closet and the Corridor door), second closet (right wall), luggage (right wall, near the bottom-right corner) and pillar with the doll in Starting room; bucket (First bathroom); tag bucket (Second bathroom); hospital table and desk (Infirmary); wheelchair (Dark zone); panel (Screw)
 - [x] Starting room: 4 clue spots for the paper pieces
 - [x] Bake NavMesh; check rooms and the GM room are reachable (all except the Tunnel and the service corridors, which are not built yet)
 
@@ -74,11 +74,11 @@ Every script and object to build, in build order: [[Scripts and Objects]].
 - [ ] Jumpscare approach
 - [ ] Grab & abduct
 - [ ] Make noises (including the actor bangs on the Starting room door, step 2)
-- [ ] Scripted staff door bangs (step 5, no actor)
+- [x] Scripted staff door bangs (step 5, no actor), playing in `Act1_Shelter` with capsules
 - [ ] Off-mesh links for closets and doors
 - [x] Bucket handoff, step 3: GM button, weak scare if late, comes down by itself if the GM does nothing ([[Story handoffs]])
 - [ ] Scenario buttons: Send Clown lifecycle (waiting, basic scare with shoe steal, one-shot actions, idle timeout, exhaustion, re-send after full stamina)
-- [ ] Wheelchair push (any actor in the Infirmary)
+- [x] Wheelchair push (any actor waiting in the Dark zone), playing in `Act1_Shelter` with capsules
 - [ ] GM alarm button (step 6)
 - [ ] GM light controls ([[Lights]]; panel or button, to be decided), lights back on after 5 seconds
 - [ ] Constantin in steps 6–7 (padlock, waits in the dark zone)

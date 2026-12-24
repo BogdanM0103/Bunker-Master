@@ -17,7 +17,7 @@ In the MVP (steps 1–7) he only closes the padlock and waits.
 One demonic, one blind in one eye. Either can be sent to the Infirmary with **Send Clown** (see [[Actor#Scenario actions (Infirmary)]]).
 
 ## The hooded figure
-A shadowy figure with a hood and a white mask with no expression. He can push the wheelchair at step 5 if he is in the Infirmary. His other appearances are not decided.
+A shadowy figure with a hood and a white mask with no expression. He can push the wheelchair at step 5 if he is waiting in the dark zone. His other appearances are not decided.
 
 ## Removed for now
 - **The Widow** (step 11 in the old walkthrough).

@@ -37,7 +37,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Props and items
 | Item | Where in the room | Step | Purpose |
 |---|---|---|---|
-| Staff door to Welcome area | North | 1, 5 | Used at step 1, then closed. Scripted bangs at step 5. |
+| Staff door to Welcome area | North | 1, 5 | Used at step 1. For now it stays open until step 5, then it shuts and the scripted bangs start. |
 | Door to Starting room | West | 1–4 | Locked; the actor bangs on it from this side at step 2; unlocked with the bucket key at the end of step 3, then stays open |
 | 3Z door | To the Infirmary | 2, 5, 6 | Unlocked by the lever at step 2; visitors "retreat to 3Z" at step 6 |
 

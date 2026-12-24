@@ -18,13 +18,14 @@ Kinds:
 ## Build order (tick as you go, one feature branch each)
 
 ### 1. Core + stage loop
-- [x] EventBus, IGameEvent, event structs (so far: ScareEvent, StageStarted, StageCompleted, ClueFound, CountdownTicked)
+- [x] EventBus, IGameEvent, event structs (so far: ScareEvent, StageStarted, StageCompleted, ClueFound, CountdownTicked, VisitorsReachedMiddle)
 - [x] GameSettings, GameTimer, GameSession (timer only; win and lose come later)
 - [x] StageProgress
 - [x] PaperSearch, PaperSearchSettings (any room with paper pieces), StageWork
 - [x] PaperStage, PaperStageSettings (step 2, in `Sandbox_Step2` and `Act1_Shelter`)
 - [x] BucketStage, BucketStageSettings, BucketChain, KeyItem (step 3, in `Sandbox_Step3` and `Act1_Shelter`)
 - [x] MoveOnStage (step 4, in `Sandbox_Step4` and `Act1_Shelter`)
+- [x] InfirmaryStage, InfirmaryStageSettings, Wheelchair (step 5)
 - [ ] StageDefinition (+ Step01–Step07 assets), StageChain, StageProgressBar, StageController
 - [x] LockedDoor
 - [x] ClueItem, Lever
@@ -62,6 +63,7 @@ Kinds:
 
 ### 6. More actions + stamina
 - [x] DoorBang, DoorBangSettings (step 2)
+- [x] WheelchairPush, WheelchairPushSettings (step 5)
 - [ ] GrabAbduct, MakeNoise
 - [ ] CrewManager, GMRoom, GMRoomBehavior, IdleActivity
 
@@ -90,7 +92,7 @@ Kinds:
 | `SceneLoader` | C# | Boot → MainMenu → Act1_Shelter |
 
 **Events (structs):**
-- Game flow: `GameStarted`, `GameEnded`, `StageStarted`, `StageCompleted`.
+- Game flow: `GameStarted`, `GameEnded`, `StageStarted`, `StageCompleted`, `VisitorsReachedMiddle` (step 5: the wheelchair can be pushed from now on).
 - Clues and story: `ClueFound`, `HandoffRequested`, `HandoffDelivered`.
 - Scares: `ScareEvent`, `NoiseEvent`, `VisitorFearChanged`.
 - Actors: `ActorExhausted`, `ActorReturned`.
@@ -112,6 +114,7 @@ Kinds:
 | `PuzzleSpot` | MB, `IInteractable` | Hospital table, ☆ chest, ☆ vault |
 | `KeyItem` | MB | Corridor door key (from the bucket) |
 | `BucketChain` | MB | The two buckets on one chain: one goes down, the other goes up |
+| `Wheelchair` | MB | Step 5: pushed once, rolls to a marker and stops |
 | `LockedDoor` | MB | Opens on a given stage or key. Toggles its NavMeshObstacle. |
 | `RoomDefinition` | SO | Room name, camera spots, hiding spots, corridor entrances |
 | `RoomController` | MB | One per room. Holds its spots and tells whether a visitor is inside. |
@@ -134,6 +137,8 @@ Kinds:
 | `PaperSearchSettings` | SO | Chance when calm, search time, wander distance, look time |
 | `BucketStage` | MB | Step 3, the visitors: wait for the bucket, take the key, bring it to the Corridor door, unlock it (scared visitors can drop the key) |
 | `MoveOnStage` | MB | A step where the visitors only walk somewhere, such as step 4 |
+| `InfirmaryStage` | MB | Step 5, the visitors: scripted bangs on the staff door, they run to the middle of the Infirmary and stop there for a moment |
+| `InfirmaryStageSettings` | SO | Step 5 bangs, their fear, and how long the visitors stand in the middle |
 | `BucketStageSettings` | SO | Step 3 work time and bar shares |
 | `IVisitorStatuses` | interface | A step that can tell the overlay what each visitor is doing |
 | `StageWork` | static C# | Works on one task of the bar; fear makes it slower |
@@ -165,12 +170,14 @@ Kinds:
 |---|---|---|
 | `ActorDefinition` | SO | Name, max stamina, recovery, speed, costume |
 | `ActorState` | C# | Current stamina, cooldowns, on shift or on break |
-| `Actor` | MB, `IStaminaUser` | Owns its ActorState and NavMeshAgent |
+| `Actor` | MB, `IStaminaUser` | Owns its ActorState and NavMeshAgent. Start Post: where he is already waiting when the scene starts (optional) |
 | `ActorCrew` | static C# | Picks the nearest free actor for an order |
 | `ActorDispatch` | MB | The GM sends actors to wait in the Dark zone or the Infirmary. They stay free for other orders |
 | `ActorPost` | MB | A room where actors can wait: its name, from which step, and one spot per actor |
 | `BucketHandoff` | MB | Step 3, the actor: sent by the GM, lowers the bucket on order, then goes to the dark zone. Drops the bucket by itself if nobody does |
 | `BucketHandoffSettings` | SO | Crash fear on time and late, time until it drops by itself |
+| `WheelchairPush` | MB | Step 5, the actor: on the GM's order, an actor already waiting in the dark zone pushes the wheelchair at the visitors, once |
+| `WheelchairPushSettings` | SO | Push fear, stamina cost and rolling speed |
 | `ActorController` | MB | StateMachine with states `IdleState`, `MovingState`, `HidingState`, `PerformingState`, `ExhaustedState`, `OnBreakState` |
 | `ActorCommand`, `HandoffCommand` | C# | One GM order |
 | `CrewManager` | MB | Hired crew, active cap (2 → 3 → 4), who is in the bunker and who is on break |
@@ -252,6 +259,7 @@ Kinds:
 - `Sandbox_Step2`: a simple Starting room, Corridor and First bathroom for watching and tuning step 2. Seen through `Cam_StartingRoom_01`, in the same place as in `Act1_Shelter`; `Cam_Overhead` (switched off) shows the whole scene from above. Temporary keys: B bangs on the door, L cuts the lights.
 - `Sandbox_Step3`: the rooms from Starting room to the dark zone, for watching and tuning step 3. Cameras: First bathroom, overhead, Starting room. Temporary keys: N sends the bucket actor, K lowers the bucket, C changes the camera, L cuts the lights.
 - `Sandbox_Step4`: the same rooms plus Corridor, for the unlocking and step 4. Cameras: Starting room, Corridor, First bathroom, overhead. The same keys, and B bangs on the door.
+- `Sandbox_Step5`: the same rooms, for the staff door bangs and the wheelchair. Cameras: Corridor, Infirmary, overhead, Starting room. One actor, already waiting in the dark zone. Keys: W pushes the wheelchair, I and D send him elsewhere and back.
 - `Sandbox_AI`: one room, 4 visitors, 1 actor, the debug overlay.
 
 ## 11. Tests (`BunkerMaster.Tests`, EditMode)

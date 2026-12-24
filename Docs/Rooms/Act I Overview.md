@@ -26,7 +26,7 @@ Connections are also drawn in [[Act I level map]].
 - **Steps 22–35 (on hold, not designed yet):** the visitors split, the Communications visitor is chased back (see [[Roles]]), then the evacuation is guided by light (see [[Lights]]) to End.
 
 ## Scenario buttons and room controls
-- **Infirmary:** "Send Clown" (either clown, see [[Characters]]); he waits in the dark until ordered. Once he is there: basic scare (repeatable). Any actor in the Infirmary when the visitors arrive can push the wheelchair (one-shot). See [[Actor]].
+- **Infirmary:** "Send Clown" (either clown, see [[Characters]]); he waits in the dark until ordered. Once he is there: basic scare (repeatable). Any actor already waiting in the [[Dark zone]] can push the wheelchair in (one-shot). See [[Actor]].
 - **Staff door to Welcome area (step 5):** scripted bangs, no actor.
 - **Starting room door (step 2) and gate to Level 0 (step 14):** bangs done by an actor.
 - **Lights:** any light, at any time (see [[Lights]]).

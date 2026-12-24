@@ -2,7 +2,7 @@
 
 > Formerly ShelterTheGame. Course: **Advanced 3D Game Project**, UPT Game Development Master's.
 > Engine: **Unity (URP)** · Platform: **PC first, mobile later** · Genre: **Reverse-horror management**
-> Version 0.33 · 2026-12-22
+> Version 0.34 · 2026-12-24
 
 ---
 
@@ -213,7 +213,7 @@ Each action has a **stamina cost**, a **cooldown**, and works best under certain
 2. **Waiting.** In the Infirmary the clown stays in the dark and does nothing. He doesn't interact with the visitors until the GM gives an order.
 3. **Orders.** On arrival, the action buttons that need the clown in the Infirmary appear. Two kinds:
    - **Basic scare (repeatable):** a random pick from a weighted table: a jump scare (fear spike on the visitors), a shoe steal (the StealShoes effect, chance-based and not required for progress), or a trip and fall (a mistake, no fear applied). Each use costs stamina and triggers the cooldown.
-   - **One-shot actions:** an order that happens once, after which its button disappears for good. The wheelchair push is a one-shot open to any actor in the Infirmary, not only the clown (see step 5).
+   - **One-shot actions:** an order that happens once, after which its button disappears for good. The wheelchair push at step 5 is also a one-shot, but it belongs to an actor waiting in the dark zone.
 4. **Idle timeout.** If the clown waits too long with no order, he walks back to the GM room. He can't be sent to the Infirmary again until he is back in the GM room and his stamina is full.
 5. **Exhaustion.** Each basic scare costs stamina. When stamina hits 0, the clown finishes the action he is doing, then walks back to the GM room on his own (§6.4). Like the idle timeout, he can't be sent out again until his stamina is full. One-shot actions still count as actions, so a one-shot that empties his stamina also ends his shift.
 6. **Rushed visit.** If the visitors finish the room before the clown has arrived, he turns back to the GM room without acting. This is a deliberate penalty: the GM sent the actor too late, and the walk back disrupts the GM's next orders.
@@ -289,7 +289,7 @@ Full detail: `Docs/Attachments/Act I walkthrough.md`, `Docs/Attachments/Act I le
 | 2 | Starting room → First bathroom | Find 4 paper pieces that form one paper. It tells them to pull a lever on the right wall of Starting room, near the bottom-right corner, which unlocks the door from Corridor to Infirmary (3Z), and then to go to First bathroom. | The step 1 actor follows a hidden passage around Welcome area and re-enters the GM room through the staff door. On the GM's order, any free actor goes to the Corridor side of the Starting room door and **bangs on it**. This bang must be done by an actor. A second actor goes from the GM room to Second bathroom, ready for step 3, for now by the short way (Welcome area, Corridor, Infirmary, unnamed room south). The GM can send him ahead to wait (see "Sending actors ahead", §6.3). |
 | 3 | First bathroom → Starting room | The bucket holds the key to the door between Starting room and Corridor. | **Handoff:** when the GM presses the button, the bucket actor in Second bathroom lowers a bucket through the hole in the wall, which usually scares the visitors as they enter First bathroom. Once it is down, he goes back through the unnamed room and Infirmary to the **dark zone**. |
 | 4 | Starting room → Corridor | The door is unlocked with the bucket key at the end of step 3 and stays open. The visitors walk together through the lit Corridor to the 3Z door. No progress bar of its own. | The bucket actor waits in the dark zone. An actor still at the door when it opens is caught: a small scare, and he goes back to the GM room. |
-| 5 | Corridor → Infirmary | The lever pulled at step 2 has unlocked 3Z, so they can walk into Infirmary. | Scripted bangs on the staff door to Welcome area scare them (no actor). When they reach the middle of Infirmary, **any actor who is in the Infirmary when they arrive can push a wheelchair** at them. Other actors come to Infirmary from the GM room, either the back way or through Welcome area and Corridor. Actors in the dark zone can also move into the unnamed room south, watch from there and jump at visitors at will. |
+| 5 | Corridor → Infirmary | The lever pulled at step 2 has unlocked 3Z, so they can walk into Infirmary. | Scripted bangs on the staff door to Welcome area scare them (no actor). When they reach the middle of Infirmary, **any actor who is already waiting in the dark zone can push a wheelchair** out of the dark at them. Other actors come to Infirmary from the GM room, either the back way or through Welcome area and Corridor. Actors in the dark zone can also move into the unnamed room south, watch from there and jump at visitors at will. |
 | 6 | Infirmary → Second bathroom (through the unnamed room) | Another 4 paper pieces, searched for as in §6.2, form a paper: find meds in Infirmary, place them on the hospital table (center-left) and retreat to 3Z. Then **the GM sounds an alarm** and they can retreat to Second bathroom. | **Constantin**, the zombie general with a shovel, walks from the GM room through Welcome area and Corridor to the dark zone and waits. If he has time, he first **closes the padlock** on the gate to Level 0. Other actors leave the GM room with him once the visitors reach Second bathroom and hide in Starting room. |
 | 7 | Second bathroom → Infirmary (through the unnamed room) | Find a plastic tag in a bucket (top-left corner) and a paper that sends them back to First bathroom. Light guides them back to Infirmary. | Constantin waits in the dark zone. The other actors hide in Starting room. |
 | 8 | Infirmary → Corridor | | Constantin jumps out of the dark zone with his shovel. The visitors run to Corridor and he chases them. |
@@ -373,7 +373,7 @@ Full detail: `Docs/Attachments/Act I walkthrough.md`, `Docs/Attachments/Act I le
 | Corridor door key | Bucket | 3 to 4 | Opens the door from Starting room to Corridor |
 | Paper pieces (4) | Infirmary | 6 | Form the paper about the meds and the retreat to 3Z |
 | Meds and hospital table | Infirmary (table center-left) | 6 | Placing the meds leads to the GM's alarm |
-| Wheelchair | Infirmary (middle) | 5 | Pushed at the visitors by any actor who is in the Infirmary when they arrive |
+| Wheelchair | Dark zone | 5 | Pushed out of the dark into the Infirmary, at the visitors, by any actor already waiting in the dark zone |
 | Plastic tag | Second bathroom bucket (top-left corner) | 7 | Traded in the Tunnel at step 18 |
 | Paper | Second bathroom | 7 | Holds the information for the chest lock |
 | Chest | First bathroom | 10 | Holds the vault key |
@@ -497,6 +497,7 @@ Assets/
       Sandbox_Step2.unity // test room for step 2 (paper pieces, lever, door bang)
       Sandbox_Step3.unity // test rooms for step 3 (bucket handoff)
       Sandbox_Step4.unity // the step 3 rooms plus Corridor, for the unlocking and step 4
+      Sandbox_Step5.unity // the same rooms, for the staff door bangs and the wheelchair
       Sandbox_StepN.unity // one per step, built and tested before the step goes into Act1_Shelter (§0.1)
     ScriptableObjects/
       Actors/        // ActorDefinition (stats, costume)
@@ -775,3 +776,4 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 | 0.31 | 2026-12-20 | Actors can be sent ahead to wait: to the Dark zone from the start of the game, to the Infirmary at any time after step 1 (§6.3). For now the bucket actor takes the short way through Corridor. Step 3 plays in `Act1_Shelter`, right after step 2, with a second actor in the GM room. |
 | 0.32 | 2026-12-20 | First bathroom gets a ceiling light in the corner next to its CCTV camera. The GM can cut it like any other light (§6.6). |
 | 0.33 | 2026-12-22 | Step 4 decided and built: it is only the walk to the 3Z door, with no bar of its own. Unlocking the door is the end of step 3, and scared visitors can drop the key. The door stays open, and an actor caught at it gives a small scare. Corridor gets a CCTV camera, and the GM can cut its light. |
+| 0.34 | 2026-12-24 | The step 5 wheelchair stands in the dark zone, and an actor already waiting there pushes it into the Infirmary at the visitors. Replaces the push by an actor in the Infirmary (0.8). Step 5 plays in `Sandbox_Step5` and in `Act1_Shelter`, right after step 4, without the clown. The Infirmary gets a ceiling light and a CCTV camera. The step 5 numbers are assumptions, listed in `Docs/Steps/Step 05.md`. |

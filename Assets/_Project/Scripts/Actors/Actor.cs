@@ -8,6 +8,7 @@ namespace BunkerMaster.Actors
     public class Actor : MonoBehaviour
     {
         [SerializeField, Min(1f)] private float _maxStamina = 100f;
+        [SerializeField, Tooltip("Set this if he starts the scene already waiting somewhere. Place him there too")] private ActorPost _startPost;
 
         private bool _isBusy;
 
@@ -32,6 +33,7 @@ namespace BunkerMaster.Actors
         {
             Motor = GetComponent<CharacterMotor>();
             Stamina = new StaminaModel(_maxStamina);
+            Post = _startPost;
         }
     }
 }

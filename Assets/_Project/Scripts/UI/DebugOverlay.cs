@@ -17,8 +17,10 @@ namespace BunkerMaster.UI
         [SerializeField] private PaperStage _paperStage;
         [SerializeField] private BucketStage _bucketStage;
         [SerializeField] private MoveOnStage _moveStage;
+        [SerializeField] private InfirmaryStage _infirmaryStage;
         [SerializeField] private DoorBang _doorBang;
         [SerializeField] private BucketHandoff _bucket;
+        [SerializeField] private WheelchairPush _wheelchair;
         [SerializeField] private ActorDispatch _dispatch;
         [SerializeField] private GameSession _session;
         [SerializeField] private CameraSwitcher _cameras;
@@ -71,6 +73,7 @@ namespace BunkerMaster.UI
             if (_step == 2 && _paperStage != null) DrawVisitorStatuses(_paperStage);
             else if (_step == 3 && _bucketStage != null) DrawVisitorStatuses(_bucketStage);
             else if (_moveStage != null && _step == _moveStage.Step) DrawVisitorStatuses(_moveStage);
+            else if (_step == 5 && _infirmaryStage != null) DrawVisitorStatuses(_infirmaryStage);
         }
 
         private void DrawCurrentStep()
@@ -81,6 +84,7 @@ namespace BunkerMaster.UI
             else if (_step == 2 && _paperStage != null) DrawPaperStage();
             else if (_step == 3 && _bucketStage != null) DrawBucketStage();
             else if (_moveStage != null && _step == _moveStage.Step) GUILayout.Label($"Step {_step}: {_moveStage.Description}");
+            else if (_step == 5 && _infirmaryStage != null) GUILayout.Label($"Step 5: {_infirmaryStage.Beat}");
             else GUILayout.Label($"Step {_step}: not in this scene yet");
         }
 
@@ -104,7 +108,7 @@ namespace BunkerMaster.UI
 
         private void DrawActors()
         {
-            Actor[] actors = _doorBang != null ? _doorBang.Actors : _bucket != null ? _bucket.Actors : null;
+            Actor[] actors = _doorBang != null ? _doorBang.Actors : _bucket != null ? _bucket.Actors : _wheelchair != null ? _wheelchair.Actors : null;
             if (actors == null) return;
             foreach (Actor actor in actors)
                 GUILayout.Label($"{actor.name}: stamina {actor.Stamina.Value:0}{StatusOf(actor)}");
@@ -132,7 +136,16 @@ namespace BunkerMaster.UI
                 GUILayout.Label($"K: lower the bucket{NotNow(_bucket.CanLower)}");
             }
 
+            if (_wheelchair != null) GUILayout.Label($"W: push the wheelchair{WheelchairStatus()}");
+
             GUILayout.Label(_cameras != null ? "L: cut the lights on screen · C: next camera" : "L: cut the lights");
+        }
+
+        private string WheelchairStatus()
+        {
+            if (_wheelchair.HasBeenOrdered) return " (done)";
+            if (!_wheelchair.CanOrder) return " (not now)";
+            return _infirmaryStage != null ? $" · {Mathf.CeilToInt(_infirmaryStage.MiddleSecondsLeft)} s left" : "";
         }
 
         private static string NotNow(bool isPossible) => isPossible ? "" : " (not now)";

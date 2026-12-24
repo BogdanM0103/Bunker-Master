@@ -7,7 +7,7 @@ lighting: unlit
 mvp: true
 steps: [14, 25, 30, 31]
 connects: ["[[Infirmary]]", "[[Gates]]"]
-props: []
+props: [wheelchair]
 characters: [Constantin]
 status: basic
 ---
@@ -33,13 +33,14 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Props and items
 | Item | Where in the room | Step | Purpose |
 |---|---|---|---|
-| none known | | | |
+| Wheelchair | Facing the [[Infirmary]] | 5 | An actor waiting here pushes it into the Infirmary, at the visitors |
 
 ## Actors and scares
 - **Hiding spots:** the whole zone. Actors wait here to pounce on visitors in the [[Infirmary]].
 - **Actor beats here:**
   - From step 1: the GM can send an actor here to wait ([[Actor#Sending actors ahead]]).
   - Steps 3–5: the bucket actor waits here. Actors can also move into [[Unnamed room (south)]] to watch and jump.
+  - Step 5: an actor already waiting here pushes the wheelchair into the Infirmary.
   - Steps 6–7: [[Characters#Constantin\|Constantin]] waits here with his shovel.
   - Step 8: Constantin jumps out.
   - Step 14: the gate actor circles back here, and other actors terrorize the visitors at Gates.
@@ -47,7 +48,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 - **Actor routes through here:** the Tunnel actor (steps 16 and 20).
 
 ## GM controls
-- **Room controls and scenario buttons:** none yet.
+- **Room controls and scenario buttons:** the wheelchair push (step 5, one-shot).
 - **Lights:** unlit by design; any light can be switched by the GM (see [[Lights]]).
 - **CCTV cameras:** not placed yet.
 

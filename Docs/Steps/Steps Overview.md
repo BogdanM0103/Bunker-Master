@@ -15,7 +15,7 @@ Act I has 35 steps, and each step has its own note in the same format (see `Temp
 | [[Step 02]] | [[Starting room]] → [[First bathroom]] | The visitors search Starting room for 4 paper pieces, read the paper they form, pull the lever and leave for First bathroom. | built |
 | [[Step 03]] | [[First bathroom]] → [[Starting room]] | A bucket crashes down through the hole in the wall. It holds the key to the door between Starting room and Corridor. | built |
 | [[Step 04]] | [[Starting room]] → [[Corridor]] | The door is unlocked, and the visitors walk through Corridor to the 3Z door. | built |
-| [[Step 05]] | [[Corridor]] → [[Infirmary]] | Bangs on the staff door drive the visitors through 3Z into the Infirmary, where an actor can push a wheelchair at them. | outline |
+| [[Step 05]] | [[Corridor]] → [[Infirmary]] | Bangs on the staff door drive the visitors through 3Z into the Infirmary, where an actor in the dark zone can push a wheelchair at them. | built |
 | [[Step 06]] | [[Infirmary]] → [[Second bathroom]] | A second set of 4 paper pieces leads to the meds puzzle. Then the GM sounds an alarm and the visitors retreat to Second bathroom. | outline |
 | [[Step 07]] | [[Second bathroom]] → [[Infirmary]] | The visitors find the plastic tag and the chest paper, and light guides them back to the Infirmary. | outline |
 
