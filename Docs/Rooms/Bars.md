@@ -44,7 +44,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Actors and scares
 - **Hiding spots:** behind the barred door, on the [[Radio]] side.
 - **Actor beats here:** the barred-door actor's pounce and paper (step 16); the Tunnel actor's zombie walk (step 20).
-- **Actor routes through here:** the back way from the [[GM room]] through [[End]] and [[Radio]] (steps 2 and 12); the Tunnel actor (step 16); the gate actor circling back (step 14).
+- **Actor routes through here:** the back way for actors sent to wait in the [[Dark zone]] or the [[Infirmary]] ([[Actor#Sending actors ahead]]); the back way from the [[GM room]] through [[End]] and [[Radio]] (steps 2 and 12); the Tunnel actor (step 16); the gate actor circling back (step 14).
 
 ## GM controls
 - **Room controls and scenario buttons:** the barred-door handoff (step 16).

@@ -35,7 +35,7 @@ The visitors never come here. Every actor starts and ends their trips here.
 | Break area | In the room | all | Actors recover stamina (soda, cigarette, phone), visible from the GM's camera |
 
 ## Actors and scares
-- **Actor routes out:** the front way (through [[Welcome area]] into [[Corridor]]) or the back way (through [[End]], [[Radio]] and [[Bars]]).
+- **Actor routes out:** the front way (through [[Welcome area]] into [[Corridor]]) or the back way (through [[End]], [[Radio]] and [[Bars]]). Actors sent to wait in the [[Dark zone]] or the [[Infirmary]] take the back way.
 - **Active cap:** 2 actors out at once, from a crew of 3 hired. The rest rest here. See [[Actor]].
 - **Constantin** fetches his ice axe here during step 10 (see [[Characters]]).
 

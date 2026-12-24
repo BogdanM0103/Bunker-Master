@@ -69,7 +69,7 @@ Every script and object to build, in build order: [[Scripts and Objects]].
 - [ ] Full game of steps 1–7 with 1 actor and 2 actions, placeholder art
 
 ## Week 9 – Actor actions ([[Actor]], [[Characters]], §6.3)
-- [x] Sending actors ahead to the Dark zone and the Infirmary ([[Actor#Sending actors ahead]])
+- [x] Sending actors ahead to the Dark zone and the Infirmary, the back way through End, Radio, Bars, Level 0 and Gates ([[Actor#Sending actors ahead]])
 - [ ] Closet jump-out
 - [ ] Jumpscare approach
 - [ ] Grab & abduct

@@ -44,7 +44,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Actors and scares
 - **Hiding spots:** none known.
 - **Actor beats here:** the actor's bang on the Starting room door (step 2); Constantin's chase (steps 8–9).
-- **Actor routes through here:** the front way from the [[GM room]] through [[Welcome area]] to the [[Infirmary]] and the [[Dark zone]] (Constantin at step 6, the actors at step 14, the Tunnel actor at step 16).
+- **Actor routes through here:** the bucket actor (step 2), if he starts from the GM room; actors sent to wait never come this way ([[Actor#Sending actors ahead]]); the front way from the [[GM room]] through [[Welcome area]] to the [[Infirmary]] and the [[Dark zone]] (Constantin at step 6, the actors at step 14, the Tunnel actor at step 16).
 
 ## GM controls
 - **Room controls and scenario buttons:** none yet.

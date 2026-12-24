@@ -35,7 +35,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Actors and scares
 - **Hiding spots:** none known.
 - **Actor beats here:** none.
-- **Actor routes through here:** the back way from the [[GM room]] to [[Radio]] and [[Bars]] (steps 2, 12, 14, 16 and 17).
+- **Actor routes through here:** the back way for actors sent to wait in the [[Dark zone]] or the [[Infirmary]] ([[Actor#Sending actors ahead]]); the back way from the [[GM room]] to [[Radio]] and [[Bars]] (steps 2, 12, 14, 16 and 17).
 
 ## GM controls
 - **Room controls and scenario buttons:** none.

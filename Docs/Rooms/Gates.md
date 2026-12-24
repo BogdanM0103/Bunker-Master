@@ -43,7 +43,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Actors and scares
 - **Hiding spots:** the [[Dark zone]] behind the visitors.
 - **Actor beats here:** Constantin closes the padlock at step 6 if he has time; the gate bang from the Level 0 side at step 14; actors terrorize the visitors from the dark zone at step 14.
-- **Actor routes through here:** the Tunnel actor (steps 16 and 20).
+- **Actor routes through here:** the back way for actors sent to wait in the [[Dark zone]] or the [[Infirmary]] ([[Actor#Sending actors ahead]]); the Tunnel actor (steps 16 and 20).
 
 ## GM controls
 - **Room controls and scenario buttons:** none yet.

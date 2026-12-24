@@ -28,7 +28,7 @@ Bangs on the staff door drive the visitors through 3Z into the Infirmary, where 
 - **Staff door bangs:** scripted. They need no actor and use no active slot.
 - **Wheelchair:** it stands in the [[Dark zone]]. Any actor already waiting there when the visitors reach the middle of the Infirmary can push it out of the dark at them. The bucket actor is there after [[Step 03]].
 - **Clown:** either clown can be sent to the Infirmary (see [[Actor#Scenario actions (Infirmary)]]).
-- Other actors come from the [[GM room]], the back way or through Welcome area and Corridor.
+- Other actors come from the [[GM room]] the back way, which takes about a minute (see [[Actor#Sending actors ahead]]).
 - Actors in the [[Dark zone]] can move into [[Unnamed room (south)]], watch from there and jump at the visitors.
 
 ## GM controls

@@ -170,7 +170,7 @@ Kinds:
 |---|---|---|
 | `ActorDefinition` | SO | Name, max stamina, recovery, speed, costume |
 | `ActorState` | C# | Current stamina, cooldowns, on shift or on break |
-| `Actor` | MB, `IStaminaUser` | Owns its ActorState and NavMeshAgent. Start Post: where he is already waiting when the scene starts (optional) |
+| `Actor` | MB, `IStaminaUser` | Owns its ActorState and NavMeshAgent. `GoWaitAt` sends him to a post without using the 3Z door. Start Post: where he is already waiting when the scene starts (optional) |
 | `ActorCrew` | static C# | Picks the nearest free actor for an order |
 | `ActorDispatch` | MB | The GM sends actors to wait in the Dark zone or the Infirmary. They take the back way and stay free for other orders. The 3Z doorway has its own NavMesh area, `ActorFrontWay`, which is closed to them until they get another order |
 | `ActorPost` | MB | A room where actors can wait: its name, from which step, and one spot per actor |

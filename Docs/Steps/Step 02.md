@@ -30,11 +30,11 @@ The visitors search Starting room for 4 paper pieces, read the paper they form, 
 ## Actors and scares
 - **Door bang:** any free actor bangs on the door from the [[Corridor]] side. It must be an actor. It can be repeated, and each order costs stamina. It is the only scare available in Starting room during this step.
 - **Step 1 actor:** he is in the hidden passage at first, so he can only take orders once he is back in the GM room.
-- **Bucket actor:** the GM sends him to [[Second bathroom]], ready for [[Step 03]]. For now he takes the short way: [[Welcome area]], [[Corridor]], [[Infirmary]], [[Unnamed room (south)]].
+- **Bucket actor:** the GM sends him to [[Second bathroom]], ready for [[Step 03]]. From the GM room he takes the short way for now: [[Welcome area]], [[Corridor]], [[Infirmary]], [[Unnamed room (south)]].
 
 ## GM controls
 - Order the door bang.
-- Send an actor ahead to wait in the [[Dark zone]] or the [[Infirmary]] (see [[Actor#Sending actors ahead]]).
+- Send an actor ahead to wait in the [[Dark zone]] or the [[Infirmary]], about a minute's walk the back way (see [[Actor#Sending actors ahead]]).
 - Send the bucket actor to Second bathroom.
 - Cut the lights: the visitors stop reading until they are back.
 

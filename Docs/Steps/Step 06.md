@@ -56,6 +56,7 @@ A second set of 4 paper pieces leads to the meds puzzle. Then the GM sounds an a
 - Not built yet. `PaperSearch` from step 2 is made to be reused here.
 
 ## Open questions
+- The back way goes through the gate between Level 0 and Gates. If Constantin closes its padlock at step 6, how do actors sent to the dark zone or the Infirmary get there until it is opened at step 14?
 - Beyond letting the visitors retreat, does the alarm do anything (fear, timer, nothing)?
 - Where are the 4 pieces hidden?
 - What does the alarm button look like?

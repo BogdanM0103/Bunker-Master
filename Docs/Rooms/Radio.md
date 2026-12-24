@@ -40,7 +40,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 ## Actors and scares
 - **Hiding spots:** behind the barred door.
 - **Actor beats here:** the barred-door actor arrives through [[End]] at step 16 and goes back through End and [[Welcome area]] at step 17. The chase of the Communications visitor starts here (step 27; actor not defined).
-- **Actor routes through here:** the back way from the [[GM room]] (steps 2, 12 and 14).
+- **Actor routes through here:** the back way for actors sent to wait in the [[Dark zone]] or the [[Infirmary]] ([[Actor#Sending actors ahead]]); the back way from the [[GM room]] (steps 2, 12 and 14).
 
 ## GM controls
 - **Room controls and scenario buttons:** none yet.
