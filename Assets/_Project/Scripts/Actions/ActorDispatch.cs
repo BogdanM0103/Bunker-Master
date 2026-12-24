@@ -33,8 +33,7 @@ namespace BunkerMaster.Actions
             if (!CanSend(post)) return false;
 
             Actor actor = FindActorFor(post);
-            actor.Post = post;
-            actor.Motor.WalkTo(post.SpotFor(Array.IndexOf(_actors, actor)).position);
+            actor.GoWaitAt(post, post.SpotFor(Array.IndexOf(_actors, actor)).position);
             Debug.Log($"[Send] {actor.name} goes to {post.DisplayName}", this);
             return true;
         }

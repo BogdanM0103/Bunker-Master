@@ -12,10 +12,11 @@ The game runs faster than the real escape room, so the GM can send actors ahead 
 
 | Where | From | Walk from the GM room | Walk on to the bucket |
 |---|---|---|---|
-| [[Dark zone]] | the start of the game, also during [[Step 01]] | about 23 s | about 14 s |
-| [[Infirmary]] | any time after step 1 | about 24 s | about 8 s |
+| [[Dark zone]] | the start of the game, also during [[Step 01]] | about 62 s | about 14 s |
+| [[Infirmary]] | any time after step 1 | about 66 s | about 8 s |
 
-- An actor who is waiting, or still on his way, can take any other order.
+- **Route:** the back way: [[Welcome area]], [[End]], [[Radio]], [[Bars]], [[Level 0]], [[Gates]], [[Dark zone]], then the [[Infirmary]]. He never goes through [[Corridor]], even if he is redirected on the way.
+- An actor who is waiting, or still on his way, can take any other order. That order can use the short way through Corridor.
 - An actor who hasn't been sent anywhere goes first.
 - The step 1 actor can't be sent until he is back in the [[GM room]].
 

@@ -2,7 +2,7 @@
 
 > Formerly ShelterTheGame. Course: **Advanced 3D Game Project**, UPT Game Development Master's.
 > Engine: **Unity (URP)** · Platform: **PC first, mobile later** · Genre: **Reverse-horror management**
-> Version 0.34 · 2026-12-24
+> Version 0.35 · 2026-12-24
 
 ---
 
@@ -202,6 +202,7 @@ Each action has a **stamina cost**, a **cooldown**, and works best under certain
 **Sending actors ahead.** The game runs faster than the real escape room, so the GM can send actors ahead to wait near their next beat. Otherwise the bucket actor would almost always be late.
 - **Dark zone:** from the start of the game, so also during step 1.
 - **Infirmary:** at any time after step 1.
+- **Route:** from the GM room he takes the back way: Welcome area, End, Radio, Bars, Level 0, Gates, dark zone, and on to the Infirmary if he was sent there. He never uses Corridor for this. It takes about a minute.
 - An actor who is waiting, or still walking there, can take any other order. From either place he can go on to the bucket (step 3).
 - The step 1 actor can't be sent until he is back in the GM room, so during step 1 it is the second actor who goes.
 - This is the rule for now. It can change once the pace of the game is tuned.
@@ -777,3 +778,4 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 | 0.32 | 2026-12-20 | First bathroom gets a ceiling light in the corner next to its CCTV camera. The GM can cut it like any other light (§6.6). |
 | 0.33 | 2026-12-22 | Step 4 decided and built: it is only the walk to the 3Z door, with no bar of its own. Unlocking the door is the end of step 3, and scared visitors can drop the key. The door stays open, and an actor caught at it gives a small scare. Corridor gets a CCTV camera, and the GM can cut its light. |
 | 0.34 | 2026-12-24 | The step 5 wheelchair stands in the dark zone, and an actor already waiting there pushes it into the Infirmary at the visitors. Replaces the push by an actor in the Infirmary (0.8). Step 5 plays in `Sandbox_Step5` and in `Act1_Shelter`, right after step 4, without the clown. The Infirmary gets a ceiling light and a CCTV camera. The step 5 numbers are assumptions, listed in `Docs/Steps/Step 05.md`. |
+| 0.35 | 2026-12-24 | Actors sent to wait in the dark zone or the Infirmary take the back way from the GM room (End, Radio, Bars, Level 0, Gates) instead of Corridor (§6.3). The bucket order still uses the short way when he starts from the GM room. |

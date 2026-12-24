@@ -73,7 +73,7 @@ All of these are assumptions until the step is approved.
 - Does the actor let go of the wheelchair (as built) or run out with it?
 - Can `Cam_Corridor` in `Act1_Shelter` move to the 3Z end?
 - Do the numbers above feel right in play?
-- 3Z has no door yet. If it is closed until the visitors come, how do actors get through it earlier, on the short way through [[Corridor]]?
+- 3Z has no door yet. If it is closed until the visitors come, how does the bucket actor get through it at [[Step 02]], on the short way through [[Corridor]]? (Actors sent to wait take the back way, so they don't need it.)
 - This step calls for "other actors". With an active cap of 2, are they optional, limited by free slots?
 - During which Infirmary visit is the clown scenario active (steps 5–6, 7–8, 13–14 or 26)?
 - Is "Send Clown" alone a scare, or only a deployment? The GDD says deployment only.

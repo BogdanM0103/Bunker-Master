@@ -172,7 +172,7 @@ Kinds:
 | `ActorState` | C# | Current stamina, cooldowns, on shift or on break |
 | `Actor` | MB, `IStaminaUser` | Owns its ActorState and NavMeshAgent. Start Post: where he is already waiting when the scene starts (optional) |
 | `ActorCrew` | static C# | Picks the nearest free actor for an order |
-| `ActorDispatch` | MB | The GM sends actors to wait in the Dark zone or the Infirmary. They stay free for other orders |
+| `ActorDispatch` | MB | The GM sends actors to wait in the Dark zone or the Infirmary. They take the back way and stay free for other orders. The 3Z doorway has its own NavMesh area, `ActorFrontWay`, which is closed to them until they get another order |
 | `ActorPost` | MB | A room where actors can wait: its name, from which step, and one spot per actor |
 | `BucketHandoff` | MB | Step 3, the actor: sent by the GM, lowers the bucket on order, then goes to the dark zone. Drops the bucket by itself if nobody does |
 | `BucketHandoffSettings` | SO | Crash fear on time and late, time until it drops by itself |
