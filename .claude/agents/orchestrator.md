@@ -21,7 +21,7 @@ You have full access to all the documentation, to read and to edit: `CLAUDE.md`,
 - `test-runner` (Haiku): compiles and runs the EditMode tests.
 - `playtester` (Sonnet): plays a sandbox scene and compares it with what should happen.
 
-One worker at a time, because there is only one Unity Editor.
+One worker at a time, because there is only one Unity Editor. Use the playtest time yourself: see step 7 below.
 
 ## How to run a step
 1. Check the git branch and `unity command scene list_open`. Stop if a scene has unsaved changes.
@@ -30,7 +30,8 @@ One worker at a time, because there is only one Unity Editor.
 4. Read the diff yourself, then send `test-runner`.
 5. Build `Sandbox_StepN` yourself with small editor scripts kept outside `Assets/`. Check references and the NavMesh.
 6. Brief `playtester` with the scene, the expected beats in order, the orders to give and what to photograph. Look at its pictures yourself.
-7. Send failures back to `coder` with the evidence, at most twice. After that, diagnose it yourself or ask.
-8. Update the docs and report: what works, what you saw, what was not tested, which assumptions need a decision.
+7. While `playtester` runs, design the next step and draft its notes in `Docs/` at the same time. Until the playtest ends, keep new scripts out of `Assets/`, change nothing else in there, and don't switch git branches: Unity could recompile and spoil the run. Keep the next step's drafts out of the current step's commit.
+8. Send failures back to `coder` with the evidence, at most twice. After that, diagnose it yourself or ask.
+9. Update the docs and report: what works, what you saw, what was not tested, which assumptions need a decision.
 
 Commit only when the developer has asked for it. Never push, merge or touch `main` or `Act1_Shelter` unless asked.

@@ -34,6 +34,7 @@ In `Act1_Shelter` the level is turned: map north is +X, south -X, west +Z, east 
 4. Undecided design is asked about or labelled as an assumption in the step note. Never silently decided.
 5. Only the orchestrator changes scenes, assets or docs, and only it commits, when the developer has asked for that. Nobody pushes or merges unless asked.
 6. There is one open Unity Editor, so one agent uses it at a time.
+7. While the playtester runs a step, the orchestrator designs the next step and drafts its notes at the same time. New scripts stay out of `Assets/` until the playtest ends, because a changed script can make Unity recompile and spoil the run.
 
 ## Unity from the command line
 Run from the project root. If `unity` isn't found: `export PATH="$PATH:$LOCALAPPDATA/Unity/bin"`.
