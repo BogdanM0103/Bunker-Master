@@ -291,6 +291,7 @@ Kinds:
 - `Sandbox_Step9`: the same rooms, for the chase into Starting room and the ambush. Cameras: Corridor, Starting room, overhead.
 - `Sandbox_Step10`: the same rooms, for the chest and the ice axe swing. Cameras: First bathroom, Starting room, Corridor, overhead.
 - `Sandbox_Step11`: the same rooms, for the vault and the clock. Cameras: Starting room (two), First bathroom, overhead.
+- `Sandbox_Step12`: the same rooms plus a stand-in for the back way, for the walk to Corridor and the gate actor. Cameras: Starting room (two), Corridor, overhead.
 - `Sandbox_AI`: one room, 4 visitors, 1 actor, the debug overlay.
 
 ## 11. Tests (`BunkerMaster.Tests`, EditMode)

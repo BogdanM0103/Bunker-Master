@@ -9,7 +9,7 @@ mvp: false
 actors: [gate actor]
 papers: []
 handoff: false
-status: outline
+status: sandbox
 ---
 # Step 12: Starting room → Corridor
 
@@ -37,14 +37,23 @@ The visitors set off for Gates while an actor takes his place in Level 0.
 
 ## How it ends
 - **Ends when:** the visitors are in Corridor.
-- **Progress bar:** not decided.
+- **Progress bar:** none, like [[Step 04]] (assumption).
 - **Leads to:** [[Step 13]].
 
 ## Numbers
-- Not decided yet.
+- None of its own. Everyone walks at their normal speed.
 
 ## In Unity
-- Not built yet.
+- **Scene:** `Sandbox_Step12` only, with capsules. Not in `Act1_Shelter` yet.
+- **Scripts:** no new ones. `MoveOnStage` walks the visitors, `ActorsTakePlaces` sends the gate actor.
+- **Sandbox start:** a 2-second wait with 45 fear, visitors in Starting room with the clock set, actors in a stand-in GM room.
+- **Stand-in:** the sandbox has no End, Radio, Bars or Level 0, so a bare floor strip next to the rooms stands for the back way.
+- **Tested in play (2026-12-29):** the visitors take about 10 s, and the gate actor reaches Level 0 about 22 s after the start.
+- **For `Act1_Shelter`:** the real back way is much longer, about a minute, so he may arrive after the visitors reach Gates.
+- **Known fault:** a visitor can end up facing the wrong way. `CharacterWalk` turns them while they still have up to 0.25 m to walk, and the walking turns them again. Every step shares this code.
+- **Left:** sounds, models.
 
 ## Open questions
-- Which character is the gate actor? See [[Characters]].
+- Which character is the gate actor? See [[Characters]]. As built it is any actor who is resting in the GM room.
+- Does he leave by himself (as built), or on the GM's order?
+- If Constantin closed the padlock at [[Step 06]], can he still get from Level 0 to the dark zone at [[Step 14]]?

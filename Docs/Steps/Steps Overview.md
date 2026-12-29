@@ -30,7 +30,7 @@ Act I has 35 steps, and each step has its own note in the same format (see `Temp
 ## Down to Level 0
 | Step | Move | What happens | Status |
 |---|---|---|---|
-| [[Step 12]] | [[Starting room]] → [[Corridor]] | The visitors set off for Gates while an actor takes his place in Level 0. | outline |
+| [[Step 12]] | [[Starting room]] → [[Corridor]] | The visitors set off for Gates while an actor takes his place in Level 0. | sandbox |
 | [[Step 13]] | [[Corridor]] → [[Infirmary]] | The visitors pass through the Infirmary on their way to Gates. | outline |
 | [[Step 14]] | [[Infirmary]] → [[Gates]] | At Gates the visitors open the padlock with the clock hour while an actor bangs on the gate from the inside. | outline |
 | [[Step 15]] | [[Gates]] → [[Level 0]] | The visitors enter Level 0 and find the screwing device. | outline |
