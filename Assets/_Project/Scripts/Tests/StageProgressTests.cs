@@ -32,6 +32,17 @@ namespace BunkerMaster.Tests
         }
 
         [Test]
+        public void TaskProgress_IsTheTasksOwn()
+        {
+            StageProgress progress = Step2();
+            progress.Work(4, 0.25f);
+            Assert.AreEqual(0.25f, progress.TaskProgress(4), 0.0001f);
+            Assert.AreEqual(0f, progress.TaskProgress(0));
+            progress.Work(4, 10f);
+            Assert.AreEqual(1f, progress.TaskProgress(4));
+        }
+
+        [Test]
         public void NeverPassesFull()
         {
             StageProgress progress = Step2();

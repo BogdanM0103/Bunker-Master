@@ -31,6 +31,7 @@ Kinds:
 - [x] ChaseStage, ChaseStageSettings (step 8, in `Sandbox_Step8` only)
 - [x] Ambush, AmbushSettings (step 9, in `Sandbox_Step9` only)
 - [x] ChestStage, ChestStageSettings, AxeSwing, AxeSwingSettings, ItemBox (step 10, in `Sandbox_Step10` only)
+- [x] VaultStage, VaultStageSettings, AnalogClock, ClockTime (step 11, in `Sandbox_Step11` only)
 - [ ] StageDefinition (+ Step01–Step07 assets), StageChain, StageProgressBar, StageController
 - [x] LockedDoor
 - [x] ClueItem, Lever
@@ -164,6 +165,10 @@ Kinds:
 | `AxeSwing` | MB | Step 10, Constantin's side: chase, fetch the ice axe, swing, slip out if the GM cuts the lights |
 | `AxeSwingSettings` | SO | Axe swing fear and timing |
 | `ItemBox` | MB | A chest or vault: opens its lid and shows what is inside |
+| `VaultStage` | MB | Step 11: open the vault with the key, read the paper, set the clock |
+| `VaultStageSettings` | SO | Step 11 work times and bar shares |
+| `AnalogClock` | MB | The wall clock: its hands turn from the start time to the hour from the vault paper |
+| `ClockTime` | C# | The angles of the clock hands (tested) |
 | `AlarmSiren` | MB | Step 6 alarm: red light for now, sound later. Works once, after it is armed |
 
 ## 4. Visitors (§6.2, §8.3)
@@ -285,6 +290,7 @@ Kinds:
 - `Sandbox_Step8`: the same rooms, for the jump-out and the chase into Corridor. Cameras: Infirmary, Corridor, Starting room, overhead.
 - `Sandbox_Step9`: the same rooms, for the chase into Starting room and the ambush. Cameras: Corridor, Starting room, overhead.
 - `Sandbox_Step10`: the same rooms, for the chest and the ice axe swing. Cameras: First bathroom, Starting room, Corridor, overhead.
+- `Sandbox_Step11`: the same rooms, for the vault and the clock. Cameras: Starting room (two), First bathroom, overhead.
 - `Sandbox_AI`: one room, 4 visitors, 1 actor, the debug overlay.
 
 ## 11. Tests (`BunkerMaster.Tests`, EditMode)

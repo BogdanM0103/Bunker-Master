@@ -23,6 +23,7 @@ namespace BunkerMaster.UI
         [SerializeField] private MedsStage _medsStage;
         [SerializeField] private TagStage _tagStage;
         [SerializeField] private ChestStage _chestStage;
+        [SerializeField] private VaultStage _vaultStage;
         [SerializeField] private AxeSwing _axeSwing;
         [SerializeField, Tooltip("One per chase step in this scene")] private ChaseStage[] _chaseStages;
         [SerializeField, Tooltip("Actors listed with their stamina. Empty = taken from the orders")] private Actor[] _shownActors;
@@ -88,6 +89,7 @@ namespace BunkerMaster.UI
             else if (_step == 6 && _medsStage != null) DrawVisitorStatuses(_medsStage);
             else if (_step == 7 && _tagStage != null) DrawVisitorStatuses(_tagStage);
             else if (_step == 10 && _chestStage != null) DrawVisitorStatuses(_chestStage);
+            else if (_step == 11 && _vaultStage != null) DrawVisitorStatuses(_vaultStage);
             else
             {
                 ChaseStage chase = CurrentChase();
@@ -110,6 +112,7 @@ namespace BunkerMaster.UI
             else if (_step == 6 && _medsStage != null) DrawMedsStage();
             else if (_step == 7 && _tagStage != null) DrawTagStage();
             else if (_step == 10 && _chestStage != null) DrawChestStage();
+            else if (_step == 11 && _vaultStage != null) DrawVaultStage();
             else if (chase != null) GUILayout.Label($"Step {_step}: {chase.Beat} · {chase.Description}");
             else GUILayout.Label($"Step {_step}: not in this scene yet");
         }
@@ -142,6 +145,12 @@ namespace BunkerMaster.UI
         {
             GUILayout.Label($"Step 10: {_chestStage.Beat}");
             DrawProgress(_chestStage.Progress);
+        }
+
+        private void DrawVaultStage()
+        {
+            GUILayout.Label($"Step 11: {_vaultStage.Beat}");
+            DrawProgress(_vaultStage.Progress);
         }
 
         private static void DrawProgress(float progress)

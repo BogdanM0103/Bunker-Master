@@ -25,7 +25,7 @@ Act I has 35 steps, and each step has its own note in the same format (see `Temp
 | [[Step 08]] | [[Infirmary]] → [[Corridor]] | Constantin jumps out of the dark zone with his shovel and chases the visitors into Corridor. | sandbox |
 | [[Step 09]] | [[Corridor]] → [[Starting room]] | The chase goes on into Starting room, where hidden actors lie in wait. | sandbox |
 | [[Step 10]] | [[Starting room]] → [[First bathroom]] | Constantin chases the visitors into First bathroom, where they open the chest. He returns with an ice axe and vanishes when the GM cuts the lights. | sandbox |
-| [[Step 11]] | [[First bathroom]] → [[Starting room]] | The chest key opens the vault. The vault paper gives the clock hour, which is also the gate code. | outline |
+| [[Step 11]] | [[First bathroom]] → [[Starting room]] | The chest key opens the vault. The vault paper gives the clock hour, which is also the gate code. | sandbox |
 
 ## Down to Level 0
 | Step | Move | What happens | Status |

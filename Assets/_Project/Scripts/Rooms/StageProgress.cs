@@ -34,6 +34,9 @@ namespace BunkerMaster.Rooms
 
         public bool IsDone(int task) => _done[task] >= 1f;
 
+        /// <summary>One task's own progress, from 0 to 1.</summary>
+        public float TaskProgress(int task) => _done[task];
+
         /// <summary>Works on one task. Amount is a part of that task: 1 finishes it.</summary>
         public void Work(int task, float amount) =>
             _done[task] = Math.Clamp(_done[task] + amount, 0f, 1f);
