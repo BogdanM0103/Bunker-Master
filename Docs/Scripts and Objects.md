@@ -27,6 +27,7 @@ Kinds:
 - [x] MoveOnStage (step 4, in `Sandbox_Step4` and `Act1_Shelter`)
 - [x] InfirmaryStage, InfirmaryStageSettings, Wheelchair (step 5)
 - [x] MedsStage, MedsStageSettings, AlarmSiren (step 6, in `Sandbox_Step6` only)
+- [x] TagStage, TagStageSettings (step 7, in `Sandbox_Step7` only)
 - [ ] StageDefinition (+ Step01–Step07 assets), StageChain, StageProgressBar, StageController
 - [x] LockedDoor
 - [x] ClueItem, Lever
@@ -149,6 +150,8 @@ Kinds:
 | `FlickerLight` | MB | Ambient flicker. A one-off script, no event needed. |
 | `MedsStage` | MB | Step 6, the visitors: search, read, put the meds on the table, wait at 3Z for the alarm, run to Second bathroom |
 | `MedsStageSettings` | SO | Step 6 work times, bar shares, and when the alarm sounds by itself |
+| `TagStage` | MB | Step 7, the visitors: find the tag and the paper, read, then follow the light back to the Infirmary |
+| `TagStageSettings` | SO | Step 7 work times, bar shares and light timing |
 | `AlarmSiren` | MB | Step 6 alarm: red light for now, sound later. Works once, after it is armed |
 
 ## 4. Visitors (§6.2, §8.3)
@@ -266,6 +269,7 @@ Kinds:
 - `Sandbox_Step4`: the same rooms plus Corridor, for the unlocking and step 4. Cameras: Starting room, Corridor, First bathroom, overhead. The same keys, and B bangs on the door.
 - `Sandbox_Step5`: the same rooms, for the staff door bangs and the wheelchair. Cameras: Corridor, Infirmary, overhead, Starting room. One actor, already waiting in the dark zone. Keys: W pushes the wheelchair, I and D send him elsewhere and back.
 - `Sandbox_Step6`: the same rooms, with hiding places, meds, hospital table and alarm in the Infirmary. Cameras: Infirmary, Second bathroom, Corridor, overhead. Keys: A sounds the alarm.
+- `Sandbox_Step7`: the same rooms, with the tag bucket and the paper in Second bathroom. Cameras: Second bathroom, Unnamed room south, Infirmary, overhead.
 - `Sandbox_AI`: one room, 4 visitors, 1 actor, the debug overlay.
 
 ## 11. Tests (`BunkerMaster.Tests`, EditMode)

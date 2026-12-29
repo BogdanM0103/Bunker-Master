@@ -20,6 +20,7 @@ namespace BunkerMaster.UI
         [SerializeField] private MoveOnStage _moveStage;
         [SerializeField] private InfirmaryStage _infirmaryStage;
         [SerializeField] private MedsStage _medsStage;
+        [SerializeField] private TagStage _tagStage;
         [SerializeField] private AlarmSiren _alarm;
         [SerializeField] private ActorsTakePlaces _places;
         [SerializeField] private DoorBang _doorBang;
@@ -79,6 +80,7 @@ namespace BunkerMaster.UI
             else if (_moveStage != null && _step == _moveStage.Step) DrawVisitorStatuses(_moveStage);
             else if (_step == 5 && _infirmaryStage != null) DrawVisitorStatuses(_infirmaryStage);
             else if (_step == 6 && _medsStage != null) DrawVisitorStatuses(_medsStage);
+            else if (_step == 7 && _tagStage != null) DrawVisitorStatuses(_tagStage);
         }
 
         private void DrawCurrentStep()
@@ -91,6 +93,7 @@ namespace BunkerMaster.UI
             else if (_moveStage != null && _step == _moveStage.Step) GUILayout.Label($"Step {_step}: {_moveStage.Description}");
             else if (_step == 5 && _infirmaryStage != null) GUILayout.Label($"Step 5: {_infirmaryStage.Beat}");
             else if (_step == 6 && _medsStage != null) DrawMedsStage();
+            else if (_step == 7 && _tagStage != null) DrawTagStage();
             else GUILayout.Label($"Step {_step}: not in this scene yet");
         }
 
@@ -110,6 +113,12 @@ namespace BunkerMaster.UI
         {
             GUILayout.Label($"Step 6: {_medsStage.Beat} · pieces {_medsStage.PiecesFound}/{_medsStage.PiecesTotal}");
             DrawProgress(_medsStage.Progress);
+        }
+
+        private void DrawTagStage()
+        {
+            GUILayout.Label($"Step 7: {_tagStage.Beat}");
+            DrawProgress(_tagStage.Progress);
         }
 
         private static void DrawProgress(float progress)

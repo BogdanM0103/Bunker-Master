@@ -2,7 +2,7 @@
 
 > Formerly ShelterTheGame. Course: **Advanced 3D Game Project**, UPT Game Development Master's.
 > Engine: **Unity (URP)** · Platform: **PC first, mobile later** · Genre: **Reverse-horror management**
-> Version 0.37 · 2026-12-29
+> Version 0.38 · 2026-12-29
 
 ---
 
@@ -501,6 +501,7 @@ Assets/
       Sandbox_Step4.unity // the step 3 rooms plus Corridor, for the unlocking and step 4
       Sandbox_Step5.unity // the same rooms, for the staff door bangs and the wheelchair
       Sandbox_Step6.unity // the same rooms, for the meds puzzle and the alarm
+      Sandbox_Step7.unity // the same rooms, for the plastic tag and the light path
       Sandbox_StepN.unity // one per step, built and tested before the step goes into Act1_Shelter (§0.1)
     ScriptableObjects/
       Actors/        // ActorDefinition (stats, costume)
@@ -784,3 +785,4 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 | 0.35 | 2026-12-24 | Actors sent to wait in the dark zone or the Infirmary take the back way from the GM room (End, Radio, Bars, Level 0, Gates) instead of Corridor (§6.3). The bucket order still uses the short way when he starts from the GM room. |
 | 0.36 | 2026-12-29 | Added `AGENTS.md` and the agent team (§0.1). No design changes. |
 | 0.37 | 2026-12-29 | Step 6 plays in `Sandbox_Step6`, not in `Act1_Shelter` yet. Its numbers, hiding places and alarm rules are assumptions, listed in `Docs/Steps/Step 06.md`. |
+| 0.38 | 2026-12-29 | Step 7 plays in `Sandbox_Step7`, not in `Act1_Shelter` yet. Its numbers, the separate tag bucket and the light path are assumptions, listed in `Docs/Steps/Step 07.md`. |
