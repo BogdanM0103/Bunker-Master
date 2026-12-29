@@ -2,7 +2,7 @@
 
 > Formerly ShelterTheGame. Course: **Advanced 3D Game Project**, UPT Game Development Master's.
 > Engine: **Unity (URP)** · Platform: **PC first, mobile later** · Genre: **Reverse-horror management**
-> Version 0.35 · 2026-12-24
+> Version 0.36 · 2026-12-29
 
 ---
 
@@ -32,6 +32,7 @@ The developer decides what the game is. Claude makes it work, proves it, and kee
 - **Sandbox scene first, then the real level.** Build each step in its own scene (`Sandbox_StepN`), isolated from the rest of the game. Once it works there as intended, implement it in `Act1_Shelter` and test it again in Play mode.
 - **Keep the GDD, the vault and the game in agreement.**
 - **Protect the deadline.** Steps 1–7 playable comes before polish and extra ideas.
+- **Agent team:** `AGENTS.md` holds the short working rules for the agents in `.claude/agents/`: an Opus orchestrator, and cheaper agents that write and test the code. Start the team with `claude --agent orchestrator`.
 
 ---
 
@@ -780,3 +781,4 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 | 0.33 | 2026-12-22 | Step 4 decided and built: it is only the walk to the 3Z door, with no bar of its own. Unlocking the door is the end of step 3, and scared visitors can drop the key. The door stays open, and an actor caught at it gives a small scare. Corridor gets a CCTV camera, and the GM can cut its light. |
 | 0.34 | 2026-12-24 | The step 5 wheelchair stands in the dark zone, and an actor already waiting there pushes it into the Infirmary at the visitors. Replaces the push by an actor in the Infirmary (0.8). Step 5 plays in `Sandbox_Step5` and in `Act1_Shelter`, right after step 4, without the clown. The Infirmary gets a ceiling light and a CCTV camera. The step 5 numbers are assumptions, listed in `Docs/Steps/Step 05.md`. |
 | 0.35 | 2026-12-24 | Actors sent to wait in the dark zone or the Infirmary take the back way from the GM room (End, Radio, Bars, Level 0, Gates) instead of Corridor (§6.3). The bucket order still uses the short way when he starts from the GM room. |
+| 0.36 | 2026-12-29 | Added `AGENTS.md` and the agent team (§0.1). No design changes. |
