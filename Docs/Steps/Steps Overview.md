@@ -6,7 +6,7 @@ Act I has 35 steps, and each step has its own note in the same format (see `Temp
 
 **Which note holds what:** a step note says what happens, in order. A room note says what is in the room. If they conflict, the GDD wins.
 
-**Status:** *built* = plays in `Act1_Shelter` · *designed* = details decided, not built · *outline* = main beats known, details open · *on hold* = route only.
+**Status:** *built* = plays in `Act1_Shelter` · *sandbox* = plays in its sandbox scene, not approved yet · *designed* = details decided, not built · *outline* = main beats known, details open · *on hold* = route only.
 
 ## Arrival and the first loop (the MVP)
 | Step | Move | What happens | Status |
@@ -16,7 +16,7 @@ Act I has 35 steps, and each step has its own note in the same format (see `Temp
 | [[Step 03]] | [[First bathroom]] → [[Starting room]] | A bucket crashes down through the hole in the wall. It holds the key to the door between Starting room and Corridor. | built |
 | [[Step 04]] | [[Starting room]] → [[Corridor]] | The door is unlocked, and the visitors walk through Corridor to the 3Z door. | built |
 | [[Step 05]] | [[Corridor]] → [[Infirmary]] | Bangs on the staff door drive the visitors through 3Z into the Infirmary, where an actor in the dark zone can push a wheelchair at them. | built |
-| [[Step 06]] | [[Infirmary]] → [[Second bathroom]] | A second set of 4 paper pieces leads to the meds puzzle. Then the GM sounds an alarm and the visitors retreat to Second bathroom. | outline |
+| [[Step 06]] | [[Infirmary]] → [[Second bathroom]] | A second set of 4 paper pieces leads to the meds puzzle. Then the GM sounds an alarm and the visitors retreat to Second bathroom. | sandbox |
 | [[Step 07]] | [[Second bathroom]] → [[Infirmary]] | The visitors find the plastic tag and the chest paper, and light guides them back to the Infirmary. | outline |
 
 ## The chase

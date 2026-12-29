@@ -8,7 +8,7 @@ namespace BunkerMaster.UI
 {
     /// <summary>
     /// Temporary GM controls until the real buttons exist. B: bang on the door. N: send the bucket actor.
-    /// K: lower the bucket. W: push the wheelchair.
+    /// K: lower the bucket. W: push the wheelchair. A: sound the alarm.
     /// D: send an actor to the Dark zone. I: send an actor to the Infirmary. L: cut the lights of the room on screen. C: next camera.
     /// </summary>
     public class GMTestKeys : MonoBehaviour
@@ -17,6 +17,7 @@ namespace BunkerMaster.UI
         [SerializeField] private DoorBang _doorBang;
         [SerializeField] private BucketHandoff _bucket;
         [SerializeField] private WheelchairPush _wheelchair;
+        [SerializeField] private AlarmSiren _alarm;
         [SerializeField] private ActorDispatch _dispatch;
         [SerializeField, Tooltip("The lights L cuts when there is no CameraSwitcher, or no lights for the camera on screen")] private RoomLights _lights;
         [SerializeField] private CameraSwitcher _cameras;
@@ -31,6 +32,7 @@ namespace BunkerMaster.UI
             if (_bucket != null && keys.nKey.wasPressedThisFrame) _bucket.Send();
             if (_bucket != null && keys.kKey.wasPressedThisFrame) _bucket.Lower();
             if (_wheelchair != null && keys.wKey.wasPressedThisFrame) _wheelchair.Order();
+            if (_alarm != null && keys.aKey.wasPressedThisFrame) _alarm.Sound();
             if (_dispatch != null && keys.dKey.wasPressedThisFrame) _dispatch.Send(_dispatch.DarkZone);
             if (_dispatch != null && keys.iKey.wasPressedThisFrame) _dispatch.Send(_dispatch.Infirmary);
             if (keys.lKey.wasPressedThisFrame) CutLightsOnScreen();

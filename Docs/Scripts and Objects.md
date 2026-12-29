@@ -26,6 +26,7 @@ Kinds:
 - [x] BucketStage, BucketStageSettings, BucketChain, KeyItem (step 3, in `Sandbox_Step3` and `Act1_Shelter`)
 - [x] MoveOnStage (step 4, in `Sandbox_Step4` and `Act1_Shelter`)
 - [x] InfirmaryStage, InfirmaryStageSettings, Wheelchair (step 5)
+- [x] MedsStage, MedsStageSettings, AlarmSiren (step 6, in `Sandbox_Step6` only)
 - [ ] StageDefinition (+ Step01–Step07 assets), StageChain, StageProgressBar, StageController
 - [x] LockedDoor
 - [x] ClueItem, Lever
@@ -64,6 +65,7 @@ Kinds:
 ### 6. More actions + stamina
 - [x] DoorBang, DoorBangSettings (step 2)
 - [x] WheelchairPush, WheelchairPushSettings (step 5)
+- [x] ActorsTakePlaces (step 6 to 7, in `Sandbox_Step6` only)
 - [ ] GrabAbduct, MakeNoise
 - [ ] CrewManager, GMRoom, GMRoomBehavior, IdleActivity
 
@@ -145,7 +147,9 @@ Kinds:
 | `StepStarter` | MB | Sandbox scenes only: starts one step directly, with some fear left over |
 | `RoomLights` | MB | One room's lights: on, off, strobe, cut by the GM for 5 seconds. In `Act1_Shelter`: Starting room, First bathroom and Corridor |
 | `FlickerLight` | MB | Ambient flicker. A one-off script, no event needed. |
-| `AlarmSiren` | MB | Step 6 alarm: sound + red light |
+| `MedsStage` | MB | Step 6, the visitors: search, read, put the meds on the table, wait at 3Z for the alarm, run to Second bathroom |
+| `MedsStageSettings` | SO | Step 6 work times, bar shares, and when the alarm sounds by itself |
+| `AlarmSiren` | MB | Step 6 alarm: red light for now, sound later. Works once, after it is armed |
 
 ## 4. Visitors (§6.2, §8.3)
 | Script | Kind | Job |
@@ -178,6 +182,7 @@ Kinds:
 | `BucketHandoffSettings` | SO | Crash fear on time and late, time until it drops by itself |
 | `WheelchairPush` | MB | Step 5, the actor: on the GM's order, an actor already waiting in the dark zone pushes the wheelchair at the visitors, once |
 | `WheelchairPushSettings` | SO | Push fear, stamina cost and rolling speed |
+| `ActorsTakePlaces` | MB | When a step starts, the listed actors walk to their posts, such as Constantin to the Dark zone at step 7 |
 | `ActorController` | MB | StateMachine with states `IdleState`, `MovingState`, `HidingState`, `PerformingState`, `ExhaustedState`, `OnBreakState` |
 | `ActorCommand`, `HandoffCommand` | C# | One GM order |
 | `CrewManager` | MB | Hired crew, active cap (2 → 3 → 4), who is in the bunker and who is on break |
@@ -260,6 +265,7 @@ Kinds:
 - `Sandbox_Step3`: the rooms from Starting room to the dark zone, for watching and tuning step 3. Cameras: First bathroom, overhead, Starting room. Temporary keys: N sends the bucket actor, K lowers the bucket, C changes the camera, L cuts the lights.
 - `Sandbox_Step4`: the same rooms plus Corridor, for the unlocking and step 4. Cameras: Starting room, Corridor, First bathroom, overhead. The same keys, and B bangs on the door.
 - `Sandbox_Step5`: the same rooms, for the staff door bangs and the wheelchair. Cameras: Corridor, Infirmary, overhead, Starting room. One actor, already waiting in the dark zone. Keys: W pushes the wheelchair, I and D send him elsewhere and back.
+- `Sandbox_Step6`: the same rooms, with hiding places, meds, hospital table and alarm in the Infirmary. Cameras: Infirmary, Second bathroom, Corridor, overhead. Keys: A sounds the alarm.
 - `Sandbox_AI`: one room, 4 visitors, 1 actor, the debug overlay.
 
 ## 11. Tests (`BunkerMaster.Tests`, EditMode)

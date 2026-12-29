@@ -19,7 +19,7 @@ NavMeshProjectSettings:
     cost: 1
   - name: ActorFrontWay
     cost: 1
-  - name: 
+  - name: InfirmaryExit
     cost: 1
   - name: 
     cost: 1

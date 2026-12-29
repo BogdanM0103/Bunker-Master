@@ -2,7 +2,7 @@
 
 > Formerly ShelterTheGame. Course: **Advanced 3D Game Project**, UPT Game Development Master's.
 > Engine: **Unity (URP)** · Platform: **PC first, mobile later** · Genre: **Reverse-horror management**
-> Version 0.36 · 2026-12-29
+> Version 0.37 · 2026-12-29
 
 ---
 
@@ -500,6 +500,7 @@ Assets/
       Sandbox_Step3.unity // test rooms for step 3 (bucket handoff)
       Sandbox_Step4.unity // the step 3 rooms plus Corridor, for the unlocking and step 4
       Sandbox_Step5.unity // the same rooms, for the staff door bangs and the wheelchair
+      Sandbox_Step6.unity // the same rooms, for the meds puzzle and the alarm
       Sandbox_StepN.unity // one per step, built and tested before the step goes into Act1_Shelter (§0.1)
     ScriptableObjects/
       Actors/        // ActorDefinition (stats, costume)
@@ -782,3 +783,4 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 | 0.34 | 2026-12-24 | The step 5 wheelchair stands in the dark zone, and an actor already waiting there pushes it into the Infirmary at the visitors. Replaces the push by an actor in the Infirmary (0.8). Step 5 plays in `Sandbox_Step5` and in `Act1_Shelter`, right after step 4, without the clown. The Infirmary gets a ceiling light and a CCTV camera. The step 5 numbers are assumptions, listed in `Docs/Steps/Step 05.md`. |
 | 0.35 | 2026-12-24 | Actors sent to wait in the dark zone or the Infirmary take the back way from the GM room (End, Radio, Bars, Level 0, Gates) instead of Corridor (§6.3). The bucket order still uses the short way when he starts from the GM room. |
 | 0.36 | 2026-12-29 | Added `AGENTS.md` and the agent team (§0.1). No design changes. |
+| 0.37 | 2026-12-29 | Step 6 plays in `Sandbox_Step6`, not in `Act1_Shelter` yet. Its numbers, hiding places and alarm rules are assumptions, listed in `Docs/Steps/Step 06.md`. |
