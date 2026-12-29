@@ -193,6 +193,9 @@ namespace BunkerMaster.UI
             if (_alarm != null) GUILayout.Label($"A: sound the alarm{AlarmStatus()}");
             if (_ambush != null) GUILayout.Label($"J: order the ambush{AmbushStatus()}");
             if (_axeSwing != null) GUILayout.Label(AxeStatus());
+            ChaseStage chase = CurrentChase();
+            if (chase != null && chase.CanOrderJumpOut)
+                GUILayout.Label($"H: order the jump-out · {Mathf.CeilToInt(chase.JumpOutSecondsLeft)} s left");
 
             GUILayout.Label(_cameras != null ? "L: cut the lights on screen · C: next camera" : "L: cut the lights");
         }

@@ -27,6 +27,7 @@ Constantin chases the visitors into First bathroom, where they open the chest. H
 ## Actors and scares
 - [[Characters#Constantin|Constantin]] chases them in, goes back to the [[GM room]], picks up an **ice axe** and returns to swing at them.
 - He slips out in the dark and goes back to the GM room.
+- If the GM doesn't cut the lights, he walks out in plain sight. There is no extra scare: the visitors laugh or cringe.
 - The actors hiding in Starting room also go back to the GM room.
 
 ## GM controls
@@ -60,12 +61,11 @@ All of these are assumptions until the step is approved.
 - **Scene:** `Sandbox_Step10` only, with capsules. Not in `Act1_Shelter` yet.
 - **Scripts:** `ChestStage` (visitors), `AxeSwing` (Constantin), `ItemBox` (the chest). Key L cuts the lights on screen.
 - **Sandbox start:** a 2-second wait with 45 fear, everyone in Starting room. The GM room stand-in is the north end of Corridor.
-- **Tested in play (2026-12-29):** about 74 s with the light cut and 65 s without. After the cut he is out of the room in 1 s, and the lights come back at 5 s. If the chest is open first, he turns around.
+- **Tested in play (2026-12-29):** about 74 s with the light cut and 65 s without. Without it, the visitors show "Laugh" or "Cringe" while he walks out, and fear doesn't rise. After the cut he is out of the room in 1 s, and the lights come back at 5 s. If the chest is open first, he turns around.
 - **Assumptions:** the chest stands in the south-west corner, one visitor works on it, all of them flee during the swing, and neither the chase nor the swing costs stamina.
 - **For `Act1_Shelter`:** the CCTV camera has to show the chest and the swing. The sandbox one is in the south-east corner.
 - **Left:** sounds, models, a real code lock.
 
 ## Open questions
 - Does the 5-second light limit also apply to the light cut that lets Constantin slip away? As drafted it does: he is out of the room in about 2 seconds.
-- What happens if the GM doesn't cut the lights? As drafted, he walks out in plain sight and there is no extra scare.
 - If the chest is open before he is back with the ice axe, should he still come? As drafted, he turns back, like the clown on a rushed visit.

@@ -35,6 +35,7 @@ namespace BunkerMaster.Story
         private Coroutine _walk;
         private bool _isAtChest;
         private bool _isUnderAttack;
+        private bool _isScareFlopped;
 
         public ChestStageBeat Beat { get; private set; } = ChestStageBeat.NotStarted;
         public float Progress => _progress?.Value ?? 0f;
@@ -43,7 +44,8 @@ namespace BunkerMaster.Story
         public string StatusOf(int visitor)
         {
             if (visitor >= _statuses.Length) return "";
-            if (_isUnderAttack && Beat != ChestStageBeat.Finished) return "Flee";
+            if (_isUnderAttack && Beat != ChestStageBeat.Finished)
+                return !_isScareFlopped ? "Flee" : visitor % 2 == 0 ? "Laugh" : "Cringe";
             if (visitor == _worker && _isAtChest && Beat != ChestStageBeat.Finished)
                 return Beat == ChestStageBeat.OpeningLock ? "Open lock" : "Work out code";
             return _statuses[visitor];
@@ -54,6 +56,7 @@ namespace BunkerMaster.Story
             EventBus.Subscribe<StageStarted>(OnStageStarted);
             EventBus.Subscribe<AttackStarted>(OnAttackStarted);
             EventBus.Subscribe<AttackEnded>(OnAttackEnded);
+            EventBus.Subscribe<ScareFlopped>(OnScareFlopped);
         }
 
         private void OnDisable()
@@ -61,6 +64,7 @@ namespace BunkerMaster.Story
             EventBus.Unsubscribe<StageStarted>(OnStageStarted);
             EventBus.Unsubscribe<AttackStarted>(OnAttackStarted);
             EventBus.Unsubscribe<AttackEnded>(OnAttackEnded);
+            EventBus.Unsubscribe<ScareFlopped>(OnScareFlopped);
         }
 
         private void OnStageStarted(StageStarted stage)
@@ -83,9 +87,15 @@ namespace BunkerMaster.Story
         {
             if (attack.Step != Step) return;
             _isUnderAttack = false;
+            _isScareFlopped = false;
             if (_worker < 0 || Beat == ChestStageBeat.Finished) return;
             Log($"{_visitors[_worker].name} goes back to the chest");
             GoToChest();
+        }
+
+        private void OnScareFlopped(ScareFlopped scare)
+        {
+            if (scare.Step == Step) _isScareFlopped = true;
         }
 
         private IEnumerator Run()

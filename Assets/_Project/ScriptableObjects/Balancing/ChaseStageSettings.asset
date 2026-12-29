@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d584289606568d44fa810385471c25df, type: 3}
   m_Name: ChaseStageSettings
   m_EditorClassIdentifier: BunkerMaster.Runtime::BunkerMaster.Story.ChaseStageSettings
-  _calmSeconds: 4
+  _jumpOutAfterSeconds: 30
   _jumpOutFear: 20
   _reactSeconds: 0.6
   _headStartSeconds: 0.8

@@ -2,7 +2,7 @@
 
 > Formerly ShelterTheGame. Course: **Advanced 3D Game Project**, UPT Game Development Master's.
 > Engine: **Unity (URP)** · Platform: **PC first, mobile later** · Genre: **Reverse-horror management**
-> Version 0.43 · 2026-12-29
+> Version 0.44 · 2026-12-29
 
 ---
 
@@ -294,9 +294,9 @@ Full detail: `Docs/Attachments/Act I walkthrough.md`, `Docs/Attachments/Act I le
 | 5 | Corridor → Infirmary | The lever pulled at step 2 has unlocked 3Z, so they can walk into Infirmary. | Scripted bangs on the staff door to Welcome area scare them (no actor). When they reach the middle of Infirmary, **any actor who is already waiting in the dark zone can push a wheelchair** out of the dark at them. Other actors come to Infirmary from the GM room the back way (see "Sending actors ahead", §6.3). Actors in the dark zone can also move into the unnamed room south, watch from there and jump at visitors at will. |
 | 6 | Infirmary → Second bathroom (through the unnamed room) | Another 4 paper pieces, searched for as in §6.2, form a paper: find meds in Infirmary, place them on the hospital table (center-left) and retreat to 3Z. Then **the GM sounds an alarm** and they can retreat to Second bathroom. | **Constantin**, the zombie general with a shovel, walks from the GM room through Welcome area and Corridor to the dark zone and waits. If he has time, he first **closes the padlock** on the gate to Level 0. Other actors leave the GM room with him once the visitors reach Second bathroom and hide in Starting room. |
 | 7 | Second bathroom → Infirmary (through the unnamed room) | Find a plastic tag in a bucket (top-left corner) and a paper that sends them back to First bathroom. Light guides them back to Infirmary. | Constantin waits in the dark zone. The other actors hide in Starting room. |
-| 8 | Infirmary → Corridor | | Constantin jumps out of the dark zone with his shovel. The visitors run to Corridor and he chases them. |
-| 9 | Corridor → Starting room | | Constantin chases them into Starting room, where the hidden actors lie in wait. |
-| 10 | Starting room → First bathroom | Break the lock on a chest using information from the paper found at step 7. | Constantin chases them into First bathroom, then goes back to the GM room, picks up an **ice axe**, and returns to swing at them. As he swings, **the GM cuts the lights in First bathroom**. He slips out in the dark, the GM turns the lights back on, and he seems to have vanished. He returns to the GM room. The actors hiding in Starting room also go back to the GM room. |
+| 8 | Infirmary → Corridor | | **On the GM's order**, Constantin jumps out of the dark zone with his shovel. The visitors run to Corridor and he chases them. |
+| 9 | Corridor → Starting room | | Constantin chases them into Starting room, where one hidden actor lies in wait. |
+| 10 | Starting room → First bathroom | Break the lock on a chest using information from the paper found at step 7. | Constantin chases them into First bathroom, then goes back to the GM room, picks up an **ice axe**, and returns to swing at them. As he swings, **the GM cuts the lights in First bathroom**. He slips out in the dark, the GM turns the lights back on, and he seems to have vanished. If the GM doesn't cut the lights, he walks out in plain sight: no extra scare, and the visitors laugh or cringe. He returns to the GM room. The actors hiding in Starting room also go back to the GM room. |
 | 11 | First bathroom → Starting room | The key from the chest unlocks a vault with a paper inside. The **vault paper** tells them to move the arms of an **analog clock** to a specific hour so they can advance to Gates. That hour is also the **code for the gate padlock** (step 14). | No actor is defined for this step yet. |
 | 12 | Starting room → Corridor | | On the way to Gates, an actor leaves the GM room the back way (End, Radio, Bars) and **waits in Level 0** for the visitors to reach Gates. |
 | 13 | Corridor → Infirmary | | The actor is still waiting in Level 0. |
@@ -796,3 +796,4 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 | 0.41 | 2026-12-29 | Step 10 plays in `Sandbox_Step10`, not in `Act1_Shelter` yet. Its numbers, the chest's place and what happens without a light cut are assumptions, listed in `Docs/Steps/Step 10.md`. |
 | 0.42 | 2026-12-29 | Step 11 plays in `Sandbox_Step11`, not in `Act1_Shelter` yet. Its numbers and the placeholder hour (4:15) are assumptions, listed in `Docs/Steps/Step 11.md`. |
 | 0.43 | 2026-12-29 | Step 12 plays in `Sandbox_Step12`, not in `Act1_Shelter` yet. The gate actor leaving by himself is an assumption, listed in `Docs/Steps/Step 12.md`. |
+| 0.44 | 2026-12-29 | Review of steps 8–12: the GM orders Constantin's jump-out (step 8); one hidden actor is enough (step 9); without the light cut there is no extra scare and the visitors laugh or cringe (step 10); the gate actor leaves by himself (step 12). |

@@ -142,6 +142,7 @@ namespace BunkerMaster.Actions
             else
             {
                 Log($"{_actor.name} walks out in plain sight");
+                EventBus.Publish(new ScareFlopped(Step));
                 _actor.Motor.WalkTo(_outsideSpot.position);
                 yield return Arrive(_outsideSpot, false);
                 EndAttack();

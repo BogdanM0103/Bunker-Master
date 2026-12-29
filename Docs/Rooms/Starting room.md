@@ -29,7 +29,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 | [[Step 02\|2]] | Starting room → [[First bathroom]] | The visitors find the 4 paper pieces and pull the lever, which unlocks 3Z. Any free actor bangs on this room's door from the Corridor side (this must be an actor). |
 | [[Step 03\|3]] | [[First bathroom]] → Starting room | They return with the bucket key. |
 | [[Step 04\|4]] | Starting room → [[Corridor]] | They open the door to Corridor with the key. |
-| [[Step 09\|9]] | [[Corridor]] → Starting room | [[Characters#Constantin\|Constantin]] chases them in. Hidden actors lie in wait. |
+| [[Step 09\|9]] | [[Corridor]] → Starting room | [[Characters#Constantin\|Constantin]] chases them in. One hidden actor lies in wait. |
 | [[Step 10\|10]] | Starting room → [[First bathroom]] | The chase continues. The hidden actors go back to the [[GM room]]. |
 | [[Step 11\|11]] | [[First bathroom]] → Starting room | The chest key opens the vault. The vault paper says to move the arms of an analog clock to a specific hour to advance to [[Gates]]; that hour is the gate padlock code (see [[Papers]]). No actor is defined. |
 | [[Step 12\|12]] | Starting room → [[Corridor]] | They leave for Gates. |

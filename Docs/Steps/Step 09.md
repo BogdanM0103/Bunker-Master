@@ -16,7 +16,7 @@ status: sandbox
 Part of [[Steps Overview]] · map: [[Act I level map]] · previous: [[Step 08]] · next: [[Step 10]]
 
 ## Summary
-The chase goes on into Starting room, where hidden actors lie in wait.
+The chase goes on into Starting room, where one hidden actor lies in wait.
 
 **Move:** [[Corridor]] → [[Starting room]]
 
@@ -25,7 +25,7 @@ The chase goes on into Starting room, where hidden actors lie in wait.
 
 ## Actors and scares
 - [[Characters#Constantin|Constantin]] chases them in.
-- The actors hiding in Starting room ambush them.
+- One actor hiding in Starting room ambushes them. Constantin takes the other active slot.
 
 ## GM controls
 - **Ambush** (assumption): once the visitors are in the middle of Starting room, the GM can order the hidden actor to jump out. It works once.
@@ -60,5 +60,4 @@ All of these are assumptions until the step is approved.
 - **Left:** sounds, models, the real J button on the CCTV feed.
 
 ## Open questions
-- Is one hidden actor enough? With Constantin on the chase, the active cap of 2 leaves room for only one.
 - Should the ambush be the GM's order (as drafted), or happen by itself?

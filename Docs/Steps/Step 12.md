@@ -24,7 +24,7 @@ The visitors set off for Gates while an actor takes his place in Level 0.
 - They leave Starting room for Corridor, on the way to Gates.
 
 ## Actors and scares
-- The gate actor leaves the [[GM room]] the back way (End, Radio, Bars) and waits in [[Level 0]].
+- The gate actor leaves the [[GM room]] by himself, the back way (End, Radio, Bars) and waits in [[Level 0]].
 
 ## GM controls
 - Nothing specific to this step.
@@ -55,5 +55,4 @@ The visitors set off for Gates while an actor takes his place in Level 0.
 
 ## Open questions
 - Which character is the gate actor? See [[Characters]]. As built it is any actor who is resting in the GM room.
-- Does he leave by himself (as built), or on the GM's order?
 - If Constantin closed the padlock at [[Step 06]], can he still get from Level 0 to the dark zone at [[Step 14]]?

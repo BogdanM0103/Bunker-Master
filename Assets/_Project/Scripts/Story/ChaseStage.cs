@@ -29,6 +29,8 @@ namespace BunkerMaster.Story
         private string[] _statuses = Array.Empty<string>();
         private int _visitorsRunning;
         private float _pauseEndsAt;
+        private float _jumpOutAt;
+        private bool _isJumpOutOrdered;
 
         public int Step => _step;
         public string Description => _description;
@@ -39,6 +41,20 @@ namespace BunkerMaster.Story
         public float PauseSecondsLeft => Beat == ChaseStageBeat.Pausing ? Mathf.Max(0f, _pauseEndsAt - Time.time) : 0f;
 
         public string StatusOf(int visitor) => visitor < _statuses.Length ? _statuses[visitor] : "";
+
+        /// <summary>True while the visitors are calm and the GM hasn't ordered the jump-out yet.</summary>
+        public bool CanOrderJumpOut => Beat == ChaseStageBeat.Calm && !_isJumpOutOrdered;
+
+        /// <summary>Seconds until he jumps out by himself, or 0 outside the calm moment.</summary>
+        public float JumpOutSecondsLeft => Beat == ChaseStageBeat.Calm ? Mathf.Max(0f, _jumpOutAt - Time.time) : 0f;
+
+        /// <summary>The GM's order to jump out now. Returns false if that isn't possible.</summary>
+        public bool OrderJumpOut()
+        {
+            if (!CanOrderJumpOut) return false;
+            _isJumpOutOrdered = true;
+            return true;
+        }
 
         private void OnEnable() => EventBus.Subscribe<StageStarted>(OnStageStarted);
 
@@ -71,10 +87,11 @@ namespace BunkerMaster.Story
         {
             Beat = ChaseStageBeat.Calm;
             SetAllStatuses("Catch breath");
-            yield return new WaitForSeconds(_settings.CalmSeconds);
+            _jumpOutAt = Time.time + _settings.JumpOutAfterSeconds;
+            while (!_isJumpOutOrdered && Time.time < _jumpOutAt) yield return null;
 
             Beat = ChaseStageBeat.JumpingOut;
-            Log($"{_chaser.name} bursts out");
+            Log($"{_chaser.name} bursts out {(_isJumpOutOrdered ? "on the GM's order" : "by himself")}");
             _chaser.Motor.RunTo(_jumpOutSpot.position);
             yield return CharacterWalk.WaitForArrival(_chaser.Motor, _jumpOutSpot, _settings.WalkTimeout);
             EventBus.Publish(new ScareEvent(_chaser.transform.position, _settings.JumpOutFear));

@@ -42,7 +42,7 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
   - Steps 3–5: the bucket actor waits here. Actors can also move into [[Unnamed room (south)]] to watch and jump.
   - Step 5: an actor already waiting here pushes the wheelchair into the Infirmary.
   - Steps 6–7: [[Characters#Constantin\|Constantin]] waits here with his shovel.
-  - Step 8: Constantin jumps out.
+  - Step 8: Constantin jumps out on the GM's order.
   - Step 14: the gate actor circles back here, and other actors terrorize the visitors at Gates.
   - Step 15: they go back to the [[GM room]] through [[Corridor]] and [[Welcome area]].
 - **Actor routes through here:** the Tunnel actor (steps 16 and 20).

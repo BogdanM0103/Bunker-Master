@@ -5669,6 +5669,9 @@ MonoBehaviour:
   _infirmaryStage: {fileID: 0}
   _medsStage: {fileID: 0}
   _tagStage: {fileID: 0}
+  _chestStage: {fileID: 0}
+  _vaultStage: {fileID: 0}
+  _axeSwing: {fileID: 0}
   _chaseStages:
   - {fileID: 873314095}
   _shownActors:
@@ -5679,6 +5682,7 @@ MonoBehaviour:
   _doorBang: {fileID: 0}
   _bucket: {fileID: 0}
   _wheelchair: {fileID: 0}
+  _ambush: {fileID: 0}
   _dispatch: {fileID: 0}
   _session: {fileID: 873314090}
   _cameras: {fileID: 873314092}
@@ -5702,6 +5706,8 @@ MonoBehaviour:
   _bucket: {fileID: 0}
   _wheelchair: {fileID: 0}
   _alarm: {fileID: 0}
+  _ambush: {fileID: 0}
+  _chase: {fileID: 873314095}
   _dispatch: {fileID: 0}
   _lights: {fileID: 778920105}
   _cameras: {fileID: 873314092}
@@ -5806,6 +5812,7 @@ MonoBehaviour:
   _chaser: {fileID: 1855119033}
   _jumpOutSpot: {fileID: 896347403}
   _chaserSpot: {fileID: 769045715}
+  _pauseSeconds: 0
 --- !u!1 &874674567
 GameObject:
   m_ObjectHideFlags: 0

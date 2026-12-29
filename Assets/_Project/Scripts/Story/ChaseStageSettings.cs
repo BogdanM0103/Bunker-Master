@@ -7,7 +7,7 @@ namespace BunkerMaster.Story
     public class ChaseStageSettings : ScriptableObject
     {
         [Header("Jump-out (only used if the stage has a jump-out spot)")]
-        [SerializeField, Min(0f), Tooltip("Seconds the visitors stand calm before he jumps out")] private float _calmSeconds = 4f;
+        [SerializeField, Min(0f), Tooltip("He jumps out by himself if the GM hasn't ordered it by then")] private float _jumpOutAfterSeconds = 30f;
         [SerializeField, Range(0f, 100f), Tooltip("Fear points added when he jumps out")] private float _jumpOutFear = 20f;
         [SerializeField, Min(0f), Tooltip("Seconds from the scare until the visitors run")] private float _reactSeconds = 0.6f;
 
@@ -16,7 +16,7 @@ namespace BunkerMaster.Story
         [SerializeField, Range(0f, 100f), Tooltip("Fear points added every second while a visitor is still running")] private float _chaseFearPerSecond = 2f;
         [SerializeField, Min(1f), Tooltip("If someone takes longer than this to arrive, move them there")] private float _walkTimeout = 30f;
 
-        public float CalmSeconds => _calmSeconds;
+        public float JumpOutAfterSeconds => _jumpOutAfterSeconds;
         public float JumpOutFear => _jumpOutFear;
         public float ReactSeconds => _reactSeconds;
         public float HeadStartSeconds => _headStartSeconds;
