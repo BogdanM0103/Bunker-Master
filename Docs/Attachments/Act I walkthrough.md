@@ -91,8 +91,8 @@ The route is set, but the actor beats are still to be written. These steps are o
 - [x] Step 14: the gate code is the clock hour from the vault paper (step 11).
 - [x] Analog clock: Starting room, north wall, between the closet and the door to Corridor.
 - [x] Evacuation order: on the Infirmary desk, placed by actors after step 20.
-- [ ] What does setting the clock unlock on the way to Gates?
+- [x] Setting the clock unlocks nothing: it only teaches the visitors the padlock code.
 - [ ] Who sounds the evacuation alarm?
 - [x] Starting room closet: top-left corner.
-- [ ] Step 11: no actor is defined. (The Widow is removed for now.)
+- [x] Step 11: no actor, a breather after the ice axe.
 - [ ] Steps 22 to 35: actor beats.

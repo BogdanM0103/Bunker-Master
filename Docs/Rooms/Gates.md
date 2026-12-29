@@ -57,4 +57,3 @@ Part of [[Act I Overview]] · map: [[Act I level map]] · steps: [[Act I walkthr
 
 ## Open questions
 - If Constantin doesn't have time to close the padlock at step 6, is the gate open at step 14?
-- What does setting the analog clock (step 11) unlock on the way here?

@@ -37,6 +37,5 @@ Temporary text so the papers can be built and tested. Replace it with the real w
 
 ## Open
 - Real wording of papers 1, 2, 3 and 6 (placeholders above).
-- What setting the analog clock unlocks on the way to Gates.
 - Who sounds the evacuation alarm: the GM (as at step 6) or a script.
 - Steps 22–35 are on hold, so their papers are not designed yet.

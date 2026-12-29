@@ -2,7 +2,7 @@
 
 > Formerly ShelterTheGame. Course: **Advanced 3D Game Project**, UPT Game Development Master's.
 > Engine: **Unity (URP)** · Platform: **PC first, mobile later** · Genre: **Reverse-horror management**
-> Version 0.44 · 2026-12-29
+> Version 0.45 · 2026-12-29
 
 ---
 
@@ -297,7 +297,7 @@ Full detail: `Docs/Attachments/Act I walkthrough.md`, `Docs/Attachments/Act I le
 | 8 | Infirmary → Corridor | | **On the GM's order**, Constantin jumps out of the dark zone with his shovel. The visitors run to Corridor and he chases them. |
 | 9 | Corridor → Starting room | | Constantin chases them into Starting room, where one hidden actor lies in wait. |
 | 10 | Starting room → First bathroom | Break the lock on a chest using information from the paper found at step 7. | Constantin chases them into First bathroom, then goes back to the GM room, picks up an **ice axe**, and returns to swing at them. As he swings, **the GM cuts the lights in First bathroom**. He slips out in the dark, the GM turns the lights back on, and he seems to have vanished. If the GM doesn't cut the lights, he walks out in plain sight: no extra scare, and the visitors laugh or cringe. He returns to the GM room. The actors hiding in Starting room also go back to the GM room. |
-| 11 | First bathroom → Starting room | The key from the chest unlocks a vault with a paper inside. The **vault paper** tells them to move the arms of an **analog clock** to a specific hour so they can advance to Gates. That hour is also the **code for the gate padlock** (step 14). | No actor is defined for this step yet. |
+| 11 | First bathroom → Starting room | The key from the chest unlocks a vault with a paper inside. The **vault paper** tells them to move the arms of an **analog clock** to a specific hour so they can advance to Gates. That hour is also the **code for the gate padlock** (step 14). | None: a breather after the ice axe. Setting the clock unlocks nothing; it only teaches them the padlock code. |
 | 12 | Starting room → Corridor | | On the way to Gates, an actor leaves the GM room the back way (End, Radio, Bars) and **waits in Level 0** for the visitors to reach Gates. |
 | 13 | Corridor → Infirmary | | The actor is still waiting in Level 0. |
 | 14 | Infirmary → Gates (through the dark zone) | At Gates they open the padlocked gate to Level 0 using the clock hour from the vault paper (step 11) as the code. | The actor in Level 0 **bangs on the gate** from the inside (this must be done by an actor), then circles back the long way (Bars, Radio, End, Welcome area, Corridor) to the dark zone. Other actors come from the GM room through Welcome area and Corridor to the dark zone and terrorize the visitors at Gates. |
@@ -735,7 +735,6 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 - Balance targets: average game length and how often the GM should win. None are set.
 - Active cap: steps 5, 6 and 14 still call for "other actors" on top of the named beats. With a cap of 2, are those optional, limited by free slots?
 - UI for the light controls and the alarm button (panel or button).
-- Analog clock (step 11): what does setting it unlock on the way to Gates?
 - Evacuation alarm (step 31): who sounds it, the GM (as at step 6) or a script?
 - Placing the evacuation order (after step 20): does it use an active actor slot?
 - GM lights: is there a cooldown before the GM can turn the same light off again?
@@ -745,7 +744,6 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 
 **Later (not in the current scope)**
 - Actor beats for steps 22–35. The level map has the route and light cues only.
-- Step 11: no actor is defined.
 - Tended controls, actor nerves, and the anti-stall rule's values.
 - Money, reputation and the shop.
 
@@ -797,3 +795,4 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 | 0.42 | 2026-12-29 | Step 11 plays in `Sandbox_Step11`, not in `Act1_Shelter` yet. Its numbers and the placeholder hour (4:15) are assumptions, listed in `Docs/Steps/Step 11.md`. |
 | 0.43 | 2026-12-29 | Step 12 plays in `Sandbox_Step12`, not in `Act1_Shelter` yet. The gate actor leaving by himself is an assumption, listed in `Docs/Steps/Step 12.md`. |
 | 0.44 | 2026-12-29 | Review of steps 8–12: the GM orders Constantin's jump-out (step 8); one hidden actor is enough (step 9); without the light cut there is no extra scare and the visitors laugh or cringe (step 10); the gate actor leaves by himself (step 12). |
+| 0.45 | 2026-12-29 | Step 8: Constantin jumps out by himself after 30 seconds without an order. Step 11: no actor, and setting the clock unlocks nothing; it only teaches the visitors the padlock code. |

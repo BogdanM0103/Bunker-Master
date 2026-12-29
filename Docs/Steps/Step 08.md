@@ -28,7 +28,7 @@ Constantin jumps out of the dark zone with his shovel and chases the visitors in
 - Other actors are still hidden in [[Starting room]].
 
 ## GM controls
-- **Jump-out:** the GM orders Constantin to jump out of the Dark zone (key H in the sandbox). If the GM doesn't, he jumps out by himself after 30 s (assumption).
+- **Jump-out:** the GM orders Constantin to jump out of the Dark zone (key H in the sandbox). If the GM doesn't, he jumps out by himself after 30 s.
 
 ## Lights and sound
 - No scripted cue.

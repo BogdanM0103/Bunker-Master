@@ -74,4 +74,3 @@ What happens in each step is in its own note: [[Step 01]] and [[Step 02]] hold t
 
 ## Open questions
 - GM lights: is there a cooldown before the GM can turn the same light off again?
-- What does setting the analog clock unlock on the way to [[Gates]]?

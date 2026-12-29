@@ -22,10 +22,10 @@ The chest key opens the vault. The vault paper gives the clock hour, which is al
 
 ## Visitors
 - They open the vault with the key from the chest.
-- The vault paper tells them to move the arms of the analog clock to a specific hour so they can advance to [[Gates]].
+- The vault paper tells them to move the arms of the analog clock to a specific hour so they can advance to [[Gates]]. Setting the clock unlocks nothing: it only teaches them the padlock code for [[Step 14]].
 
 ## Actors and scares
-- No actor is defined for this step yet.
+- None. The step is a breather after the ice axe.
 
 ## GM controls
 - Nothing specific to this step.
@@ -62,6 +62,4 @@ All of these are assumptions until the step is approved.
 - **Left:** sounds, models, the visible text of the paper.
 
 ## Open questions
-- What does setting the clock unlock on the way to Gates?
-- Which actor, if any, scares the visitors here? As built there is none, so the GM can only cut the lights.
 - The real hour, which is also the padlock code. 4:15 is a placeholder.
