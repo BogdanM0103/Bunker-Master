@@ -1,3 +1,4 @@
+using System.Linq;
 using BunkerMaster.Actions;
 using BunkerMaster.Actors;
 using BunkerMaster.Cameras;
@@ -21,6 +22,8 @@ namespace BunkerMaster.UI
         [SerializeField] private InfirmaryStage _infirmaryStage;
         [SerializeField] private MedsStage _medsStage;
         [SerializeField] private TagStage _tagStage;
+        [SerializeField, Tooltip("One per chase step in this scene")] private ChaseStage[] _chaseStages;
+        [SerializeField, Tooltip("Actors listed with their stamina. Empty = taken from the orders")] private Actor[] _shownActors;
         [SerializeField] private AlarmSiren _alarm;
         [SerializeField] private ActorsTakePlaces _places;
         [SerializeField] private DoorBang _doorBang;
@@ -81,10 +84,18 @@ namespace BunkerMaster.UI
             else if (_step == 5 && _infirmaryStage != null) DrawVisitorStatuses(_infirmaryStage);
             else if (_step == 6 && _medsStage != null) DrawVisitorStatuses(_medsStage);
             else if (_step == 7 && _tagStage != null) DrawVisitorStatuses(_tagStage);
+            else
+            {
+                ChaseStage chase = CurrentChase();
+                if (chase != null) DrawVisitorStatuses(chase);
+            }
         }
+
+        private ChaseStage CurrentChase() => _chaseStages?.FirstOrDefault(chase => chase != null && chase.Step == _step);
 
         private void DrawCurrentStep()
         {
+            ChaseStage chase = CurrentChase();
             if (_starter != null && _starter.SecondsLeft > 0f)
                 GUILayout.Label($"Step {_starter.Step} starts in {Mathf.CeilToInt(_starter.SecondsLeft)} s. The visitors wait until then");
             else if (_step == 1 && _opening != null) GUILayout.Label($"Step 1: {_opening.Beat}");
@@ -94,6 +105,7 @@ namespace BunkerMaster.UI
             else if (_step == 5 && _infirmaryStage != null) GUILayout.Label($"Step 5: {_infirmaryStage.Beat}");
             else if (_step == 6 && _medsStage != null) DrawMedsStage();
             else if (_step == 7 && _tagStage != null) DrawTagStage();
+            else if (chase != null) GUILayout.Label($"Step {_step}: {chase.Beat} · {chase.Description}");
             else GUILayout.Label($"Step {_step}: not in this scene yet");
         }
 
@@ -129,7 +141,7 @@ namespace BunkerMaster.UI
 
         private void DrawActors()
         {
-            Actor[] actors = _doorBang != null ? _doorBang.Actors : _bucket != null ? _bucket.Actors : _wheelchair != null ? _wheelchair.Actors : _places != null ? _places.Actors : null;
+            Actor[] actors = _shownActors != null && _shownActors.Length > 0 ? _shownActors : _doorBang != null ? _doorBang.Actors : _bucket != null ? _bucket.Actors : _wheelchair != null ? _wheelchair.Actors : _places != null ? _places.Actors : null;
             if (actors == null) return;
             foreach (Actor actor in actors)
                 GUILayout.Label($"{actor.name}: stamina {actor.Stamina.Value:0}{StatusOf(actor)}");
