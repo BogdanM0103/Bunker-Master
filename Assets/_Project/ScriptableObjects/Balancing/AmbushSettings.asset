@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fba38ff66dc6eba40b0db53ae04a3880, type: 3}
+  m_Name: AmbushSettings
+  m_EditorClassIdentifier: BunkerMaster.Runtime::BunkerMaster.Actions.AmbushSettings
+  _fear: 15
+  _staminaCost: 20
+  _staySeconds: 1.5
+  _walkTimeout: 15

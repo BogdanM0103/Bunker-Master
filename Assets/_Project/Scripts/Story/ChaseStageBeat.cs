@@ -7,6 +7,7 @@ namespace BunkerMaster.Story
         Calm,
         JumpingOut,
         Chasing,
+        Pausing,
         Finished
     }
 }

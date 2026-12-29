@@ -24,14 +24,19 @@ namespace BunkerMaster.Story
         [SerializeField, Tooltip("The actor who chases them")] private Actor _chaser;
         [SerializeField, Tooltip("Where he jumps out to, at the visitors. Leave empty if he is already chasing them")] private Transform _jumpOutSpot;
         [SerializeField, Tooltip("Where he stops at the end of the chase")] private Transform _chaserSpot;
+        [SerializeField, Min(0f), Tooltip("Seconds the visitors stand still at the end, when an ambush can be ordered; 0 = none")] private float _pauseSeconds = 0f;
 
         private string[] _statuses = Array.Empty<string>();
         private int _visitorsRunning;
+        private float _pauseEndsAt;
 
         public int Step => _step;
         public string Description => _description;
         public ChaseStageBeat Beat { get; private set; } = ChaseStageBeat.NotStarted;
         public IReadOnlyList<CharacterMotor> Visitors => _visitors;
+
+        /// <summary>Seconds the visitors still stand at the end of the chase, or 0 outside that pause.</summary>
+        public float PauseSecondsLeft => Beat == ChaseStageBeat.Pausing ? Mathf.Max(0f, _pauseEndsAt - Time.time) : 0f;
 
         public string StatusOf(int visitor) => visitor < _statuses.Length ? _statuses[visitor] : "";
 
@@ -54,6 +59,7 @@ namespace BunkerMaster.Story
 
             if (_jumpOutSpot != null) yield return JumpOut();
             yield return Chase();
+            if (_pauseSeconds > 0f) yield return Pause();
 
             Beat = ChaseStageBeat.Finished;
             Log($"Everyone has arrived: step {_step} is complete");
@@ -87,6 +93,16 @@ namespace BunkerMaster.Story
 
             foreach (Coroutine run in runs) yield return run;
             yield return chaserRun;
+        }
+
+        private IEnumerator Pause()
+        {
+            Beat = ChaseStageBeat.Pausing;
+            _pauseEndsAt = Time.time + _pauseSeconds;
+            SetAllStatuses("Catch breath");
+            Log("The visitors stop in the middle of the room");
+            EventBus.Publish(new VisitorsReachedMiddle(_step));
+            yield return new WaitForSeconds(_pauseSeconds);
         }
 
         private IEnumerator RunAway(int index)

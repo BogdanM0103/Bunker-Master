@@ -29,6 +29,7 @@ Kinds:
 - [x] MedsStage, MedsStageSettings, AlarmSiren (step 6, in `Sandbox_Step6` only)
 - [x] TagStage, TagStageSettings (step 7, in `Sandbox_Step7` only)
 - [x] ChaseStage, ChaseStageSettings (step 8, in `Sandbox_Step8` only)
+- [x] Ambush, AmbushSettings (step 9, in `Sandbox_Step9` only)
 - [ ] StageDefinition (+ Step01–Step07 assets), StageChain, StageProgressBar, StageController
 - [x] LockedDoor
 - [x] ClueItem, Lever
@@ -155,6 +156,8 @@ Kinds:
 | `TagStageSettings` | SO | Step 7 work times, bar shares and light timing |
 | `ChaseStage` | MB | A chase step, such as step 8: an optional jump-out, then the visitors run to the next room and the chaser runs after them |
 | `ChaseStageSettings` | SO | Chase timing and fear |
+| `Ambush` | MB | Step 9: the GM orders the actor hiding in the room to jump out at the visitors, once |
+| `AmbushSettings` | SO | Ambush fear, stamina cost and timing |
 | `AlarmSiren` | MB | Step 6 alarm: red light for now, sound later. Works once, after it is armed |
 
 ## 4. Visitors (§6.2, §8.3)
@@ -274,6 +277,7 @@ Kinds:
 - `Sandbox_Step6`: the same rooms, with hiding places, meds, hospital table and alarm in the Infirmary. Cameras: Infirmary, Second bathroom, Corridor, overhead. Keys: A sounds the alarm.
 - `Sandbox_Step7`: the same rooms, with the tag bucket and the paper in Second bathroom. Cameras: Second bathroom, Unnamed room south, Infirmary, overhead.
 - `Sandbox_Step8`: the same rooms, for the jump-out and the chase into Corridor. Cameras: Infirmary, Corridor, Starting room, overhead.
+- `Sandbox_Step9`: the same rooms, for the chase into Starting room and the ambush. Cameras: Corridor, Starting room, overhead.
 - `Sandbox_AI`: one room, 4 visitors, 1 actor, the debug overlay.
 
 ## 11. Tests (`BunkerMaster.Tests`, EditMode)

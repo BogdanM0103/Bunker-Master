@@ -29,6 +29,7 @@ namespace BunkerMaster.UI
         [SerializeField] private DoorBang _doorBang;
         [SerializeField] private BucketHandoff _bucket;
         [SerializeField] private WheelchairPush _wheelchair;
+        [SerializeField] private Ambush _ambush;
         [SerializeField] private ActorDispatch _dispatch;
         [SerializeField] private GameSession _session;
         [SerializeField] private CameraSwitcher _cameras;
@@ -171,6 +172,7 @@ namespace BunkerMaster.UI
 
             if (_wheelchair != null) GUILayout.Label($"W: push the wheelchair{WheelchairStatus()}");
             if (_alarm != null) GUILayout.Label($"A: sound the alarm{AlarmStatus()}");
+            if (_ambush != null) GUILayout.Label($"J: order the ambush{AmbushStatus()}");
 
             GUILayout.Label(_cameras != null ? "L: cut the lights on screen · C: next camera" : "L: cut the lights");
         }
@@ -187,6 +189,14 @@ namespace BunkerMaster.UI
             if (_alarm.HasSounded) return " (done)";
             if (!_alarm.CanSound) return " (not now)";
             return _medsStage != null ? $" · {Mathf.CeilToInt(_medsStage.AlarmSecondsLeft)} s left" : "";
+        }
+
+        private string AmbushStatus()
+        {
+            if (_ambush.HasBeenOrdered) return " (done)";
+            if (!_ambush.CanOrder) return " (not now)";
+            ChaseStage chase = CurrentChase();
+            return chase != null ? $" · {Mathf.CeilToInt(chase.PauseSecondsLeft)} s left" : "";
         }
 
         private static string NotNow(bool isPossible) => isPossible ? "" : " (not now)";
