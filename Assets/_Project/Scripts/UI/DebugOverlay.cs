@@ -22,6 +22,8 @@ namespace BunkerMaster.UI
         [SerializeField] private InfirmaryStage _infirmaryStage;
         [SerializeField] private MedsStage _medsStage;
         [SerializeField] private TagStage _tagStage;
+        [SerializeField] private ChestStage _chestStage;
+        [SerializeField] private AxeSwing _axeSwing;
         [SerializeField, Tooltip("One per chase step in this scene")] private ChaseStage[] _chaseStages;
         [SerializeField, Tooltip("Actors listed with their stamina. Empty = taken from the orders")] private Actor[] _shownActors;
         [SerializeField] private AlarmSiren _alarm;
@@ -85,6 +87,7 @@ namespace BunkerMaster.UI
             else if (_step == 5 && _infirmaryStage != null) DrawVisitorStatuses(_infirmaryStage);
             else if (_step == 6 && _medsStage != null) DrawVisitorStatuses(_medsStage);
             else if (_step == 7 && _tagStage != null) DrawVisitorStatuses(_tagStage);
+            else if (_step == 10 && _chestStage != null) DrawVisitorStatuses(_chestStage);
             else
             {
                 ChaseStage chase = CurrentChase();
@@ -106,6 +109,7 @@ namespace BunkerMaster.UI
             else if (_step == 5 && _infirmaryStage != null) GUILayout.Label($"Step 5: {_infirmaryStage.Beat}");
             else if (_step == 6 && _medsStage != null) DrawMedsStage();
             else if (_step == 7 && _tagStage != null) DrawTagStage();
+            else if (_step == 10 && _chestStage != null) DrawChestStage();
             else if (chase != null) GUILayout.Label($"Step {_step}: {chase.Beat} · {chase.Description}");
             else GUILayout.Label($"Step {_step}: not in this scene yet");
         }
@@ -132,6 +136,12 @@ namespace BunkerMaster.UI
         {
             GUILayout.Label($"Step 7: {_tagStage.Beat}");
             DrawProgress(_tagStage.Progress);
+        }
+
+        private void DrawChestStage()
+        {
+            GUILayout.Label($"Step 10: {_chestStage.Beat}");
+            DrawProgress(_chestStage.Progress);
         }
 
         private static void DrawProgress(float progress)
@@ -173,6 +183,7 @@ namespace BunkerMaster.UI
             if (_wheelchair != null) GUILayout.Label($"W: push the wheelchair{WheelchairStatus()}");
             if (_alarm != null) GUILayout.Label($"A: sound the alarm{AlarmStatus()}");
             if (_ambush != null) GUILayout.Label($"J: order the ambush{AmbushStatus()}");
+            if (_axeSwing != null) GUILayout.Label(AxeStatus());
 
             GUILayout.Label(_cameras != null ? "L: cut the lights on screen · C: next camera" : "L: cut the lights");
         }
@@ -197,6 +208,13 @@ namespace BunkerMaster.UI
             if (!_ambush.CanOrder) return " (not now)";
             ChaseStage chase = CurrentChase();
             return chase != null ? $" · {Mathf.CeilToInt(chase.PauseSecondsLeft)} s left" : "";
+        }
+
+        private string AxeStatus()
+        {
+            if (_axeSwing.Beat == AxeSwingBeat.Swinging)
+                return $"Axe: cut the lights now · {Mathf.CeilToInt(_axeSwing.SwingSecondsLeft)} s left";
+            return $"Axe: {_axeSwing.Beat}{(_axeSwing.HasVanished ? " · vanished" : "")}";
         }
 
         private static string NotNow(bool isPossible) => isPossible ? "" : " (not now)";

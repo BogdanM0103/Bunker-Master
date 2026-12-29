@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d190adb9c7ee62f4e921f139ddf09d8d, type: 3}
+  m_Name: AxeSwingSettings
+  m_EditorClassIdentifier: BunkerMaster.Runtime::BunkerMaster.Actions.AxeSwingSettings
+  _headStartSeconds: 0.8
+  _chaseFearPerSecond: 2
+  _pickUpSeconds: 1
+  _swingFear: 25
+  _swingSeconds: 5
+  _swingsPerSecond: 0.7
+  _vanishFear: 10
+  _walkTimeout: 40

@@ -2,7 +2,7 @@
 
 > Formerly ShelterTheGame. Course: **Advanced 3D Game Project**, UPT Game Development Master's.
 > Engine: **Unity (URP)** · Platform: **PC first, mobile later** · Genre: **Reverse-horror management**
-> Version 0.40 · 2026-12-29
+> Version 0.41 · 2026-12-29
 
 ---
 
@@ -504,6 +504,7 @@ Assets/
       Sandbox_Step7.unity // the same rooms, for the plastic tag and the light path
       Sandbox_Step8.unity // the same rooms, for Constantin's jump-out and chase
       Sandbox_Step9.unity // the same rooms, for the chase into Starting room and the ambush
+      Sandbox_Step10.unity // the same rooms, for the chest and the ice axe swing
       Sandbox_StepN.unity // one per step, built and tested before the step goes into Act1_Shelter (§0.1)
     ScriptableObjects/
       Actors/        // ActorDefinition (stats, costume)
@@ -790,3 +791,4 @@ Buffer tip: if behind after week 8, drop steal shoes / throw object and extra ar
 | 0.38 | 2026-12-29 | Step 7 plays in `Sandbox_Step7`, not in `Act1_Shelter` yet. Its numbers, the separate tag bucket and the light path are assumptions, listed in `Docs/Steps/Step 07.md`. |
 | 0.39 | 2026-12-29 | Step 8 plays in `Sandbox_Step8`, not in `Act1_Shelter` yet. Its numbers and the automatic jump-out are assumptions, listed in `Docs/Steps/Step 08.md`. |
 | 0.40 | 2026-12-29 | Step 9 plays in `Sandbox_Step9`, not in `Act1_Shelter` yet. Its numbers and the GM-ordered ambush with one actor are assumptions, listed in `Docs/Steps/Step 09.md`. |
+| 0.41 | 2026-12-29 | Step 10 plays in `Sandbox_Step10`, not in `Act1_Shelter` yet. Its numbers, the chest's place and what happens without a light cut are assumptions, listed in `Docs/Steps/Step 10.md`. |

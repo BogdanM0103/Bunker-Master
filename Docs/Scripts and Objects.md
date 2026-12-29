@@ -30,6 +30,7 @@ Kinds:
 - [x] TagStage, TagStageSettings (step 7, in `Sandbox_Step7` only)
 - [x] ChaseStage, ChaseStageSettings (step 8, in `Sandbox_Step8` only)
 - [x] Ambush, AmbushSettings (step 9, in `Sandbox_Step9` only)
+- [x] ChestStage, ChestStageSettings, AxeSwing, AxeSwingSettings, ItemBox (step 10, in `Sandbox_Step10` only)
 - [ ] StageDefinition (+ Step01–Step07 assets), StageChain, StageProgressBar, StageController
 - [x] LockedDoor
 - [x] ClueItem, Lever
@@ -158,6 +159,11 @@ Kinds:
 | `ChaseStageSettings` | SO | Chase timing and fear |
 | `Ambush` | MB | Step 9: the GM orders the actor hiding in the room to jump out at the visitors, once |
 | `AmbushSettings` | SO | Ambush fear, stamina cost and timing |
+| `ChestStage` | MB | Step 10, the visitors' side: run in, work out the code, open the chest, flee while the axe swings |
+| `ChestStageSettings` | SO | Step 10 work times and bar shares |
+| `AxeSwing` | MB | Step 10, Constantin's side: chase, fetch the ice axe, swing, slip out if the GM cuts the lights |
+| `AxeSwingSettings` | SO | Axe swing fear and timing |
+| `ItemBox` | MB | A chest or vault: opens its lid and shows what is inside |
 | `AlarmSiren` | MB | Step 6 alarm: red light for now, sound later. Works once, after it is armed |
 
 ## 4. Visitors (§6.2, §8.3)
@@ -278,6 +284,7 @@ Kinds:
 - `Sandbox_Step7`: the same rooms, with the tag bucket and the paper in Second bathroom. Cameras: Second bathroom, Unnamed room south, Infirmary, overhead.
 - `Sandbox_Step8`: the same rooms, for the jump-out and the chase into Corridor. Cameras: Infirmary, Corridor, Starting room, overhead.
 - `Sandbox_Step9`: the same rooms, for the chase into Starting room and the ambush. Cameras: Corridor, Starting room, overhead.
+- `Sandbox_Step10`: the same rooms, for the chest and the ice axe swing. Cameras: First bathroom, Starting room, Corridor, overhead.
 - `Sandbox_AI`: one room, 4 visitors, 1 actor, the debug overlay.
 
 ## 11. Tests (`BunkerMaster.Tests`, EditMode)
